@@ -6,7 +6,8 @@ type: software
 version: 1.0.0
 date-released: 2026-12-07
 license: MIT
+repository-code: "https://github.com/zaidjitawi/systemic-financial-contagion"
 authors:
-  # Replace with your name (and optionally an ORCID) before publishing.
-  - name: "Project author (Honours Economics & Mathematics)"
+  - given-names: "Zaid"
+    family-names: "Al-Jitawi"
 keywords: [systemic risk, financial networks, Eisenberg-Noe, DebtRank, fire sales, CVaR, Canadian banks]

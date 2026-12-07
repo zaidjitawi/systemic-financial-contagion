@@ -9,7 +9,7 @@ description = "Nonlinear systemic financial contagion: spectral network theory, 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Project author" }]
+authors = [{ name = "Zaid Al-Jitawi" }]
 dependencies = [
   "numpy>=1.26",
   "scipy>=1.11",
