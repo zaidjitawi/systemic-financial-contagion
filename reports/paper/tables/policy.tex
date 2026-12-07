@@ -1,0 +1,22 @@
+\begin{table}[htbp]\centering\small
+\caption{Stylised policy comparison (identical shocks, held-out networks)}\label{tab:pol}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Instrument & Resources & ES 99\% & $\Delta$ES & E[loss] & P(crisis) & E[defaults] \\
+\midrule
+baseline & none & 0.0 & 1,689 & 0.0 & 888 & 89.0\% & 3.39 \\
+uniform\_capital\_+1pp\_RWA & equity & 29.5 & 1,674 & 14.6 & 753 & 87.3\% & 2.73 \\
+dsib\_surcharge\_size\_weighted & equity & 29.5 & 1,675 & 14.4 & 756 & 87.3\% & 2.74 \\
+cvar\_optimized\_capital & equity & 29.5 & 1,669 & 19.8 & 761 & 87.1\% & 3.07 \\
+exposure\_limit\_25pct\_equity & structure & 0.0 & 1,689 & 0.0 & 888 & 89.0\% & 3.39 \\
+exposure\_limit\_5pct\_equity\_hypothetical & structure & 0.0 & 1,689 & 0.2 & 885 & 89.0\% & 3.37 \\
+liquidity\_requirement\_2pct\_TA & composition & 0.0 & 1,558 & 131.5 & 677 & 86.1\% & 2.54 \\
+emergency\_liquidity\_assistance & loan (liability) & 29.5 & 1,691 & -1.6 & 889 & 89.0\% & 3.39 \\
+countercyclical\_buffer\_release & rule & 0.0 & 1,690 & -1.2 & 592 & 88.9\% & 2.11 \\
+market\_stabilisation\_purchases & market & 0.0 & 1,503 & 186.5 & 513 & 86.1\% & 1.56 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Hypothetical, stylised policies. Lending, profitability and incentive effects not modelled.}
+\end{table}

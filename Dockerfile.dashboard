@@ -1,0 +1,29 @@
+# Public demonstration image of the dashboard (alternative to Streamlit Community Cloud; see DEPLOYMENT.md).
+# Serves precomputed results only; installs the runtime dependencies pinned in dashboard/requirements.txt.
+# NOTE: written for Hugging Face Spaces (Docker), Render, Fly.io or Cloud Run; not built locally (no Docker on the
+# development machine). Build:  docker build -f Dockerfile.dashboard -t contagion-dashboard .
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=8501 SYSRISK_JOBS=1
+WORKDIR /app
+
+COPY dashboard/requirements.txt dashboard/requirements.txt
+RUN pip install -r dashboard/requirements.txt
+
+# Only what the app reads at run time (Dockerfile.dashboard.dockerignore keeps raw data, logs and .venv out).
+COPY .streamlit ./.streamlit
+COPY src ./src
+COPY dashboard ./dashboard
+COPY configs ./configs
+COPY results ./results
+COPY figures ./figures
+COPY reports ./reports
+COPY data/metadata ./data/metadata
+COPY METHODOLOGY.md EXTENSION_ROADMAP.md README.md LICENSE ./
+COPY documentation ./documentation
+
+RUN useradd --create-home --uid 1000 app && chown -R app /app
+USER app
+EXPOSE 8501
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD python -c "import urllib.request,os; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8501\")}/_stcore/health')"
+CMD ["sh", "-c", "streamlit run dashboard/app.py --server.port=${PORT} --server.address=0.0.0.0 --server.headless=true --browser.gatherUsageStats=false --client.showErrorDetails=none"]

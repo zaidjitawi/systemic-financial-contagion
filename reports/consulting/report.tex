@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs,adjustbox,graphicx,float,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{caption}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\definecolor{accent}{HTML}{257DE0}
+\definecolor{warn}{HTML}{F47230}
+\graphicspath{{../../figures/}}
+\input{../paper/numbers.tex}
+\newcommand{\keybox}[1]{\par\noindent\colorbox{accent!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par\medskip}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\begin{document}
+\begin{titlepage}
+\vspace*{2cm}
+{\color{accent}\Huge\bfseries Systemic Contagion Risk\\[4pt] in Canadian Banking\par}
+\vspace{0.6cm}
+{\Large Where amplification comes from, and where a capital or policy dollar works hardest\par}
+\vspace{1.2cm}
+{\large Hypothetical consulting report prepared as part of independent academic research\par}
+\vspace{0.3cm}
+December 2026 \quad$\cdot$\quad Results mode: \NMode\ \quad$\cdot$\quad Data as of \NDate
+\vfill
+\noindent\fcolorbox{warn}{warn!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Important.} This is a \emph{hypothetical} engagement written for teaching and portfolio purposes. It is not commissioned by, affiliated with, or endorsed by any bank, OSFI or the Bank of Canada, and uses no confidential information.
+\begin{itemize}
+\item Balance sheets are public OSFI returns.
+\item Bilateral interbank exposures are \textbf{reconstructed}, not observed.
+\item Stress scenarios are \textbf{hypothetical} unless labelled estimated.
+\item All probabilities and losses are \textbf{model outputs conditional on stated assumptions}, not forecasts.
+\end{itemize}
+Nothing here is investment, regulatory or legal advice.}}
+\end{titlepage}
+
+\section*{1. Executive summary}
+\keybox{\textbf{Bottom line.} Among Canada's six largest banks, the danger is not a chain of defaults along interbank loans. It is \emph{everyone selling the same assets at the same time}. Measures that keep markets liquid, or that reduce forced selling, cut modelled tail losses far more than bilateral exposure limits. Raising capital helps on average but is an expensive way to cut the extreme tail.}
+
+\begin{enumerate}
+\item \textbf{The direct interbank channel is weak.} The network amplification factor (spectral radius) is \NRho, far below the critical value of 1. It stays between \NRhoEnsLo\ and \NRhoEnsHi\ across every network consistent with public data.
+\item \textbf{Common-asset fire sales drive losses.} In the severe-recession stress, switching off fire sales cuts expected systemic loss from CAD \NAbcombinedmultilayerEL\ bn to \NAbnocontagionEL\ bn. Switching off interbank exposures changes almost nothing.
+\item \textbf{Tail assumptions matter.} With fat-tailed (Student-$t$) shocks, one-year expected shortfall at 99\% is CAD \NStudenttESninenine\ bn, against \NGaussianESninenine\ bn with normal shocks of the same variance.
+\item \textbf{Capital allocation.} For a hypothetical CAD \NBudget\ bn budget, a tail-optimised allocation reduces out-of-sample ES by \NOptGainVsEqual\ bn relative to equal allocation (95\% CI \NOptGainLo--\NOptGainHi\ bn), a reduction of about one percent. It raises \emph{average} losses (CAD \NOptrobustcvarmixtureEL\ bn vs \NOptequalEL\ bn). An exhaustive audit shows that \emph{which} bank the tail optimiser favours is not stable. \textbf{We do not recommend targeting a single institution.} We recommend a spread allocation chosen on a blended average-and-tail objective. It beats equal allocation on both criteria.
+\item \textbf{Policy ranking (modelled).} Halving market price impact reduces ES by \NPolmarketstabilisationpurchasesRed\ bn, and a 2\%-of-assets liquidity requirement by \NPolliquidityrequirementtwopctTARed\ bn. A uniform +1pp RWA capital increase reduces it by \NPoluniformcapitalplusoneppRWARed\ bn, and a 25\% exposure limit by \NPolexposurelimittwofivepctequityRed\ bn.
+\item \textbf{Know the model's blind spot.} The model over-predicts losses in GFC/COVID-type downturns and misses rate-driven stress such as 2022--23. Use it for \emph{relative} comparisons, not absolute forecasts.
+\end{enumerate}
+
+\section*{2. The question}
+A hypothetical financial-stability team asked three questions:
+\begin{enumerate}
+\item Could the failure of one large Canadian bank cascade to others?
+\item Which transmission channels matter most?
+\item If a fixed amount of additional loss-absorbing capacity were available, where would it reduce systemic tail risk most, and which policy levers are most effective per dollar?
+\end{enumerate}
+
+\section*{3. Approach in one page}
+\begin{itemize}
+\item \textbf{Balance sheets}: public OSFI returns for RBC, TD, BMO, BNS, CIBC and NBC (CAD \NTotalAssets\ bn of assets). Accounting checks pass for all \NBankMonthsChecked\ bank-months.
+\item \textbf{Interbank network}: reconstructed from published totals, using an ensemble of plausible networks rather than a single guess.
+\item \textbf{Contagion engine}: a single model combining four mechanisms:
+  \begin{itemize}
+  \item payment defaults with bankruptcy costs;
+  \item forced asset sales that depress prices;
+  \item deleveraging;
+  \item wholesale funding runs.
+  \end{itemize}
+  The engine balances its books exactly in every scenario.
+\item \textbf{Shocks}: calibrated to 2007--2026 Canadian market data, with normal, fat-tailed, jump and regime variants. Macro stress scenarios are linked to bank losses by an estimated regression.
+\item \textbf{Testing}: out-of-sample evaluation on fresh scenarios and on networks the optimiser never saw, plus historical back-checks and channel switch-off experiments.
+\end{itemize}
+
+\section*{4. Findings}
+\subsection*{4.1 Where amplification comes from}
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{f22_ablation.pdf}
+\caption*{\small Channel switch-off experiment (severe recession). Removing fire sales collapses tail losses; removing interbank links does not.}
+\end{figure}
+The banks hold very similar portfolios: cosine similarity of marketable holdings is 0.9 or more for the five largest. When several banks deleverage together, prices fall for all of them. The interbank links, by contrast, are small relative to equity.
+
+\subsection*{4.2 How large are tail losses?}
+\input{../paper/tables/tail_measures.tex}
+Under hypothetical stress scenarios, crisis probabilities range from \NScbaselineCrisis\% (no macro shock) to \NScmultifactorcrisisCrisis\% (multi-factor crisis). The statistically estimated severe scenario gives \NScvarsevereestimatedCrisis\%.
+
+\subsection*{4.3 Which bank matters most?}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{f06_systemic_importance.pdf}
+\end{figure}
+Systemic impact scales mainly with size and portfolio overlap, not network centrality. With six banks, rankings are indicative only.
+
+\section*{5. Recommendation: allocating a capital budget}
+\input{../paper/tables/strategies.tex}
+Table~\ref{tab:strat} compares ten allocation rules on scenarios and networks the optimiser never saw.
+\begin{itemize}
+\item The tail-optimised (robust CVaR) allocation has the lowest ES among the main rules.
+\item The margin over simple rules is small: \NOptGainVsEqual\ bn against equal allocation, on an ES of about CAD \NOptequalES\ bn.
+\item It pays for that margin with materially higher expected losses.
+\end{itemize}
+
+\subsection*{5.1 Stress-testing the recommendation}
+Before advising on this result we audited it. Every one of \NAudGridN\ possible allocations (in CAD \NAudGridStep\ bn steps) was evaluated on identical scenarios.
+\begin{itemize}
+\item \textbf{Always a single bank, usually but not always the same one.} The tail-optimal grid allocation is \NAudArgminninenine\ at the 99\% and 95\% levels, but \NAudArgminnineninefive\ at 99.5\%. On fresh scenario samples it is \NAudSeedArgmins. Under an alternative accounting convention for injected cash it is \NAudCashExArgmin. Only the interbank network leaves it unchanged (\NAudNetArgmins).
+\item \textbf{The winner is not statistically separated.} At 99\% the runner-up (\NAudArgminninenineRunnerUp) is CAD \NAudArgminninenineRunnerUpGap\ bn worse, with a 95\% interval of \NAudArgminninenineGapLo\ to \NAudArgminninenineGapHi\ bn that includes zero.
+\item \textbf{Solvers disagree.} COBYLA finds the grid optimum (\NAudMethcobylafromequal); greedy search stops at \NAudMethgreedytwozero.
+\item \textbf{Why \NAudMechBank.} With the full budget its stressed failure probability falls from \NAudMechBankPDbase\% to \NAudMechBankPDalloc\%, and it survives \NAudMechBankTailSurv\% of the worst 1\% of scenarios. It combines a high capital ratio, a low stressed failure probability and large size, so saving it avoids the most failure costs per dollar.
+\item \textbf{Why concentration appears at all.} Capital only reduces system-wide losses when it \emph{prevents} a default or a fire sale. In the worst 1\% of scenarios every bank fails, so spreading capital saves no one. Concentrating it saves one bank in part of the tail. In ordinary bad years the opposite holds: a little capital in several banks keeps them all solvent.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{f26_pareto_mean_vs_tail.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f27_capped_allocations.pdf}
+\caption*{\small Left: every possible allocation, average loss vs.\ 1-in-100 tail loss (Pareto front highlighted). Right: tail-optimal allocations when no bank may receive more than a given share of the budget.}
+\end{figure}
+
+\keybox{\textbf{Recommendation.}
+\begin{itemize}
+\item Do \textbf{not} allocate a capital budget to a single institution on the strength of a tail optimiser. The choice of bank is not robust.
+\item If the objective weights average and tail losses equally, the model favours \NAudBlendzeropfive\ (ES \NAudBlendzeropfiveES, expected loss \NAudBlendzeropfiveMean\ bn).
+\item Compare ES \NAudArgminninenineES\ and expected loss \NAudArgminninenineMean\ bn at the unconstrained 99\% optimum. The blended allocation gives up most of the tail gain, about 4\% of ES, but avoids a one-third increase in average losses. On fresh scenarios it beats equal allocation on both criteria (ES \NAudOosmaxentblendwzeropfivedES\ bn; expected loss \NAudOosmaxentblendwzeropfiveMean\ vs \NAudOosmaxentequalMean\ bn).
+\item A simple per-bank cap is \emph{not} a good compromise. With a 40\% cap the tail-optimal allocation is \NAudCapzeropfour\ (ES \NAudCapzeropfourES, expected loss \NAudCapzeropfourMean\ bn): most of the average-loss cost, little of the tail gain. A 20\% cap behaves like the blended allocation.
+\item The weight on tail versus average losses is a policy choice. The model can show the trade-off; it should not make the choice.
+\end{itemize}}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{f18_efficient_frontier.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f19_marginal_capital.pdf}
+\caption*{\small Capital buys tail protection slowly. A 5\% ES reduction requires about CAD \NFrontierForfive\ bn; a 10\% reduction is \NFrontierForonezero.}
+\end{figure}
+
+\section*{6. Policy options}
+\input{../paper/tables/policy.tex}
+\begin{itemize}
+\item \textbf{Highest modelled impact:} market-liquidity backstops (halved price impact) and liquidity requirements.
+\item \textbf{Moderate:} capital increases, which cut expected losses and defaults more than they cut the extreme tail.
+\item \textbf{Negligible here:} bilateral exposure limits, because exposures are already far below 25\% of equity.
+\item \textbf{Cannot be judged by this model:} emergency liquidity assistance. ELA shows no effect even in a pure funding run (ES \NAudLiqpurefundingrunbaselineES\ vs \NAudLiqpurefundingrunELAcashliabilityES\ bn), for three reasons:
+  \begin{itemize}
+  \item a solvent bank that runs out of cash is not allowed to fail in the model;
+  \item runs only hit nearly insolvent banks;
+  \item ELA cash is spent on deleveraging.
+  \end{itemize}
+  This is a gap in the model, not evidence against liquidity facilities. A rough estimate of the missing channel raises pure-run ES to \NAudLiqpurefundingrunbaselineESfo\ bn and more than doubles expected loss (\NAudLiqpurefundingrunbaselineEL\ to \NAudLiqpurefundingrunbaselineELfo\ bn). The gap is largest exactly where liquidity support would matter.
+\item \textbf{Not modelled:} costs to credit supply, profitability, moral hazard and the fiscal or central-bank cost of market interventions. These must be weighed before any real-world conclusion.
+\end{itemize}
+
+\section*{7. How much to trust these numbers}
+\input{../paper/tables/historical.tex}
+\textbf{Historical back-checks.}
+\begin{itemize}
+\item The model over-predicts equity losses in the GFC and COVID windows.
+\item An ``oracle'' run that imposes the banks' realised asset returns comes much closer (GFC \NAudHistGFCOracleStochasticPct\%, COVID \NAudHistCOVIDOracleStochasticPct\%, against realised log returns of \NAudHistGFCRealisedEquityLogReturnPct\% and \NAudHistCOVIDRealisedEquityLogReturnPct\%). The main error is therefore the link from macro variables to bank losses, together with fire-sale amplification in the GFC.
+\item In 2022--23 the model gets the sign wrong because it has no interest-rate risk.
+\item We did \emph{not} re-tune the model to these episodes. Four windows with no defaults cannot support that.
+\end{itemize}
+
+\textbf{Which uncertainty matters.} In a factorial experiment, uncertainty about model \emph{parameters} explains \NAudUncESzeroninenineparamdraw\% of the variation in tail loss. Price impact and the cost of default are the most important. Uncertainty about the unknown interbank \emph{network} explains \NAudUncESzeronineninenetwork\%. Better data on market depth would improve the model far more than better data on bilateral exposures.
+
+\begin{itemize}
+\item \textbf{Strengths:} exact accounting; transparent, versioned data; robustness to the unknown network; out-of-sample testing; a self-audit of the headline recommendation.
+\item \textbf{Weaknesses:}
+  \begin{itemize}
+  \item calibrated (not estimated) price impact;
+  \item no liquidity-driven failure;
+  \item no interest-rate risk;
+  \item no derivatives or off-balance-sheet exposures;
+  \item a one-period horizon;
+  \item zero observed defaults to validate tail probabilities.
+  \end{itemize}
+\end{itemize}
+
+\section*{8. Trade-offs and opportunity costs}
+\begin{itemize}
+\item \textbf{Tail vs.\ average.} Every allocation on the Pareto front is defensible; moving along it trades expected loss for tail loss. A tail-only mandate concentrates capital and accepts higher average losses.
+\item \textbf{Capital is expensive insurance against the extreme tail.} Marginal ES reduction per dollar of capital falls quickly (frontier above). The private cost of capital (funding, lending capacity) is \emph{not} modelled and would make the case weaker.
+\item \textbf{Liquidity instruments look cheap in the model}, but their costs are not modelled: lower returns on liquid assets, moral hazard, and the fiscal or central-bank balance-sheet cost of market backstops.
+\item \textbf{Distribution.} Size-based and centrality-based rules load costs on the largest banks. A capped or blended rule spreads them. Neither is free.
+\end{itemize}
+
+\section*{9. Decision framework for the client}
+\begin{enumerate}
+\item \textbf{Fix the objective first.} Decide the relative weight on average versus 1-in-100 losses, and whether any single institution may receive more than a set share. The model then reads the allocation off the frontier.
+\item \textbf{Prefer instruments that act on the dominant channel.} The modelled tail is a common-asset problem: liquidity buffers, less pro-cyclical deleveraging rules, market-functioning backstops. This finding is conditional on price-impact calibration and should be validated first.
+\item \textbf{Use robustness as a filter.} Accept only recommendations that survive different confidence levels, scenario samples and networks. A single-institution tail allocation fails this filter. The blended spread allocation passes it. It beats equal allocation on fresh scenarios and on every held-out network. On \NSupNSamples\ further independent scenario samples and four confidence levels, its optimum moves by at most \NSupLOneMax\% of the budget. Keeping it costs at most \NSupRegretBlendzeropfiveMax\% against the best blend found afresh. It has lower average and tail losses than equal allocation in \NSupDomBlendPoint/3 samples, and in \NSupDomBlendCI/3 when 95\% intervals are required. These samples are small (\NSupS\ scenarios, so only \NSupTailNinetynine\ scenarios in the worst 1\%), so the tail comparisons are indicative. It has not yet been tested against alternative parameter calibrations, which matter most.
+\item \textbf{Treat model gaps as open questions, not answers.} Liquidity facilities and rate shocks cannot be assessed with the current model.
+\end{enumerate}
+
+\section*{10. Implementation considerations}
+\begin{itemize}
+\item Results are relative, not absolute. Use them to rank options under a common set of assumptions, not to set numerical requirements.
+\item Any real application needs supervisory data: bilateral exposures, securities financing, derivatives and intraday liquidity. It also needs governance for model validation independent of the developer.
+\item The model is reproducible end to end (one command per stage) and can be re-run quarterly as OSFI returns are published.
+\item Regulatory thresholds (e.g.\ D-SIB buffers) are not hard-coded. Any calibration to current rules must be checked against official sources at the time of use.
+\end{itemize}
+
+\section*{11. Recommended next steps}
+\begin{enumerate}
+\item Estimate price-impact parameters from Canadian bond and equity transaction data.
+\item Add liquidity-driven failure, rollover runs and central-bank facilities, so that liquidity policy can be evaluated.
+\item Add interest-rate risk and net-interest-margin dynamics, to capture 2022--23-type stress.
+\item Use supervisory bilateral data, if available to an authorised user, to replace the reconstruction.
+\item Optimise a blended mean--tail objective and add the costs of capital and policy interventions.
+\end{enumerate}
+
+\vfill
+{\footnotesize Full methodology: \texttt{METHODOLOGY.md} and the accompanying research paper. Reproduce every number with \texttt{make standard}, \texttt{make audit} and \texttt{make report}.}
+\end{document}

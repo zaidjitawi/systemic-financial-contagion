@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/TD.TO?period1=946684800&period2=1796552477&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/TD.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:17+00:00",
+  "sha256": "049e9aa05a661093f0541aba7571928670d0ac08fd5dadcf96c93380332d1d24",
+  "n_bytes": 717914,
+  "data_class": "observed",
+  "description": "Toronto-Dominion Bank common shares (TSX)",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

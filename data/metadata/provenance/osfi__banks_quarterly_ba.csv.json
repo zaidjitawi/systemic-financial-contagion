@@ -1,0 +1,12 @@
+{
+  "source": "OSFI open data",
+  "url": "https://open.canada.ca/data/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de/resource/fe7617f7-a676-4966-aae3-c4cfbab4b935/download/banks_quarterly_ba.csv",
+  "local_path": "data/raw/osfi/banks_quarterly_ba.csv",
+  "retrieved_utc": "2026-12-06T10:10:28+00:00",
+  "sha256": "63956f24e857cdb17796e245848cbb9a18eef3351bb8282628d1e2ba42b2e062",
+  "n_bytes": 151397398,
+  "data_class": "observed",
+  "description": "OSFI banks return BA",
+  "licence_note": "Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada)",
+  "extra": {}
+}

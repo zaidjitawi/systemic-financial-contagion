@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/RY.TO?period1=946684800&period2=1796552476&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/RY.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:17+00:00",
+  "sha256": "0cfab726277aeed0b1a5a1574ced355a26bababa947475c7a0afc6e60f472dd0",
+  "n_bytes": 715873,
+  "data_class": "observed",
+  "description": "Royal Bank of Canada common shares (TSX)",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

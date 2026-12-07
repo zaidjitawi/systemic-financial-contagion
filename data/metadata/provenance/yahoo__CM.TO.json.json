@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/CM.TO?period1=946684800&period2=1796552478&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/CM.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:18+00:00",
+  "sha256": "77d664fb3e3275907dbae11e88ed4cf223b3b7ba52538e10125532e7e711576d",
+  "n_bytes": 718306,
+  "data_class": "observed",
+  "description": "CIBC common shares (TSX)",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

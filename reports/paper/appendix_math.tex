@@ -1,0 +1,55 @@
+\section{Mathematical appendix}\label{app:math}
+
+\subsection{Loss accounting identity}
+\begin{proposition}\label{prop:identity}
+Let $x^0_i$ be bank $i$'s external assets valued at pre-shock prices, and $x_i$ their value at the end of the cascade, including sale proceeds and net of debt repaid during the cascade. Let $R_i$ be external debt repaid during the cascade, $I_i=\sum_j\Pi_{ji}p_j$ interbank inflows, and $\bar p_i$ terminal nominal liabilities. Then, scenario by scenario,
+\[
+\sum_i\big(E^0_i-E^+_i\big)+L^{ext}=\underbrace{\sum_i(x^0_i-x^s_i)}_{\text{shock}}+\underbrace{\sum_k\sum_t U_{k,t}(P_{k,t}-P_{k,t+1})}_{\text{fire-sale MTM}}+\underbrace{\sum_{i\in D}\big[(1-\alpha)x_i+(1-\beta)I_i\big]}_{\text{default costs}},
+\]
+where $x^s$ is the post-shock, pre-cascade value and $U_{k,t}$ the units of asset $k$ held market-wide at the start of round $t$.
+\end{proposition}
+\begin{proof}
+Each bank's equity is $E_i=x_i+I_i-\bar p_i$. The external creditor loss of a defaulting bank is the external share of its shortfall, $\bar p_i-p_i$. Summed over banks, interbank receivables and payables cancel: what $i$ fails to pay $j$ reduces $j$'s inflow one for one. What remains of the change in aggregate net worth is therefore (a) the change in external asset values and (b) the wedge between the value of a defaulter's assets and what it pays out, $x_i+I_i-p_i=(1-\alpha)x_i+(1-\beta)I_i$.
+
+The external asset change splits into the exogenous revaluation at post-shock prices and the price impact of sales. Because sales execute at the post-impact price, proceeds equal the post-impact value of the units sold, so a sale moves value between asset classes and cash without changing it. All price decline is therefore captured by mark-to-market on units held at the start of each round, and no decline is charged twice. Debt repaid during the cascade lowers assets and liabilities equally. Rearranging gives the identity. The test suite verifies it to about $10^{-12}$ relative error on randomised systems, strategies and impact laws.
+\end{proof}
+
+\subsection{Capital is neutral without deadweight channels}
+\begin{proposition}\label{prop:neutral}
+Suppose $\alpha=\beta=1$ and there are no fire sales. Then the systemic loss of every scenario is independent of the capital injection $c\ge0$ (cash plus equity).
+\end{proposition}
+\begin{proof}
+With $\alpha=\beta=1$ the default-cost term vanishes, and without sales the fire-sale term vanishes. By Proposition~\ref{prop:identity}, systemic loss equals the shock loss. Injected cash is not shocked, so the shock loss does not depend on $c$. Losses are measured against the recapitalised baseline $E^0+c$, so the injection itself is never counted as a loss reduction.
+\end{proof}
+\begin{remark}
+Proposition~\ref{prop:neutral} identifies \emph{where} capital can reduce systemic loss in this model: only through default costs and fire sales. It also explains the shape of the CVaR-optimal allocations (Section~\ref{sec:audit}).
+\begin{itemize}
+\item Injected cash is an external asset, so a bank that defaults \emph{despite} the injection loses $(1-\alpha)$ of it to default costs.
+\item Capital spread over banks that all default in the 1\% tail therefore barely helps the tail. It can even raise measured tail losses slightly.
+\item Concentrating capital in banks that can be \emph{kept solvent} in part of the tail removes their whole default cost and their resolution sales.
+\end{itemize}
+Both statements are verified in \texttt{tests/test\_independent\_verification.py}. Whether cash should be haircut in default is a modelling convention, which we flag as a limitation.
+\end{remark}
+
+\subsection{Monotonicity of payments in capital}
+\begin{lemma}
+In the clearing model \eqref{eq:rv}, the greatest clearing vector $p^\ast(x)$ is non-decreasing in $x$. So is the set of solvent banks.
+\end{lemma}
+\begin{proof}
+$\Phi(p;x)$ is non-decreasing in $(p,x)$. If $x\le x'$, then $p^\ast(x)=\Phi(p^\ast(x);x)\le\Phi(p^\ast(x);x')$. So $p^\ast(x)$ is a post-fixed point of $\Phi(\cdot;x')$, and by Tarski's theorem $p^\ast(x)\le p^\ast(x')$. A bank solvent at $(p^\ast(x),x)$ has $x_i+(\Pi^\top p^\ast(x))_i\ge\bar p_i$. This inequality is preserved at $(p^\ast(x'),x')$.
+\end{proof}
+\noindent With fire sales and leverage targeting, monotonicity can fail: a bank's sales can lower prices for others. The test suite checks monotonicity only in the pure clearing model, where it is a theorem.
+
+\subsection{Rockafellar--Uryasev representation}
+\begin{proposition}
+For equally weighted losses $L_1,\dots,L_N$ and $\alpha\in(0,1)$, let $F(\eta)=\eta+\frac{1}{(1-\alpha)N}\sum_s(L_s-\eta)^+$. Then $F$ is convex and piecewise linear, its minimum is attained at $\eta^\ast=\text{VaR}_\alpha$ (the $\lceil\alpha N\rceil$-th order statistic), and $\min F=\text{CVaR}_\alpha$. When $(1-\alpha)N=m$ is an integer, $\min F$ equals the mean of the $m$ largest losses.
+\end{proposition}
+\begin{proof}
+$F$ is a sum of convex piecewise-linear functions of $\eta$. Its right derivative is $1-\#\{s:L_s>\eta\}/((1-\alpha)N)$. This is non-positive while more than $(1-\alpha)N$ losses exceed $\eta$ and non-negative afterwards, so the minimum is at the $\lceil\alpha N\rceil$-th order statistic. With $m=(1-\alpha)N$ an integer, $F(L_{(N-m)})=L_{(N-m)}+\frac1m\sum_{s>N-m}(L_{(s)}-L_{(N-m)})=\frac1m\sum_{s>N-m}L_{(s)}$.
+\end{proof}
+\noindent For a \emph{fixed} loss vector, the epigraph form of $F$ is a linear programme. The SLP solver uses this by linearising $L(c)$ around the current allocation, which is valid only within a trust region. $L(c)$ itself is discontinuous: defaults switch on at thresholds. So the full problem is not convex, and no solver here comes with a global guarantee.
+
+\subsection{What the exhaustive grid does and does not establish}
+Let $\mathcal G_u=\{c\in(B/u)\mathbb Z^n_{\ge0}:\sum c_i=B\}$, with $|\mathcal G_u|=\binom{u+n-1}{n-1}$ (3{,}003 for $u=10$, $n=6$). Evaluating every $c\in\mathcal G_u$ on the same scenarios gives the exact minimiser of the \emph{sample} objective over $\mathcal G_u$. This is a global statement on a finite set, and it bounds what any local method can find on that set.
+
+It does \emph{not} establish optimality on the simplex, because the objective is discontinuous between grid points. It also does not establish optimality for the population objective: the argmin of a sample ES is itself a random variable. Section~\ref{sec:audit} estimates its sampling variability across shock seeds and networks.

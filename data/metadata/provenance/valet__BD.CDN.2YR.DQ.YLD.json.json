@@ -1,0 +1,12 @@
+{
+  "source": "Bank of Canada Valet",
+  "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/json?start_date=1995-01-01",
+  "local_path": "data/raw/valet/BD.CDN.2YR.DQ.YLD.json",
+  "retrieved_utc": "2026-12-06T10:21:10+00:00",
+  "sha256": "916391a6765936b249e504bdf278d8239feaf3b44f9f3d46a48e9f8b63a3b0ab",
+  "n_bytes": 836756,
+  "data_class": "observed",
+  "description": "GoC benchmark bond yield, 2 year",
+  "licence_note": "Bank of Canada terms of use https://www.bankofcanada.ca/terms/",
+  "extra": {}
+}

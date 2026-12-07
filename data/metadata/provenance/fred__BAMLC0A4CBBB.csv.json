@@ -1,0 +1,12 @@
+{
+  "source": "FRED (Federal Reserve Bank of St. Louis)",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A4CBBB",
+  "local_path": "data/raw/fred/BAMLC0A4CBBB.csv",
+  "retrieved_utc": "2026-12-06T10:21:14+00:00",
+  "sha256": "e9a83bb0a7e0460dc98528d53bbefad11f1294dfae9189585b6881b5c37178b2",
+  "n_bytes": 12702,
+  "data_class": "observed",
+  "description": "ICE BofA BBB US corporate OAS",
+  "licence_note": "FRED terms of use; underlying series copyright of original source (OECD/BIS/ICE/CBOE)",
+  "extra": {}
+}

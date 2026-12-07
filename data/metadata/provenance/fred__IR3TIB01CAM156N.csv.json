@@ -1,0 +1,12 @@
+{
+  "source": "FRED (Federal Reserve Bank of St. Louis)",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CAM156N",
+  "local_path": "data/raw/fred/IR3TIB01CAM156N.csv",
+  "retrieved_utc": "2026-12-06T10:21:14+00:00",
+  "sha256": "fcbb70c4153d87812a3f00768ac8757c931fb38328211858e94a12f457a28949",
+  "n_bytes": 19687,
+  "data_class": "observed",
+  "description": "Canada 3-month interbank rate (OECD via FRED)",
+  "licence_note": "FRED terms of use; underlying series copyright of original source (OECD/BIS/ICE/CBOE)",
+  "extra": {}
+}

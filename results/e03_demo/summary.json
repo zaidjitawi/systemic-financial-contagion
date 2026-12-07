@@ -1,0 +1,176 @@
+{
+  "label": "SYNTHETIC (Appendix C)",
+  "balance_sheets": [
+    {
+      "index": "A",
+      "external_assets": 55.000000000000014,
+      "interbank_assets": 5.0,
+      "total_assets": 60.000000000000014,
+      "interbank_liabilities": 20.0,
+      "external_liabilities": 30.00000000000001,
+      "wholesale_funding": 9.000000000000004,
+      "equity": 10.0,
+      "equity_to_assets": 0.16666666666666663,
+      "marketable_assets": 22.000000000000004
+    },
+    {
+      "index": "B",
+      "external_assets": 38.00000000000001,
+      "interbank_assets": 12.0,
+      "total_assets": 50.00000000000001,
+      "interbank_liabilities": 13.0,
+      "external_liabilities": 30.000000000000007,
+      "wholesale_funding": 9.000000000000002,
+      "equity": 7.0,
+      "equity_to_assets": 0.13999999999999999,
+      "marketable_assets": 15.200000000000003
+    },
+    {
+      "index": "C",
+      "external_assets": 42.00000000000001,
+      "interbank_assets": 12.0,
+      "total_assets": 54.00000000000001,
+      "interbank_liabilities": 15.0,
+      "external_liabilities": 30.000000000000007,
+      "wholesale_funding": 9.000000000000002,
+      "equity": 9.0,
+      "equity_to_assets": 0.16666666666666666,
+      "marketable_assets": 16.800000000000004
+    },
+    {
+      "index": "D",
+      "external_assets": 31.000000000000004,
+      "interbank_assets": 13.0,
+      "total_assets": 44.0,
+      "interbank_liabilities": 8.0,
+      "external_liabilities": 30.0,
+      "wholesale_funding": 9.0,
+      "equity": 6.0,
+      "equity_to_assets": 0.13636363636363635,
+      "marketable_assets": 12.400000000000002
+    },
+    {
+      "index": "E",
+      "external_assets": 34.0,
+      "interbank_assets": 11.0,
+      "total_assets": 45.0,
+      "interbank_liabilities": 7.0,
+      "external_liabilities": 30.0,
+      "wholesale_funding": 9.0,
+      "equity": 8.0,
+      "equity_to_assets": 0.17777777777777778,
+      "marketable_assets": 13.600000000000003
+    },
+    {
+      "index": "F",
+      "external_assets": 25.000000000000007,
+      "interbank_assets": 15.0,
+      "total_assets": 40.00000000000001,
+      "interbank_liabilities": 5.0,
+      "external_liabilities": 30.000000000000007,
+      "wholesale_funding": 9.000000000000002,
+      "equity": 5.0,
+      "equity_to_assets": 0.12499999999999997,
+      "marketable_assets": 10.000000000000002
+    }
+  ],
+  "fixed_recovery": {
+    "defaulted": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true,
+      "E": true,
+      "F": true
+    },
+    "default_round": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "D": 2,
+      "E": 3,
+      "F": 3
+    },
+    "rounds": 4,
+    "system_failure_rate": 1.0,
+    "equity_destroyed": 45.0
+  },
+  "eisenberg_noe": {
+    "payments": {
+      "A": 45.0,
+      "B": 43.0,
+      "C": 45.0,
+      "D": 38.0,
+      "E": 37.0,
+      "F": 35.0
+    },
+    "defaults": {
+      "A": true,
+      "B": false,
+      "C": false,
+      "D": false,
+      "E": false,
+      "F": false
+    },
+    "recovery": {
+      "A": 0.9,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "E": 1.0,
+      "F": 1.0
+    },
+    "equity_after": {
+      "A": -5.0,
+      "B": 5.8,
+      "C": 8.2,
+      "D": 6.0,
+      "E": 8.0,
+      "F": 5.0
+    }
+  },
+  "rogers_veraart_090_095": {
+    "payments": [
+      40.75,
+      43.0,
+      45.0,
+      38.0,
+      37.0,
+      35.0
+    ],
+    "defaults": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "failure_rate_by_recovery": {
+    "0.0": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.3": 0.6666666666666666,
+    "0.4": 0.3333333333333333,
+    "0.5": 0.16666666666666666,
+    "0.6": 0.16666666666666666,
+    "0.7": 0.16666666666666666,
+    "0.8": 0.16666666666666666,
+    "0.9": 0.16666666666666666,
+    "1.0": 0.16666666666666666
+  },
+  "engine": {
+    "defaults": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "systemic_loss": 19.304381642494583,
+    "fire_sale_loss": 0.055566320237270345,
+    "default_costs": 4.248815322257328
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source": "Statistics Canada WDS",
+  "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%222062815%22&startRefPeriod=1995-01-01&endReferencePeriod=2030-12-31",
+  "local_path": "data/raw/statcan/v2062815.json",
+  "retrieved_utc": "2026-12-06T10:21:16+00:00",
+  "sha256": "1ca71d79e59f264e88a73ffcc4bcdc3848cfedb83782914ff081579b5f8cae12",
+  "n_bytes": 87097,
+  "data_class": "observed",
+  "description": "Unemployment rate, Canada, 15+ (Table 14-10-0287)",
+  "licence_note": "Statistics Canada Open Licence",
+  "extra": {}
+}

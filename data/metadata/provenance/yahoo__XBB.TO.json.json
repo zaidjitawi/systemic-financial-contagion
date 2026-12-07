@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XBB.TO?period1=946684800&period2=1796552479&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/XBB.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:20+00:00",
+  "sha256": "62dfff863341cdaf97176e8a161c05a7ab843f790c90c5a4d5991e40d6d2d9bc",
+  "n_bytes": 715923,
+  "data_class": "observed",
+  "description": "iShares Core Canadian Universe Bond ETF",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

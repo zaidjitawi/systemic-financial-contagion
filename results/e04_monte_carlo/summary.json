@@ -1,0 +1,403 @@
+{
+  "gaussian": {
+    "n_scenarios": 20000,
+    "n_nonconverged": 0,
+    "expected_loss": 8.171118530369256,
+    "expected_loss_se": 0.8465225952663924,
+    "crisis_prob": 0.0457,
+    "crisis_prob_se": 0.0014766771820543582,
+    "expected_defaults": 0.02465,
+    "prob_any_default": 0.00755,
+    "max_defaults": 6,
+    "expected_contagion_defaults": 0.02345,
+    "expected_shock_loss": -1.0716456565355803,
+    "expected_fire_sale_loss": 6.678703267737923,
+    "expected_default_costs": 2.564060919166995,
+    "expected_external_creditor_loss": 3.1507009761251923,
+    "expected_interbank_loss_transfer": 0.04647245056963286,
+    "tail_amplification_ratio_95": 1.794697788268009,
+    "mean_rounds": 1.43915,
+    "max_rounds": 29,
+    "pd": {
+      "RBC": 0.0061,
+      "TD": 0.006,
+      "BMO": 0.0051,
+      "BNS": 0.00195,
+      "CIBC": 0.0013,
+      "NBC": 0.0042
+    },
+    "VaR_95": 162.55006287300927,
+    "CVaR_95": 293.8710799936434,
+    "CVaR_95_se": 9.812424451961435,
+    "tail_obs_95": 1000.0000000000009,
+    "tail_reliable_95": true,
+    "VaR_99": 221.03763051089527,
+    "CVaR_99": 732.338086956166,
+    "CVaR_99_se": 45.66608695140145,
+    "tail_obs_99": 200.00000000000017,
+    "tail_reliable_99": true,
+    "VaR_99.5": 947.0778463420829,
+    "CVaR_99.5": 1077.6887648808035,
+    "CVaR_99.5_se": 15.468363809087771,
+    "tail_obs_99.5": 100.00000000000009,
+    "tail_reliable_99.5": true,
+    "runtime_s": 0.10589866699956474,
+    "ci95_CVaR_99_bootstrap": [
+      649.4401941084444,
+      821.5350804428265
+    ],
+    "MES_95": {
+      "RBC": 55.600079126321354,
+      "TD": 48.55251631108889,
+      "BMO": 35.786707629802166,
+      "BNS": 35.97292384351116,
+      "CIBC": 27.26683511714469,
+      "NBC": 27.60975968443214
+    },
+    "CoVaR": [
+      {
+        "index": "RBC",
+        "CoVaR": 1065.5869359964227,
+        "CoVaR_median": 39.20849003739431,
+        "DeltaCoVaR": 1026.3784459590283,
+        "n_distress": 1001
+      },
+      {
+        "index": "TD",
+        "CoVaR": 1065.5869359964227,
+        "CoVaR_median": 45.534306676277765,
+        "DeltaCoVaR": 1020.0526293201449,
+        "n_distress": 1001
+      },
+      {
+        "index": "BMO",
+        "CoVaR": 1065.5869359964227,
+        "CoVaR_median": 41.021437243456035,
+        "DeltaCoVaR": 1024.5654987529665,
+        "n_distress": 1001
+      },
+      {
+        "index": "BNS",
+        "CoVaR": 1065.5869359964227,
+        "CoVaR_median": 44.51461646929636,
+        "DeltaCoVaR": 1021.0723195271263,
+        "n_distress": 1001
+      },
+      {
+        "index": "CIBC",
+        "CoVaR": 1065.5869359964227,
+        "CoVaR_median": 41.50702516260628,
+        "DeltaCoVaR": 1024.0799108338165,
+        "n_distress": 1001
+      },
+      {
+        "index": "NBC",
+        "CoVaR": 1065.5869359964227,
+        "CoVaR_median": 41.1584041179691,
+        "DeltaCoVaR": 1024.4285318784537,
+        "n_distress": 1001
+      }
+    ]
+  },
+  "student_t": {
+    "n_scenarios": 20000,
+    "n_nonconverged": 0,
+    "expected_loss": 15.657929009568074,
+    "expected_loss_se": 1.1380473224421694,
+    "crisis_prob": 0.0374,
+    "crisis_prob_se": 0.0013416638923366762,
+    "expected_defaults": 0.06675,
+    "prob_any_default": 0.0167,
+    "max_defaults": 6,
+    "expected_contagion_defaults": 0.05875,
+    "expected_shock_loss": -0.45902919603030123,
+    "expected_fire_sale_loss": 9.191953146849325,
+    "expected_default_costs": 6.925005058749133,
+    "expected_external_creditor_loss": 8.927055337882377,
+    "expected_interbank_loss_transfer": 0.12445057622962427,
+    "tail_amplification_ratio_95": 2.6134165546116286,
+    "mean_rounds": 1.5598,
+    "max_rounds": 29,
+    "pd": {
+      "RBC": 0.01505,
+      "TD": 0.01485,
+      "BMO": 0.01335,
+      "BNS": 0.00515,
+      "CIBC": 0.0072,
+      "NBC": 0.01115
+    },
+    "VaR_95": 150.43704368951387,
+    "CVaR_95": 468.8084579653345,
+    "CVaR_95_se": 17.157382774065454,
+    "tail_obs_95": 1000.0000000000009,
+    "tail_reliable_95": true,
+    "VaR_99": 1027.546406918617,
+    "CVaR_99": 1217.941566840105,
+    "CVaR_99_se": 17.855845647273128,
+    "tail_obs_99": 200.00000000000017,
+    "tail_reliable_99": true,
+    "VaR_99.5": 1173.8068123323,
+    "CVaR_99.5": 1341.9982764902265,
+    "CVaR_99.5_se": 22.67827207296292,
+    "tail_obs_99.5": 100.00000000000009,
+    "tail_reliable_99.5": true,
+    "runtime_s": 0.10755095900094602,
+    "ci95_CVaR_99_bootstrap": [
+      1181.063912325548,
+      1254.8759730993547
+    ],
+    "MES_95": {
+      "RBC": 73.3772467802948,
+      "TD": 63.67251457701126,
+      "BMO": 45.531243446588505,
+      "BNS": 45.22494830503501,
+      "CIBC": 34.06537993379975,
+      "NBC": 28.256327548056635
+    },
+    "CoVaR": [
+      {
+        "index": "RBC",
+        "CoVaR": 1283.408645273293,
+        "CoVaR_median": 32.42643012811379,
+        "DeltaCoVaR": 1250.982215145179,
+        "n_distress": 1001
+      },
+      {
+        "index": "TD",
+        "CoVaR": 1283.408645273293,
+        "CoVaR_median": 36.07501959159799,
+        "DeltaCoVaR": 1247.333625681695,
+        "n_distress": 1001
+      },
+      {
+        "index": "BMO",
+        "CoVaR": 1283.408645273293,
+        "CoVaR_median": 33.306771894898134,
+        "DeltaCoVaR": 1250.1018733783949,
+        "n_distress": 1001
+      },
+      {
+        "index": "BNS",
+        "CoVaR": 1283.408645273293,
+        "CoVaR_median": 34.638009257331305,
+        "DeltaCoVaR": 1248.7706360159616,
+        "n_distress": 1001
+      },
+      {
+        "index": "CIBC",
+        "CoVaR": 1283.408645273293,
+        "CoVaR_median": 32.42643012811379,
+        "DeltaCoVaR": 1250.982215145179,
+        "n_distress": 1001
+      },
+      {
+        "index": "NBC",
+        "CoVaR": 1283.408645273293,
+        "CoVaR_median": 31.799249301436703,
+        "DeltaCoVaR": 1251.6093959718562,
+        "n_distress": 1001
+      }
+    ]
+  },
+  "jump": {
+    "n_scenarios": 20000,
+    "n_nonconverged": 0,
+    "expected_loss": 17.955390926725766,
+    "expected_loss_se": 1.1831295009576193,
+    "crisis_prob": 0.0618,
+    "crisis_prob_se": 0.0017026561602390543,
+    "expected_defaults": 0.07435,
+    "prob_any_default": 0.01915,
+    "max_defaults": 6,
+    "expected_contagion_defaults": 0.069,
+    "expected_shock_loss": -0.5560501366319062,
+    "expected_fire_sale_loss": 10.938890971545213,
+    "expected_default_costs": 7.572550091812546,
+    "expected_external_creditor_loss": 9.565199762282619,
+    "expected_interbank_loss_transfer": 0.13579911262877375,
+    "tail_amplification_ratio_95": 2.635426550507899,
+    "mean_rounds": 1.63525,
+    "max_rounds": 29,
+    "pd": {
+      "RBC": 0.0167,
+      "TD": 0.01655,
+      "BMO": 0.01515,
+      "BNS": 0.0062,
+      "CIBC": 0.0058,
+      "NBC": 0.01395
+    },
+    "VaR_95": 177.16760150372073,
+    "CVaR_95": 507.1172470820726,
+    "CVaR_95_se": 17.01910363950458,
+    "tail_obs_95": 1000.0000000000009,
+    "tail_reliable_95": true,
+    "VaR_99": 1064.2544088757154,
+    "CVaR_99": 1187.176670689372,
+    "CVaR_99_se": 10.984635211092302,
+    "tail_obs_99": 200.00000000000017,
+    "tail_reliable_99": true,
+    "VaR_99.5": 1173.6892914326902,
+    "CVaR_99.5": 1260.370601342355,
+    "CVaR_99.5_se": 11.871002804781607,
+    "tail_obs_99.5": 100.00000000000009,
+    "tail_reliable_99.5": true,
+    "runtime_s": 0.11725583299994469,
+    "ci95_CVaR_99_bootstrap": [
+      1163.4595900221584,
+      1204.809018099819
+    ],
+    "MES_95": {
+      "RBC": 80.17883747803766,
+      "TD": 69.48562012976238,
+      "BMO": 49.8889238013868,
+      "BNS": 49.743171155209886,
+      "CIBC": 36.25897191388651,
+      "NBC": 30.119220214947767
+    },
+    "CoVaR": [
+      {
+        "index": "RBC",
+        "CoVaR": 1232.6589516495956,
+        "CoVaR_median": 34.246788089645634,
+        "DeltaCoVaR": 1198.41216355995,
+        "n_distress": 1001
+      },
+      {
+        "index": "TD",
+        "CoVaR": 1232.6589516495956,
+        "CoVaR_median": 40.88117275612569,
+        "DeltaCoVaR": 1191.77777889347,
+        "n_distress": 1001
+      },
+      {
+        "index": "BMO",
+        "CoVaR": 1232.6589516495956,
+        "CoVaR_median": 35.9656400925096,
+        "DeltaCoVaR": 1196.693311557086,
+        "n_distress": 1001
+      },
+      {
+        "index": "BNS",
+        "CoVaR": 1232.6589516495956,
+        "CoVaR_median": 37.349111527462924,
+        "DeltaCoVaR": 1195.3098401221328,
+        "n_distress": 1001
+      },
+      {
+        "index": "CIBC",
+        "CoVaR": 1232.6589516495956,
+        "CoVaR_median": 37.26742485151533,
+        "DeltaCoVaR": 1195.3915267980801,
+        "n_distress": 1001
+      },
+      {
+        "index": "NBC",
+        "CoVaR": 1232.6589516495956,
+        "CoVaR_median": 34.679926075255025,
+        "DeltaCoVaR": 1197.9790255743405,
+        "n_distress": 1001
+      }
+    ]
+  },
+  "regime": {
+    "n_scenarios": 20000,
+    "n_nonconverged": 0,
+    "expected_loss": 21.635308571299948,
+    "expected_loss_se": 1.403339897000627,
+    "crisis_prob": 0.0431,
+    "crisis_prob_se": 0.0014360081824279414,
+    "expected_defaults": 0.0998,
+    "prob_any_default": 0.02055,
+    "max_defaults": 6,
+    "expected_contagion_defaults": 0.0877,
+    "expected_shock_loss": -0.3150728401709055,
+    "expected_fire_sale_loss": 11.860222272020396,
+    "expected_default_costs": 10.09015913945054,
+    "expected_external_creditor_loss": 14.06744909298364,
+    "expected_interbank_loss_transfer": 0.19117840487047139,
+    "tail_amplification_ratio_95": 2.891532344455947,
+    "mean_rounds": 1.68525,
+    "max_rounds": 29,
+    "pd": {
+      "RBC": 0.01995,
+      "TD": 0.0199,
+      "BMO": 0.01915,
+      "BNS": 0.0121,
+      "CIBC": 0.0129,
+      "NBC": 0.0158
+    },
+    "VaR_95": 156.89630414767106,
+    "CVaR_95": 610.422963401702,
+    "CVaR_95_se": 22.028440701266476,
+    "tail_obs_95": 1000.0000000000009,
+    "tail_reliable_95": true,
+    "VaR_99": 1209.5393444165686,
+    "CVaR_99": 1427.786037987849,
+    "CVaR_99_se": 17.964521652807626,
+    "tail_obs_99": 200.00000000000017,
+    "tail_reliable_99": true,
+    "VaR_99.5": 1426.7811414586417,
+    "CVaR_99.5": 1522.3593754625915,
+    "CVaR_99.5_se": 14.615581844963087,
+    "tail_obs_99.5": 100.00000000000009,
+    "tail_reliable_99.5": true,
+    "runtime_s": 0.12235454199981177,
+    "ci95_CVaR_99_bootstrap": [
+      1398.0947988278704,
+      1463.9276216577236
+    ],
+    "MES_95": {
+      "RBC": 83.95607697212662,
+      "TD": 72.84826242363108,
+      "BMO": 51.99569356340106,
+      "BNS": 52.029450373534026,
+      "CIBC": 39.07607496254798,
+      "NBC": 28.99641757506635
+    },
+    "CoVaR": [
+      {
+        "index": "RBC",
+        "CoVaR": 1487.1560282212845,
+        "CoVaR_median": 34.24934431000702,
+        "DeltaCoVaR": 1452.9066839112775,
+        "n_distress": 1001
+      },
+      {
+        "index": "TD",
+        "CoVaR": 1487.1560282212845,
+        "CoVaR_median": 36.96514459882928,
+        "DeltaCoVaR": 1450.1908836224552,
+        "n_distress": 1001
+      },
+      {
+        "index": "BMO",
+        "CoVaR": 1487.1560282212845,
+        "CoVaR_median": 36.49424771756799,
+        "DeltaCoVaR": 1450.6617805037165,
+        "n_distress": 1001
+      },
+      {
+        "index": "BNS",
+        "CoVaR": 1487.1560282212845,
+        "CoVaR_median": 37.498003266497335,
+        "DeltaCoVaR": 1449.6580249547872,
+        "n_distress": 1001
+      },
+      {
+        "index": "CIBC",
+        "CoVaR": 1487.1560282212845,
+        "CoVaR_median": 36.252916117374866,
+        "DeltaCoVaR": 1450.9031121039097,
+        "n_distress": 1001
+      },
+      {
+        "index": "NBC",
+        "CoVaR": 1487.1560282212845,
+        "CoVaR_median": 35.10109806151229,
+        "DeltaCoVaR": 1452.054930159772,
+        "n_distress": 1001
+      }
+    ]
+  },
+  "convergence_runtime_s": 3.9131374589996994
+}

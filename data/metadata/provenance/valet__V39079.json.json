@@ -1,0 +1,12 @@
+{
+  "source": "Bank of Canada Valet",
+  "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=1995-01-01",
+  "local_path": "data/raw/valet/V39079.json",
+  "retrieved_utc": "2026-12-06T10:21:10+00:00",
+  "sha256": "d1a0b08798e10b1a8ed47e19656d9b091096e3e40de1fddf1a4a3c6c96af32b8",
+  "n_bytes": 541586,
+  "data_class": "observed",
+  "description": "Target for the overnight rate",
+  "licence_note": "Bank of Canada terms of use https://www.bankofcanada.ca/terms/",
+  "extra": {}
+}

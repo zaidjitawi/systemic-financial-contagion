@@ -1,0 +1,624 @@
+{
+  "table": [
+    {
+      "scenario": "baseline",
+      "kind": "hypothetical",
+      "description": "No macro shock: unconditional calibrated distribution",
+      "expected_loss": 15.632799481229258,
+      "ES_99": 1204.4959647153014,
+      "ES_99_se": 24.845059844047867,
+      "crisis_prob": 0.0371,
+      "crisis_prob_se": 0.0018900685172765562,
+      "expected_defaults": 0.0644,
+      "fire_sale_loss": 8.86266398531483,
+      "external_loss": 8.426620537753662,
+      "predicted_bank_return": 0.0,
+      "implied_bank_return": 0.0
+    },
+    {
+      "scenario": "moderate_recession",
+      "kind": "hypothetical",
+      "description": "Mild recession: GDP -2%, unemployment +2pp, house prices -5%, spreads +1pp",
+      "expected_loss": 128.5279158854405,
+      "ES_99": 1422.7176341619477,
+      "ES_99_se": 20.90621652331926,
+      "crisis_prob": 0.1758,
+      "crisis_prob_se": 0.0038064991790357715,
+      "expected_defaults": 0.2721,
+      "fire_sale_loss": 37.76567555362963,
+      "external_loss": 33.67126473954501,
+      "predicted_bank_return": -0.004293215236687356,
+      "implied_bank_return": -0.008813846992217775
+    },
+    {
+      "scenario": "severe_recession",
+      "kind": "hypothetical",
+      "description": "GFC-scale recession: GDP -5%, unemployment +4pp, house prices -15%, spreads +3pp",
+      "expected_loss": 894.729254921048,
+      "ES_99": 1681.1601358391965,
+      "ES_99_se": 18.865541055597276,
+      "crisis_prob": 0.886,
+      "crisis_prob_se": 0.00317811264746862,
+      "expected_defaults": 3.417,
+      "fire_sale_loss": 311.2179947296491,
+      "external_loss": 475.4043347144764,
+      "predicted_bank_return": -0.01643257344238653,
+      "implied_bank_return": -0.03259283685467109
+    },
+    {
+      "scenario": "housing_crash",
+      "kind": "hypothetical",
+      "description": "House prices -30% with mortgage losses beyond the historical range",
+      "expected_loss": 627.9455182875769,
+      "ES_99": 1597.37502031783,
+      "ES_99_se": 16.39343230326455,
+      "crisis_prob": 0.7884,
+      "crisis_prob_se": 0.004084427009997853,
+      "expected_defaults": 2.1424,
+      "fire_sale_loss": 216.4093371963234,
+      "external_loss": 295.2866816542679,
+      "predicted_bank_return": -0.0031019639737105533,
+      "implied_bank_return": -0.023524841294542014
+    },
+    {
+      "scenario": "cre_crisis",
+      "kind": "hypothetical",
+      "description": "Commercial real estate crisis: CRE values -35%, office vacancies",
+      "expected_loss": 394.16502137855844,
+      "ES_99": 1532.3550028487198,
+      "ES_99_se": 14.603036554806895,
+      "crisis_prob": 0.6044,
+      "crisis_prob_se": 0.004889791815609331,
+      "expected_defaults": 1.1779,
+      "fire_sale_loss": 122.77681057158988,
+      "external_loss": 154.34831819694162,
+      "predicted_bank_return": -0.009384693287276931,
+      "implied_bank_return": -0.017863850946928116
+    },
+    {
+      "scenario": "rate_shock",
+      "kind": "hypothetical",
+      "description": "Rapid tightening: policy +3pp, 10y +2pp, mark-to-market losses on bonds",
+      "expected_loss": 790.722803146212,
+      "ES_99": 1571.4383531671763,
+      "ES_99_se": 15.845882136817409,
+      "crisis_prob": 0.7633,
+      "crisis_prob_se": 0.004250565962316077,
+      "expected_defaults": 2.964,
+      "fire_sale_loss": 276.9315893888489,
+      "external_loss": 388.5182428981395,
+      "predicted_bank_return": 0.002103680210017321,
+      "implied_bank_return": -0.02218189118580771
+    },
+    {
+      "scenario": "credit_spread_shock",
+      "kind": "hypothetical",
+      "description": "Credit spreads +4pp with corporate defaults",
+      "expected_loss": 1413.097760023586,
+      "ES_99": 1896.7884269932786,
+      "ES_99_se": 18.966022044016484,
+      "crisis_prob": 0.9876,
+      "crisis_prob_se": 0.0011066273085370687,
+      "expected_defaults": 5.7868,
+      "fire_sale_loss": 462.70195368216315,
+      "external_loss": 867.3242357850164,
+      "predicted_bank_return": -0.02524211574986141,
+      "implied_bank_return": -0.046718551570747176
+    },
+    {
+      "scenario": "liquidity_crisis",
+      "kind": "hypothetical",
+      "description": "Market liquidity crisis: 3x price impact, faster wholesale runs",
+      "expected_loss": 1337.8511656457542,
+      "ES_99": 2117.924563298732,
+      "ES_99_se": 10.342501427775012,
+      "crisis_prob": 0.8395,
+      "crisis_prob_se": 0.003670691351775575,
+      "expected_defaults": 4.3308,
+      "fire_sale_loss": 737.3057642612329,
+      "external_loss": 899.0034412299383,
+      "predicted_bank_return": -0.014671432698393655,
+      "implied_bank_return": -0.020472495324373632
+    },
+    {
+      "scenario": "multi_factor_crisis",
+      "kind": "hypothetical",
+      "description": "Correlated multi-factor crisis: severe recession + housing crash + illiquidity",
+      "expected_loss": 1714.4655753230036,
+      "ES_99": 2244.5123164032366,
+      "ES_99_se": 12.514558636519942,
+      "crisis_prob": 0.9783,
+      "crisis_prob_se": 0.0014570212764403975,
+      "expected_defaults": 5.7334,
+      "fire_sale_loss": 788.8331777168854,
+      "external_loss": 1176.857793780247,
+      "predicted_bank_return": -0.019959566837660835,
+      "implied_bank_return": -0.04855291425222173
+    },
+    {
+      "scenario": "var_severe_estimated",
+      "kind": "estimated",
+      "description": "VAR 1%-quantile GDP path (statistically estimated)",
+      "expected_loss": 555.806345505609,
+      "ES_99": 1515.502898596696,
+      "ES_99_se": 12.636324068736565,
+      "crisis_prob": 0.8163,
+      "crisis_prob_se": 0.003872393445919461,
+      "expected_defaults": 1.8168,
+      "fire_sale_loss": 183.546282991804,
+      "external_loss": 238.48297391137615,
+      "predicted_bank_return": -0.02186581346404456,
+      "implied_bank_return": -0.02272181746278249
+    }
+  ],
+  "decomposition": {
+    "baseline": {
+      "macro": {},
+      "estimated": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.0
+    },
+    "moderate_recession": {
+      "macro": {
+        "gdp_growth": -2.0,
+        "unemp_change": 2.0,
+        "policy_change": -1.0,
+        "d_goc10": -0.5,
+        "hpi_growth": -5.0,
+        "d_credit_spread": 1.0,
+        "d_vix": 10.0
+      },
+      "estimated": {
+        "gov_bonds": 0.007368957895383346,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.005718891243237273,
+        "equities": -0.10864751360607626,
+        "res_mortgages": -0.001484072229099909,
+        "cre": -0.004452216687299728,
+        "corp_loans": -0.002968144458199818,
+        "consumer_loans": -0.003710180572749773
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": 0.007368957895383346,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.005718891243237273,
+        "equities": -0.10864751360607626,
+        "res_mortgages": -0.001484072229099909,
+        "cre": -0.004452216687299728,
+        "corp_loans": -0.002968144458199818,
+        "consumer_loans": -0.003710180572749773
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.2
+    },
+    "severe_recession": {
+      "macro": {
+        "gdp_growth": -5.0,
+        "unemp_change": 4.0,
+        "policy_change": -2.0,
+        "d_goc10": -1.0,
+        "hpi_growth": -15.0,
+        "d_credit_spread": 3.0,
+        "d_vix": 30.0
+      },
+      "estimated": {
+        "gov_bonds": 0.008916814179078348,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0024275299954214908,
+        "equities": -0.3049419742856025,
+        "res_mortgages": -0.005680387437855932,
+        "cre": -0.017041162313567802,
+        "corp_loans": -0.011360774875711865,
+        "consumer_loans": -0.014200968594639833
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": -0.015,
+        "consumer_loans": -0.02
+      },
+      "total": {
+        "gov_bonds": 0.008916814179078348,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0024275299954214908,
+        "equities": -0.3049419742856025,
+        "res_mortgages": -0.005680387437855932,
+        "cre": -0.017041162313567802,
+        "corp_loans": -0.026360774875711864,
+        "consumer_loans": -0.034200968594639836
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.5
+    },
+    "housing_crash": {
+      "macro": {
+        "gdp_growth": -3.0,
+        "unemp_change": 3.0,
+        "policy_change": -1.5,
+        "hpi_growth": -30.0,
+        "d_credit_spread": 1.5,
+        "d_vix": 15.0
+      },
+      "estimated": {
+        "gov_bonds": -0.0030210784924132646,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.00421769051273429,
+        "equities": -0.17037046694324062,
+        "res_mortgages": -0.0010722822722031337,
+        "cre": -0.0032168468166094014,
+        "corp_loans": -0.0021445645444062673,
+        "consumer_loans": -0.002680705680507835
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": -0.03,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": -0.03
+      },
+      "total": {
+        "gov_bonds": -0.0030210784924132646,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.00421769051273429,
+        "equities": -0.17037046694324062,
+        "res_mortgages": -0.03107228227220313,
+        "cre": -0.0032168468166094014,
+        "corp_loans": -0.0021445645444062673,
+        "consumer_loans": -0.032680705680507835
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.3
+    },
+    "cre_crisis": {
+      "macro": {
+        "gdp_growth": -1.5,
+        "unemp_change": 1.0,
+        "d_credit_spread": 1.5,
+        "d_vix": 10.0
+      },
+      "estimated": {
+        "gov_bonds": -0.0063099736370645304,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.009807624148052457,
+        "equities": -0.1259651647628606,
+        "res_mortgages": -0.003244086755131926,
+        "cre": -0.00973226026539578,
+        "corp_loans": -0.006488173510263852,
+        "consumer_loans": -0.008110216887829817
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": -0.12,
+        "corp_loans": -0.01,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": -0.0063099736370645304,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.009807624148052457,
+        "equities": -0.1259651647628606,
+        "res_mortgages": -0.003244086755131926,
+        "cre": -0.12973226026539578,
+        "corp_loans": -0.016488173510263854,
+        "consumer_loans": -0.008110216887829817
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.2
+    },
+    "rate_shock": {
+      "macro": {
+        "gdp_growth": -1.0,
+        "unemp_change": 1.0,
+        "policy_change": 3.0,
+        "d_goc10": 2.0,
+        "hpi_growth": -10.0,
+        "d_credit_spread": 1.0,
+        "d_vix": 8.0
+      },
+      "estimated": {
+        "gov_bonds": -0.04059415382909725,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.03654617335495618,
+        "equities": -0.08292455554485578,
+        "res_mortgages": 0.0007271970321717937,
+        "cre": 0.0021815910965153817,
+        "corp_loans": 0.0014543940643435874,
+        "consumer_loans": 0.0018179925804294847
+      },
+      "overlay": {
+        "gov_bonds": -0.04,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.05,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": -0.08059415382909725,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.08654617335495618,
+        "equities": -0.08292455554485578,
+        "res_mortgages": 0.0007271970321717937,
+        "cre": 0.0021815910965153817,
+        "corp_loans": 0.0014543940643435874,
+        "consumer_loans": 0.0018179925804294847
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.2
+    },
+    "credit_spread_shock": {
+      "macro": {
+        "gdp_growth": -1.5,
+        "unemp_change": 1.5,
+        "d_credit_spread": 4.0,
+        "d_vix": 20.0
+      },
+      "estimated": {
+        "gov_bonds": -0.018493902640698095,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.03127707737345612,
+        "equities": -0.293614122703169,
+        "res_mortgages": -0.008725656861545973,
+        "cre": -0.026176970584637922,
+        "corp_loans": -0.017451313723091947,
+        "consumer_loans": -0.021814142153864936
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.06,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": -0.02,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": -0.018493902640698095,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.09127707737345611,
+        "equities": -0.293614122703169,
+        "res_mortgages": -0.008725656861545973,
+        "cre": -0.026176970584637922,
+        "corp_loans": -0.03745131372309195,
+        "consumer_loans": -0.021814142153864936
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.3
+    },
+    "liquidity_crisis": {
+      "macro": {
+        "d_credit_spread": 2.0,
+        "d_vix": 25.0
+      },
+      "estimated": {
+        "gov_bonds": -0.010955203164458421,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.01885298555789485,
+        "equities": -0.16532754065603428,
+        "res_mortgages": -0.005071598936557107,
+        "cre": -0.015214796809671326,
+        "corp_loans": -0.010143197873114214,
+        "consumer_loans": -0.01267899734139277
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": -0.010955203164458421,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.01885298555789485,
+        "equities": -0.16532754065603428,
+        "res_mortgages": -0.005071598936557107,
+        "cre": -0.015214796809671326,
+        "corp_loans": -0.010143197873114214,
+        "consumer_loans": -0.01267899734139277
+      },
+      "engine_overrides": {
+        "impact_scale": 3.0,
+        "run_rate": 0.5,
+        "run_trigger": 0.04
+      },
+      "vol_mult": 1.3
+    },
+    "multi_factor_crisis": {
+      "macro": {
+        "gdp_growth": -6.0,
+        "unemp_change": 5.0,
+        "policy_change": -2.0,
+        "d_goc10": -1.0,
+        "hpi_growth": -25.0,
+        "d_credit_spread": 4.0,
+        "d_vix": 40.0
+      },
+      "estimated": {
+        "gov_bonds": 0.0050224451570299615,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.0035070983253543708,
+        "equities": -0.39622790868701524,
+        "res_mortgages": -0.006899593245525662,
+        "cre": -0.020698779736576987,
+        "corp_loans": -0.013799186491051324,
+        "consumer_loans": -0.01724898311381416
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": -0.02,
+        "cre": -0.08,
+        "corp_loans": -0.02,
+        "consumer_loans": -0.03
+      },
+      "total": {
+        "gov_bonds": 0.0050224451570299615,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.0035070983253543708,
+        "equities": -0.39622790868701524,
+        "res_mortgages": -0.02689959324552566,
+        "cre": -0.10069877973657698,
+        "corp_loans": -0.033799186491051326,
+        "consumer_loans": -0.04724898311381416
+      },
+      "engine_overrides": {
+        "impact_scale": 2.0,
+        "run_rate": 0.4
+      },
+      "vol_mult": 1.8
+    },
+    "var_severe_estimated": {
+      "macro": {
+        "gdp_growth": -3.1010102524193512,
+        "hpi_growth": 2.617878990338817,
+        "unemp_change": 0.0,
+        "policy_change": -0.6592052844579694,
+        "d_credit_spread": 2.2414644942439983
+      },
+      "estimated": {
+        "gov_bonds": -0.012105388186123937,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.018851928713957685,
+        "equities": -0.16825216377892355,
+        "res_mortgages": -0.007558541731466082,
+        "cre": -0.022675625194398252,
+        "corp_loans": -0.015117083462932165,
+        "consumer_loans": -0.01889635432866521
+      },
+      "overlay": {
+        "gov_bonds": 0.0,
+        "repo_secured": 0.0,
+        "corp_bonds": 0.0,
+        "equities": 0.0,
+        "res_mortgages": 0.0,
+        "cre": 0.0,
+        "corp_loans": 0.0,
+        "consumer_loans": 0.0
+      },
+      "total": {
+        "gov_bonds": -0.012105388186123937,
+        "repo_secured": 0.0,
+        "corp_bonds": -0.018851928713957685,
+        "equities": -0.16825216377892355,
+        "res_mortgages": -0.007558541731466082,
+        "cre": -0.022675625194398252,
+        "corp_loans": -0.015117083462932165,
+        "consumer_loans": -0.01889635432866521
+      },
+      "engine_overrides": {},
+      "vol_mult": 1.0
+    }
+  },
+  "var_info": {
+    "lag_order_bic": 1,
+    "stable": true,
+    "n_obs": 85,
+    "sample": [
+      "2005-03-31",
+      "2026-06-30"
+    ],
+    "max_root_modulus": 0.9052204276447977
+  },
+  "var_path": [
+    {
+      "index": "h1",
+      "gdp_growth": -0.5843570421904882,
+      "inflation_yoy": 3.3316138523537955,
+      "unemp_change": 0.015987334021197397,
+      "hpi_growth": 0.14312477550771918,
+      "policy_rate": 2.7355824985224477,
+      "term_spread": 0.4329128692767167,
+      "credit_spread": 1.8898523574023933
+    },
+    {
+      "index": "h2",
+      "gdp_growth": 1.64833953194559,
+      "inflation_yoy": 2.316723751512247,
+      "unemp_change": -0.5864754753957705,
+      "hpi_growth": -2.1127328105583985,
+      "policy_rate": 2.885712801861454,
+      "term_spread": 0.36552118899412256,
+      "credit_spread": 3.1321874858523118
+    },
+    {
+      "index": "h3",
+      "gdp_growth": -1.4718277919451361,
+      "inflation_yoy": 1.8094784567349904,
+      "unemp_change": 1.2324046648021483,
+      "hpi_growth": -0.11522953434359257,
+      "policy_rate": 2.2573234784478826,
+      "term_spread": 0.5973085410174841,
+      "credit_spread": 3.404175008822404
+    },
+    {
+      "index": "h4",
+      "gdp_growth": -2.693164950229317,
+      "inflation_yoy": 0.7094143000382633,
+      "unemp_change": 1.034330424775475,
+      "hpi_growth": 4.702716559733089,
+      "policy_rate": 1.5907947155420306,
+      "term_spread": 0.4427596321586203,
+      "credit_spread": 3.7714644942439985
+    }
+  ],
+  "note": "Stress scenario inputs are HYPOTHETICAL unless labelled 'estimated'."
+}

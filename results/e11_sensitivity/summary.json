@@ -1,0 +1,147 @@
+{
+  "method": "morris",
+  "n_runs": 90,
+  "S_per_run": 3000,
+  "params": {
+    "theta": [
+      0.05,
+      0.5,
+      "within-network share of reported interbank positions"
+    ],
+    "alpha": [
+      0.6,
+      1.0,
+      "realisation rate of external assets in default"
+    ],
+    "beta": [
+      0.6,
+      1.0,
+      "realisation rate of interbank assets in default"
+    ],
+    "impact_scale": [
+      0.25,
+      4.0,
+      "price-impact multiplier (market illiquidity)"
+    ],
+    "deleverage_trigger": [
+      0.03,
+      0.05,
+      "equity/assets trigger for forced deleveraging"
+    ],
+    "run_rate": [
+      0.0,
+      0.6,
+      "wholesale run-off per round"
+    ],
+    "vol_mult": [
+      0.7,
+      1.5,
+      "volatility multiplier on all class shocks"
+    ],
+    "class_corr_shift": [
+      0.0,
+      0.6,
+      "correlation stress (pull towards 1)"
+    ]
+  },
+  "CVaR_0.99": [
+    {
+      "index": "alpha",
+      "mu_star": 2762.8759592988536,
+      "sigma": 432.71734990492575,
+      "mu_star_conf": 248.41038540687327
+    },
+    {
+      "index": "impact_scale",
+      "mu_star": 1026.1353184791806,
+      "sigma": 482.8364057347666,
+      "mu_star_conf": 276.7777141069767
+    },
+    {
+      "index": "vol_mult",
+      "mu_star": 606.7781049483337,
+      "sigma": 546.5446324974147,
+      "mu_star_conf": 335.6737623932397
+    },
+    {
+      "index": "class_corr_shift",
+      "mu_star": 143.36962417471585,
+      "sigma": 175.48360068353742,
+      "mu_star_conf": 107.26917215033693
+    },
+    {
+      "index": "deleverage_trigger",
+      "mu_star": 58.83989055505375,
+      "sigma": 140.81185689407303,
+      "mu_star_conf": 68.48325206731961
+    },
+    {
+      "index": "theta",
+      "mu_star": 37.5268388171945,
+      "sigma": 57.34088961127383,
+      "mu_star_conf": 31.578113548727387
+    },
+    {
+      "index": "beta",
+      "mu_star": 32.486158382477434,
+      "sigma": 22.96928953852034,
+      "mu_star_conf": 13.651900786454616
+    },
+    {
+      "index": "run_rate",
+      "mu_star": 0.0,
+      "sigma": 0.0,
+      "mu_star_conf": 0.0
+    }
+  ],
+  "crisis_prob": [
+    {
+      "index": "vol_mult",
+      "mu_star": 0.09994999999999996,
+      "sigma": 0.02796570320152089,
+      "mu_star_conf": 0.016494082458251368
+    },
+    {
+      "index": "impact_scale",
+      "mu_star": 0.0839,
+      "sigma": 0.05722023729027657,
+      "mu_star_conf": 0.03560325274547832
+    },
+    {
+      "index": "deleverage_trigger",
+      "mu_star": 0.031799999999999995,
+      "sigma": 0.02479493675912256,
+      "mu_star_conf": 0.011518372315122894
+    },
+    {
+      "index": "class_corr_shift",
+      "mu_star": 0.020800000000000023,
+      "sigma": 0.010058716507476348,
+      "mu_star_conf": 0.00612263359315188
+    },
+    {
+      "index": "theta",
+      "mu_star": 0.0022500000000000185,
+      "sigma": 0.003216709844269762,
+      "mu_star_conf": 0.002064404003341226
+    },
+    {
+      "index": "alpha",
+      "mu_star": 4.999999999999449e-05,
+      "sigma": 0.00015811388300840154,
+      "mu_star_conf": 8.483463264874395e-05
+    },
+    {
+      "index": "beta",
+      "mu_star": 0.0,
+      "sigma": 0.0,
+      "mu_star_conf": 0.0
+    },
+    {
+      "index": "run_rate",
+      "mu_star": 0.0,
+      "sigma": 0.0,
+      "mu_star_conf": 0.0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Dashboard theme: institutional research style (navy chrome, neutral surfaces).
+# Chart colours come from src/systemic_risk/visualization/style.py (validated palette), not from here.
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1d4e89"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f6f9"
+textColor = "#191919"
+linkColor = "#1d4e89"
+borderColor = "#dfe3ea"
+dataframeBorderColor = "#e6e9ef"
+dataframeHeaderBackgroundColor = "#f4f6f9"
+font = "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+headingFont = "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+codeFont = "'SF Mono', Menlo, Consolas, monospace"
+baseFontSize = 15
+baseRadius = "6px"
+buttonRadius = "6px"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+headingFontSizes = ["2.0rem", "1.45rem", "1.15rem", "1.0rem", "0.95rem", "0.9rem"]
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 600
+showWidgetBorder = true
+blueColor = "#1d4e89"
+greenColor = "#1f7a4d"
+orangeColor = "#b45d09"
+violetColor = "#5b45b0"
+redColor = "#b42828"
+yellowColor = "#8a6a00"
+grayColor = "#5f6670"
+
+[theme.sidebar]
+backgroundColor = "#0f1e33"
+secondaryBackgroundColor = "#182a44"
+textColor = "#e6ebf2"
+borderColor = "#24375a"
+primaryColor = "#8fb8ef"
+linkColor = "#a9c8f2"

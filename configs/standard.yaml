@@ -1,0 +1,88 @@
+# Standard research configuration. Every parameter is documented in METHODOLOGY.md.
+mode: standard
+seed: 20261206
+canada:
+  date: null            # null = latest month-end with M4 data for all six banks
+  theta: 0.25           # CALIBRATED: within-network share of reported interbank positions
+  theta_grid: [0.05, 0.1, 0.25, 0.4, 0.5]
+engine:                 # CALIBRATED assumptions (see METHODOLOGY.md §7)
+  alpha: 0.9
+  beta: 0.95
+  impact_kind: exp
+  impact_scale: 1.0
+  strategy: pecking
+  deleverage_trigger: 0.040
+  deleverage_target: 0.045
+  run_trigger: 0.030
+  run_rate: 0.25
+  resolution_sale_rate: 0.5
+shock:
+  horizon: 1.0
+  nu: 4                 # Student-t degrees of freedom
+  jump_intensity: 0.2
+  regime_prob: 0.1
+  regime_vol_mult: 2.5
+  regime_corr_shift: 0.5
+crisis:
+  min_defaults: 2
+  equity_destruction_share: 0.30
+  defaulted_asset_share: 0.20
+monte_carlo:
+  S_baseline: 20000
+  S_scenario: 10000
+  S_convergence: 100000
+ensemble:
+  n_members: 30
+reconstruction_uncertainty:
+  S: 5000
+importance:
+  proportional_shock: 0.10   # share of the bank's external non-cash assets written down
+  absolute_shock: 50.0       # CAD bn
+optimization:
+  scenario: severe_recession
+  dist: student_t
+  budget: 50.0               # CAD bn (~10% of aggregate Big Six book equity)
+  alpha: 0.99
+  S_opt: 4000
+  S_eval: 20000
+  n_train_networks: 8
+  n_test_networks: 12
+  greedy_steps: 20
+  slp_iters: 10
+  run_de: false
+  frontier_budgets: [0, 10, 25, 50, 100, 150, 200]
+topology:
+  n: 50
+  S: 2000
+  shock_grid: [0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10]
+  leverage_shock: 0.06
+  density_grid: [0.02, 0.05, 0.1, 0.2, 0.4, 0.7]
+  leverage_grid: [0.03, 0.04, 0.055, 0.07, 0.09]
+  illiquidity_grid: [0.25, 0.5, 1, 2, 4, 8]
+  n_seeds: 3
+sensitivity:
+  method: morris
+  n_traj: 10
+  S: 3000
+benchmark:
+  sizes: [1000, 10000, 100000]
+audit:
+  grid_units: 10          # simplex grid step = budget / 10  -> 3003 allocations (+ no intervention)
+  coarse_units: 5         # 252 allocations for seed / network robustness checks
+  S_grid: 2000
+  n_seed_checks: 3
+  n_network_checks: 4
+  n_oos_networks: 2
+  de_iters: 8
+  S_covar: 20000
+  S_liquidity: 5000
+  S_hist: 5000
+  n_networks: 8
+  n_params: 8
+  n_mc: 2
+  S_unc: 2000
+audit_supplement:       # e19: exact-LP QR-CoVaR + blended-allocation robustness on NEW shock samples
+  grid_units: 10          # same fine grid as e18 (3003 allocations)
+  S: 2000                 # same S as the e18 grid
+  n_samples: 3            # new independent shock samples
+  blend_weights: [0.25, 0.5, 0.75]

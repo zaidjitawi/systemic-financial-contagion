@@ -1,0 +1,12 @@
+{
+  "source": "FRED (Federal Reserve Bank of St. Louis)",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01CAQ189S",
+  "local_path": "data/raw/fred/NAEXKP01CAQ189S.csv",
+  "retrieved_utc": "2026-12-06T10:21:12+00:00",
+  "sha256": "2f800dcf0784794040039f7a81094ece7e13336a5b1f620dc7f0830315c7535b",
+  "n_bytes": 7558,
+  "data_class": "observed",
+  "description": "Canada real GDP (OECD MEI via FRED)",
+  "licence_note": "FRED terms of use; underlying series copyright of original source (OECD/BIS/ICE/CBOE)",
+  "extra": {}
+}

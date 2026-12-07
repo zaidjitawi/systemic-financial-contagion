@@ -1,0 +1,29 @@
+\begin{table}[htbp]\centering\small
+\caption{Where does the tail-optimal allocation go? Robustness of the ES-minimising allocation}\label{tab:audargmin}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr}
+\toprule
+ & Allocation (CAD bn) & Objective \\
+\midrule
+Grid argmin, ES at 95.0\% & BNS 50 & 1,425 \\
+Grid argmin, ES at 97.5\% & BNS 50 & 1,487 \\
+Grid argmin, ES at 99.0\% & BNS 50 & 1,605 \\
+Grid argmin, ES at 99.5\% & TD 50 & 1,688 \\
+Greedy, 20 steps (ES 99\%) & TD 7.5, BNS 2.5, CIBC 40 & 1,641 \\
+Greedy, 10 steps (ES 99\%) & TD 10, BMO 10, BNS 30 & 1,653 \\
+SLP from equal (ES 99\%) & RBC 13.9, TD 6.43, BMO 10.79, BNS 11.13, CIBC 7.75 & 1,650 \\
+COBYLA from equal (ES 99\%) & BNS 50 & 1,605 \\
+Differential evolution (ES 99\%) & RBC 30.44, TD 5.24, BMO 3.74, BNS 4.87, CIBC 1.7, NBC 4 & 1,647 \\
+New shock sample 1 (seed 20270206, coarse grid) & CIBC 50 & 1,558 \\
+New shock sample 2 (seed 20270207, coarse grid) & BNS 50 & 1,589 \\
+New shock sample 3 (seed 20270208, coarse grid) & BNS 50 & 1,530 \\
+Held-out network 1 (coarse grid) & BNS 50 & 1,605 \\
+Held-out network 2 (coarse grid) & BNS 50 & 1,605 \\
+Held-out network 3 (coarse grid) & BNS 50 & 1,605 \\
+Held-out network 4 (coarse grid) & BNS 50 & 1,605 \\
+Cash exempt from default haircut (coarse) & TD 50 & 1,480 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Budget CAD 50 bn, severe recession, Student-$t$ shocks. Fine grid: 3,004 allocations (step CAD 5 bn), $S=2,000$ common-random-number scenarios; coarse grid: step CAD 10 bn. Objective = ES of systemic loss at the stated level (ES 99\% unless stated). Objective values from different shock samples or networks are not comparable with each other.}
+\end{table}

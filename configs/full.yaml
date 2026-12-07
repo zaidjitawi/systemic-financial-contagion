@@ -1,0 +1,8 @@
+inherits: standard
+mode: full
+monte_carlo: {S_baseline: 100000, S_scenario: 50000, S_convergence: 200000}
+ensemble: {n_members: 50}
+reconstruction_uncertainty: {S: 20000}
+optimization: {S_opt: 8000, S_eval: 100000, n_train_networks: 12, n_test_networks: 20, greedy_steps: 25, slp_iters: 15, run_de: true}
+topology: {n: 100, S: 4000, n_seeds: 5}
+sensitivity: {method: sobol, S: 4000}

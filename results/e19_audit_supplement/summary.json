@@ -1,0 +1,1222 @@
+{
+  "covar_exact": {
+    "gaussian_baseline": {
+      "distress_threshold": {
+        "RBC": 37.95051901119086,
+        "TD": 32.7979493671678,
+        "BMO": 25.680519843711863,
+        "BNS": 25.657621727221112,
+        "CIBC": 20.745363417391673,
+        "NBC": 24.420355841930984
+      },
+      "distress_jaccard": [
+        {
+          "index": "RBC",
+          "RBC": 1.0,
+          "TD": 0.47858197932053176,
+          "BMO": 0.4796747967479675,
+          "BNS": 0.4796747967479675,
+          "CIBC": 0.49402985074626865,
+          "NBC": 0.4840622683469237
+        },
+        {
+          "index": "TD",
+          "RBC": 0.47858197932053176,
+          "TD": 1.0,
+          "BMO": 0.4731420161883738,
+          "BNS": 0.4371859296482412,
+          "CIBC": 0.46452084857351866,
+          "NBC": 0.4423631123919308
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.4796747967479675,
+          "TD": 0.4731420161883738,
+          "BMO": 1.0,
+          "BNS": 0.46345029239766083,
+          "CIBC": 0.49850299401197606,
+          "NBC": 0.4570596797671033
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.4796747967479675,
+          "TD": 0.4371859296482412,
+          "BMO": 0.46345029239766083,
+          "BNS": 1.0,
+          "CIBC": 0.4929157345264728,
+          "NBC": 0.5294117647058824
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.49402985074626865,
+          "TD": 0.46452084857351866,
+          "BMO": 0.49850299401197606,
+          "BNS": 0.4929157345264728,
+          "CIBC": 1.0,
+          "NBC": 0.5189681335356601
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.4840622683469237,
+          "TD": 0.4423631123919308,
+          "BMO": 0.4570596797671033,
+          "BNS": 0.5294117647058824,
+          "CIBC": 0.5189681335356601,
+          "NBC": 1.0
+        }
+      ],
+      "share_distress_scen_at_max_loss": {
+        "RBC": 0.12287712287712288,
+        "TD": 0.12387612387612387,
+        "BMO": 0.1068931068931069,
+        "BNS": 0.03696303696303696,
+        "CIBC": 0.025974025974025976,
+        "NBC": 0.09090909090909091
+      },
+      "covar_inequality_GE": {
+        "RBC": 1078.172713418973,
+        "TD": 1078.172713418973,
+        "BMO": 1078.172713418973,
+        "BNS": 1078.172713418973,
+        "CIBC": 1078.172713418973,
+        "NBC": 1078.172713418973
+      },
+      "covar_equality_window": {
+        "RBC": 193.66704764607175,
+        "TD": 199.92939633475783,
+        "BMO": 199.41061218898813,
+        "BNS": 199.1231534914935,
+        "CIBC": 196.1389177142649,
+        "NBC": 195.61248090837125
+      },
+      "covar_excluding_own_loss": {
+        "RBC": 932.0984654189731,
+        "TD": 951.3731294189727,
+        "BMO": 990.3934184189729,
+        "BNS": 989.5261247777873,
+        "CIBC": 1027.2803434444052,
+        "NBC": 1042.729475418973
+      },
+      "delta_covar_quantile_regression": {
+        "RBC": 178.7333548464754,
+        "TD": 174.49320067164052,
+        "BMO": 173.6983490111365,
+        "BNS": 168.01950505351698,
+        "CIBC": 165.91371526933196,
+        "NBC": 157.58834874298856
+      },
+      "quantile_regression_solver": {
+        "RBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 4.730035002468763,
+          "check_loss": 93833.2043924076
+        },
+        "TD": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 5.340562267301304,
+          "check_loss": 103247.81951309685
+        },
+        "BMO": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 6.7756458165790034,
+          "check_loss": 107651.10761009948
+        },
+        "BNS": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 6.562771092464269,
+          "check_loss": 110006.78458581536
+        },
+        "CIBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 8.068669889954032,
+          "check_loss": 119992.36555766183
+        },
+        "NBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 6.503981474615882,
+          "check_loss": 142058.45312168793
+        }
+      },
+      "bank_loss_correlation": [
+        {
+          "index": "RBC",
+          "RBC": 1.0,
+          "TD": 0.9113456796742238,
+          "BMO": 0.92578537725361,
+          "BNS": 0.9134193651248302,
+          "CIBC": 0.9109681133412423,
+          "NBC": 0.8679962288131797
+        },
+        {
+          "index": "TD",
+          "RBC": 0.9113456796742238,
+          "TD": 1.0,
+          "BMO": 0.9079356486545402,
+          "BNS": 0.8984098334654483,
+          "CIBC": 0.8948781934300873,
+          "NBC": 0.854468390870796
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.92578537725361,
+          "TD": 0.9079356486545402,
+          "BMO": 0.9999999999999999,
+          "BNS": 0.9112802974229889,
+          "CIBC": 0.9144021176920497,
+          "NBC": 0.8800631503270028
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.9134193651248304,
+          "TD": 0.8984098334654482,
+          "BMO": 0.9112802974229889,
+          "BNS": 1.0,
+          "CIBC": 0.9185474039043102,
+          "NBC": 0.9091100019480386
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.9109681133412422,
+          "TD": 0.8948781934300875,
+          "BMO": 0.9144021176920497,
+          "BNS": 0.9185474039043102,
+          "CIBC": 1.0,
+          "NBC": 0.9225314296970619
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.8679962288131796,
+          "TD": 0.8544683908707961,
+          "BMO": 0.8800631503270028,
+          "BNS": 0.9091100019480386,
+          "CIBC": 0.922531429697062,
+          "NBC": 1.0
+        }
+      ],
+      "n_distinct_distress_sets": 6,
+      "pd": {
+        "RBC": 0.00615,
+        "TD": 0.0062,
+        "BMO": 0.00535,
+        "BNS": 0.00185,
+        "CIBC": 0.0013,
+        "NBC": 0.00455
+      },
+      "qr_crosscheck": {
+        "RBC": {
+          "lp_optimal": true,
+          "lp_slope": 4.730035002468763,
+          "lp_check_loss": 93833.2043924076,
+          "statsmodels_slope": 4.730034991553517,
+          "statsmodels_check_loss": 93833.20439304897,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 6.41375663690269e-07
+        },
+        "TD": {
+          "lp_optimal": true,
+          "lp_slope": 5.340562267301304,
+          "lp_check_loss": 103247.81951309685,
+          "statsmodels_slope": 5.3405623112359635,
+          "statsmodels_check_loss": 103247.81951314441,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 4.755565896630287e-08
+        },
+        "BMO": {
+          "lp_optimal": true,
+          "lp_slope": 6.7756458165790034,
+          "lp_check_loss": 107651.10761009948,
+          "statsmodels_slope": 6.775650065613995,
+          "statsmodels_check_loss": 107651.10761303708,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 2.9375951271504164e-06
+        },
+        "BNS": {
+          "lp_optimal": true,
+          "lp_slope": 6.562771092464269,
+          "lp_check_loss": 110006.78458581536,
+          "statsmodels_slope": 6.562771103761382,
+          "statsmodels_check_loss": 110006.7845862612,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 4.458415787667036e-07
+        },
+        "CIBC": {
+          "lp_optimal": true,
+          "lp_slope": 8.068669889954032,
+          "lp_check_loss": 119992.36555766183,
+          "statsmodels_slope": 8.068669834703076,
+          "statsmodels_check_loss": 119992.36555799711,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 3.3527612686157227e-07
+        },
+        "NBC": {
+          "lp_optimal": true,
+          "lp_slope": 6.503981474615882,
+          "lp_check_loss": 142058.45312168793,
+          "statsmodels_slope": 6.503981487734482,
+          "statsmodels_check_loss": 142058.45312243668,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 7.48754246160388e-07
+        }
+      }
+    },
+    "idiosyncratic_vol_x3": {
+      "distress_threshold": {
+        "RBC": 129.4820550263746,
+        "TD": 100.39103553710902,
+        "BMO": 66.82325949744563,
+        "BNS": 58.6022617313555,
+        "CIBC": 43.56982492095642,
+        "NBC": 28.19197898104801
+      },
+      "distress_jaccard": [
+        {
+          "index": "RBC",
+          "RBC": 1.0,
+          "TD": 0.8710280373831776,
+          "BMO": 0.8640595903165735,
+          "BNS": 0.8640595903165735,
+          "CIBC": 0.8468634686346863,
+          "NBC": 0.43
+        },
+        {
+          "index": "TD",
+          "RBC": 0.8710280373831776,
+          "TD": 1.0,
+          "BMO": 0.8537037037037037,
+          "BNS": 0.8605947955390335,
+          "CIBC": 0.8400735294117647,
+          "NBC": 0.42796005706134094
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.8640595903165735,
+          "TD": 0.8537037037037037,
+          "BMO": 1.0,
+          "BNS": 0.8485687903970452,
+          "CIBC": 0.829981718464351,
+          "NBC": 0.4351254480286738
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.8640595903165735,
+          "TD": 0.8605947955390335,
+          "BMO": 0.8485687903970452,
+          "BNS": 1.0,
+          "CIBC": 0.828310502283105,
+          "NBC": 0.4382183908045977
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.8468634686346863,
+          "TD": 0.8400735294117647,
+          "BMO": 0.829981718464351,
+          "BNS": 0.828310502283105,
+          "CIBC": 1.0,
+          "NBC": 0.4289793004996431
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.43,
+          "TD": 0.42796005706134094,
+          "BMO": 0.4351254480286738,
+          "BNS": 0.4382183908045977,
+          "CIBC": 0.4289793004996431,
+          "NBC": 1.0
+        }
+      ],
+      "share_distress_scen_at_max_loss": {
+        "RBC": 0.8091908091908092,
+        "TD": 0.6633366633366633,
+        "BMO": 0.7432567432567433,
+        "BNS": 0.08291708291708291,
+        "CIBC": 0.17682317682317683,
+        "NBC": 0.2757242757242757
+      },
+      "covar_inequality_GE": {
+        "RBC": 1162.213111391433,
+        "TD": 1162.213111391433,
+        "BMO": 1162.213111391433,
+        "BNS": 1162.213111391433,
+        "CIBC": 1162.213111391433,
+        "NBC": 1161.5459540688887
+      },
+      "covar_equality_window": {
+        "RBC": 1151.6471110400876,
+        "TD": 832.7668540022702,
+        "BMO": 894.0460606034603,
+        "BNS": 974.7477301494159,
+        "CIBC": 966.0437504838187,
+        "NBC": 965.023014633244
+      },
+      "covar_excluding_own_loss": {
+        "RBC": 1016.138863391433,
+        "TD": 1035.4135273914326,
+        "BMO": 1074.4338163914329,
+        "BNS": 1075.7802851162735,
+        "CIBC": 1101.6337471314105,
+        "NBC": 1128.1991835660542
+      },
+      "delta_covar_quantile_regression": {
+        "RBC": 698.4604919726758,
+        "TD": 599.7020190160989,
+        "BMO": 574.8987092737012,
+        "BNS": 528.4252340471063,
+        "CIBC": 513.4825056163646,
+        "NBC": 475.29752495565583
+      },
+      "quantile_regression_solver": {
+        "RBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 5.44713172351654,
+          "check_loss": 217445.0276446068
+        },
+        "TD": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 6.026156595473958,
+          "check_loss": 248097.75911752973
+        },
+        "BMO": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 8.71276809426443,
+          "check_loss": 250467.53162014025
+        },
+        "BNS": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 9.09570381960788,
+          "check_loss": 283446.1437389689
+        },
+        "CIBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 11.956371517330995,
+          "check_loss": 290543.5330331071
+        },
+        "NBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 17.010564253076147,
+          "check_loss": 413447.6165305405
+        }
+      },
+      "bank_loss_correlation": [
+        {
+          "index": "RBC",
+          "RBC": 0.9999999999999998,
+          "TD": 0.7665689290737036,
+          "BMO": 0.7905547084322622,
+          "BNS": 0.7563551627366147,
+          "CIBC": 0.7657912759466039,
+          "NBC": 0.7015996079146458
+        },
+        {
+          "index": "TD",
+          "RBC": 0.7665689290737036,
+          "TD": 1.0,
+          "BMO": 0.7498828056999535,
+          "BNS": 0.7179984960827789,
+          "CIBC": 0.7251072400174601,
+          "NBC": 0.6628341417329392
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.7905547084322622,
+          "TD": 0.7498828056999534,
+          "BMO": 1.0,
+          "BNS": 0.7425806700309787,
+          "CIBC": 0.7544755132362984,
+          "NBC": 0.7042308432323702
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.7563551627366147,
+          "TD": 0.7179984960827788,
+          "BMO": 0.7425806700309786,
+          "BNS": 1.0,
+          "CIBC": 0.7328440288296443,
+          "NBC": 0.7207769886149618
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.7657912759466038,
+          "TD": 0.72510724001746,
+          "BMO": 0.7544755132362985,
+          "BNS": 0.7328440288296444,
+          "CIBC": 1.0,
+          "NBC": 0.7340865181938823
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.7015996079146457,
+          "TD": 0.6628341417329392,
+          "BMO": 0.7042308432323702,
+          "BNS": 0.7207769886149619,
+          "CIBC": 0.7340865181938823,
+          "NBC": 0.9999999999999999
+        }
+      ],
+      "n_distinct_distress_sets": 6,
+      "pd": {
+        "RBC": 0.0405,
+        "TD": 0.0332,
+        "BMO": 0.0372,
+        "BNS": 0.00415,
+        "CIBC": 0.00885,
+        "NBC": 0.0138
+      },
+      "qr_crosscheck": {
+        "RBC": {
+          "lp_optimal": true,
+          "lp_slope": 5.44713172351654,
+          "lp_check_loss": 217445.0276446068,
+          "statsmodels_slope": 5.4471317477990056,
+          "statsmodels_check_loss": 217445.02764563117,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 1.0243675205856562e-06
+        },
+        "TD": {
+          "lp_optimal": true,
+          "lp_slope": 6.026156595473958,
+          "lp_check_loss": 248097.75911752973,
+          "statsmodels_slope": 6.02615316495117,
+          "statsmodels_check_loss": 248097.759128159,
+          "statsmodels_iteration_warning": true,
+          "check_loss_gap_statsmodels_minus_lp": 1.0629271855577826e-05
+        },
+        "BMO": {
+          "lp_optimal": true,
+          "lp_slope": 8.71276809426443,
+          "lp_check_loss": 250467.53162014025,
+          "statsmodels_slope": 8.712768104035217,
+          "statsmodels_check_loss": 250467.53162099447,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 8.542265277355909e-07
+        },
+        "BNS": {
+          "lp_optimal": true,
+          "lp_slope": 9.09570381960788,
+          "lp_check_loss": 283446.1437389689,
+          "statsmodels_slope": 9.095703826408515,
+          "statsmodels_check_loss": 283446.1437397512,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 7.82310962677002e-07
+        },
+        "CIBC": {
+          "lp_optimal": true,
+          "lp_slope": 11.956371517330995,
+          "lp_check_loss": 290543.5330331071,
+          "statsmodels_slope": 11.95637133543379,
+          "statsmodels_check_loss": 290543.5330359532,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 2.846063580363989e-06
+        },
+        "NBC": {
+          "lp_optimal": true,
+          "lp_slope": 17.010564253076147,
+          "lp_check_loss": 413447.6165305405,
+          "statsmodels_slope": 17.01056423890403,
+          "statsmodels_check_loss": 413447.61653133674,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 7.962225936353207e-07
+        }
+      }
+    },
+    "common_factor_corr_halved": {
+      "distress_threshold": {
+        "RBC": 32.552652559317266,
+        "TD": 27.870553785101038,
+        "BMO": 22.03487005605075,
+        "BNS": 22.613612111125576,
+        "CIBC": 18.231083296455154,
+        "NBC": 22.937536144710577
+      },
+      "distress_jaccard": [
+        {
+          "index": "RBC",
+          "RBC": 1.0,
+          "TD": 0.43,
+          "BMO": 0.4538852578068264,
+          "BNS": 0.43615494978479197,
+          "CIBC": 0.46774193548387094,
+          "NBC": 0.4340974212034384
+        },
+        {
+          "index": "TD",
+          "RBC": 0.43,
+          "TD": 1.0,
+          "BMO": 0.43204577968526464,
+          "BNS": 0.3893129770992366,
+          "CIBC": 0.4158415841584158,
+          "NBC": 0.36283185840707965
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.4538852578068264,
+          "TD": 0.43204577968526464,
+          "BMO": 1.0,
+          "BNS": 0.4423631123919308,
+          "CIBC": 0.4570596797671033,
+          "NBC": 0.4168435951875442
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.43615494978479197,
+          "TD": 0.3893129770992366,
+          "BMO": 0.4423631123919308,
+          "BNS": 1.0,
+          "CIBC": 0.4742268041237113,
+          "NBC": 0.4862657757980698
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.46774193548387094,
+          "TD": 0.4158415841584158,
+          "BMO": 0.4570596797671033,
+          "BNS": 0.4742268041237113,
+          "CIBC": 1.0,
+          "NBC": 0.5075301204819277
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.4340974212034384,
+          "TD": 0.36283185840707965,
+          "BMO": 0.4168435951875442,
+          "BNS": 0.4862657757980698,
+          "CIBC": 0.5075301204819277,
+          "NBC": 1.0
+        }
+      ],
+      "share_distress_scen_at_max_loss": {
+        "RBC": 0.03396603396603397,
+        "TD": 0.03396603396603397,
+        "BMO": 0.025974025974025976,
+        "BNS": 0.011988011988011988,
+        "CIBC": 0.005994005994005994,
+        "NBC": 0.04395604395604396
+      },
+      "covar_inequality_GE": {
+        "RBC": 241.3309269951406,
+        "TD": 241.3309269951406,
+        "BMO": 241.3309269951406,
+        "BNS": 241.3309269951406,
+        "CIBC": 241.10960883927874,
+        "NBC": 241.3309269951406
+      },
+      "covar_equality_window": {
+        "RBC": 172.97758338457635,
+        "TD": 178.71262769345736,
+        "BMO": 175.9125912377594,
+        "BNS": 172.41271493374956,
+        "CIBC": 174.55411915790057,
+        "NBC": 181.27497255502374
+      },
+      "covar_excluding_own_loss": {
+        "RBC": 195.67992202289912,
+        "TD": 199.2028412858757,
+        "BMO": 210.34707565861072,
+        "BNS": 209.59414849249288,
+        "CIBC": 211.22779862170626,
+        "NBC": 205.88768899514065
+      },
+      "delta_covar_quantile_regression": {
+        "RBC": 135.77351220557188,
+        "TD": 131.30677538456416,
+        "BMO": 132.67318315233683,
+        "BNS": 132.16860980231647,
+        "CIBC": 132.82031079248358,
+        "NBC": 131.0295251854393
+      },
+      "quantile_regression_solver": {
+        "RBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 4.210011040553953,
+          "check_loss": 64491.56289752801
+        },
+        "TD": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 4.726693273808537,
+          "check_loss": 73727.25150008267
+        },
+        "BMO": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 6.057191937481402,
+          "check_loss": 70057.67450577898
+        },
+        "BNS": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 5.886725400177169,
+          "check_loss": 69632.51218073374
+        },
+        "CIBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 7.3643298121000225,
+          "check_loss": 71762.41857252253
+        },
+        "NBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 5.804480624310475,
+          "check_loss": 78953.13115729754
+        }
+      },
+      "bank_loss_correlation": [
+        {
+          "index": "RBC",
+          "RBC": 1.0,
+          "TD": 0.8599561636501457,
+          "BMO": 0.8880613875071552,
+          "BNS": 0.8684124114066198,
+          "CIBC": 0.8734979169282008,
+          "NBC": 0.8370749691496276
+        },
+        {
+          "index": "TD",
+          "RBC": 0.8599561636501456,
+          "TD": 1.0,
+          "BMO": 0.8585146580667777,
+          "BNS": 0.8426127539255263,
+          "CIBC": 0.8456702036569076,
+          "NBC": 0.8115707717428917
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.8880613875071554,
+          "TD": 0.8585146580667777,
+          "BMO": 1.0,
+          "BNS": 0.8675797712872041,
+          "CIBC": 0.8772697240389922,
+          "NBC": 0.8464855036717134
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.86841241140662,
+          "TD": 0.8426127539255263,
+          "BMO": 0.867579771287204,
+          "BNS": 1.0,
+          "CIBC": 0.8884803015323594,
+          "NBC": 0.8972814149975101
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.8734979169282009,
+          "TD": 0.8456702036569075,
+          "BMO": 0.8772697240389922,
+          "BNS": 0.8884803015323594,
+          "CIBC": 1.0,
+          "NBC": 0.9044905102444984
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.8370749691496276,
+          "TD": 0.8115707717428917,
+          "BMO": 0.8464855036717133,
+          "BNS": 0.8972814149975102,
+          "CIBC": 0.9044905102444984,
+          "NBC": 0.9999999999999999
+        }
+      ],
+      "n_distinct_distress_sets": 6,
+      "pd": {
+        "RBC": 0.0017,
+        "TD": 0.0017,
+        "BMO": 0.0013,
+        "BNS": 0.0006,
+        "CIBC": 0.0003,
+        "NBC": 0.0022
+      },
+      "qr_crosscheck": {
+        "RBC": {
+          "lp_optimal": true,
+          "lp_slope": 4.210011040553953,
+          "lp_check_loss": 64491.56289752801,
+          "statsmodels_slope": 4.210011077747415,
+          "statsmodels_check_loss": 64491.5628985563,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 1.028289261739701e-06
+        },
+        "TD": {
+          "lp_optimal": true,
+          "lp_slope": 4.726693273808537,
+          "lp_check_loss": 73727.25150008267,
+          "statsmodels_slope": 4.726693477953263,
+          "statsmodels_check_loss": 73727.2515027105,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 2.627828507684171e-06
+        },
+        "BMO": {
+          "lp_optimal": true,
+          "lp_slope": 6.057191937481402,
+          "lp_check_loss": 70057.67450577898,
+          "statsmodels_slope": 6.057191895544625,
+          "statsmodels_check_loss": 70057.6745068257,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 1.0467192623764277e-06
+        },
+        "BNS": {
+          "lp_optimal": true,
+          "lp_slope": 5.886725400177169,
+          "lp_check_loss": 69632.51218073374,
+          "statsmodels_slope": 5.8867264511089274,
+          "statsmodels_check_loss": 69632.51218278857,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 2.054832293651998e-06
+        },
+        "CIBC": {
+          "lp_optimal": true,
+          "lp_slope": 7.3643298121000225,
+          "lp_check_loss": 71762.41857252253,
+          "statsmodels_slope": 7.364329803193012,
+          "statsmodels_check_loss": 71762.41857299095,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 4.6842615120112896e-07
+        },
+        "NBC": {
+          "lp_optimal": true,
+          "lp_slope": 5.804480624310475,
+          "lp_check_loss": 78953.13115729754,
+          "statsmodels_slope": 5.8044806001253235,
+          "statsmodels_check_loss": 78953.13115792003,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 6.224872777238488e-07
+        }
+      }
+    },
+    "idio_x3_and_common_corr_halved": {
+      "distress_threshold": {
+        "RBC": 53.386137922192574,
+        "TD": 49.661122789672845,
+        "BMO": 34.08162152375098,
+        "BNS": 36.75868251868292,
+        "CIBC": 28.203319725713072,
+        "NBC": 26.663487239704693
+      },
+      "distress_jaccard": [
+        {
+          "index": "RBC",
+          "RBC": 1.0,
+          "TD": 0.617124394184168,
+          "BMO": 0.632952691680261,
+          "BNS": 0.6054530874097834,
+          "CIBC": 0.6276422764227643,
+          "NBC": 0.35545023696682465
+        },
+        {
+          "index": "TD",
+          "RBC": 0.617124394184168,
+          "TD": 1.0,
+          "BMO": 0.6236820762368208,
+          "BNS": 0.6054530874097834,
+          "CIBC": 0.6197411003236246,
+          "NBC": 0.35636856368563685
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.632952691680261,
+          "TD": 0.6236820762368208,
+          "BMO": 1.0,
+          "BNS": 0.6041666666666666,
+          "CIBC": 0.6236820762368208,
+          "NBC": 0.36283185840707965
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.6054530874097834,
+          "TD": 0.6054530874097834,
+          "BMO": 0.6041666666666666,
+          "BNS": 1.0,
+          "CIBC": 0.617124394184168,
+          "NBC": 0.3619047619047619
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.6276422764227643,
+          "TD": 0.6197411003236246,
+          "BMO": 0.6236820762368208,
+          "BNS": 0.617124394184168,
+          "CIBC": 1.0,
+          "NBC": 0.3702943189596167
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.35545023696682465,
+          "TD": 0.35636856368563685,
+          "BMO": 0.36283185840707965,
+          "BNS": 0.3619047619047619,
+          "CIBC": 0.3702943189596167,
+          "NBC": 1.0
+        }
+      ],
+      "share_distress_scen_at_max_loss": {
+        "RBC": 0.5024975024975025,
+        "TD": 0.3996003996003996,
+        "BMO": 0.46553446553446554,
+        "BNS": 0.03196803196803197,
+        "CIBC": 0.07492507492507493,
+        "NBC": 0.15784215784215785
+      },
+      "covar_inequality_GE": {
+        "RBC": 1052.7780489123384,
+        "TD": 1052.7780489123384,
+        "BMO": 1052.7780489123384,
+        "BNS": 1052.7780489123384,
+        "CIBC": 1052.7780489123384,
+        "NBC": 1044.2243086349959
+      },
+      "covar_equality_window": {
+        "RBC": 239.3548949268416,
+        "TD": 227.21373521807124,
+        "BMO": 225.41706211090974,
+        "BNS": 251.653256210243,
+        "CIBC": 240.89593052378086,
+        "NBC": 886.4660751817893
+      },
+      "covar_excluding_own_loss": {
+        "RBC": 906.7038009123385,
+        "TD": 925.978464912338,
+        "BMO": 970.7462517279043,
+        "BNS": 972.8390164534422,
+        "CIBC": 990.2515577488961,
+        "NBC": 1008.7810706349959
+      },
+      "delta_covar_quantile_regression": {
+        "RBC": 258.7178635501223,
+        "TD": 270.7274356373257,
+        "BMO": 267.290703321297,
+        "BNS": 297.34912681000435,
+        "CIBC": 292.1811730515818,
+        "NBC": 386.9606776890546
+      },
+      "quantile_regression_solver": {
+        "RBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 4.974370646486985,
+          "check_loss": 194995.17905734142
+        },
+        "TD": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 5.568523901137911,
+          "check_loss": 226086.39633758288
+        },
+        "BMO": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 8.028804661931723,
+          "check_loss": 227761.03430023743
+        },
+        "BNS": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 8.227203814671693,
+          "check_loss": 259162.0408462214
+        },
+        "CIBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 10.593044875281308,
+          "check_loss": 264224.543227923
+        },
+        "NBC": {
+          "optimal": true,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "slope": 14.690537287020856,
+          "check_loss": 370640.2776391596
+        }
+      },
+      "bank_loss_correlation": [
+        {
+          "index": "RBC",
+          "RBC": 0.9999999999999998,
+          "TD": 0.6919207013292705,
+          "BMO": 0.7213972509948641,
+          "BNS": 0.6789847910587765,
+          "CIBC": 0.6921741291827141,
+          "NBC": 0.6306544249855354
+        },
+        {
+          "index": "TD",
+          "RBC": 0.6919207013292705,
+          "TD": 1.0,
+          "BMO": 0.6722045802163671,
+          "BNS": 0.6337573422607967,
+          "CIBC": 0.6432601806377664,
+          "NBC": 0.5823905780613855
+        },
+        {
+          "index": "BMO",
+          "RBC": 0.7213972509948641,
+          "TD": 0.6722045802163671,
+          "BMO": 1.0,
+          "BNS": 0.6629237865527235,
+          "CIBC": 0.6794829035064452,
+          "NBC": 0.632176762027613
+        },
+        {
+          "index": "BNS",
+          "RBC": 0.6789847910587764,
+          "TD": 0.6337573422607966,
+          "BMO": 0.6629237865527235,
+          "BNS": 1.0,
+          "CIBC": 0.654917397172016,
+          "NBC": 0.6599412509153116
+        },
+        {
+          "index": "CIBC",
+          "RBC": 0.6921741291827141,
+          "TD": 0.6432601806377664,
+          "BMO": 0.6794829035064454,
+          "BNS": 0.654917397172016,
+          "CIBC": 1.0,
+          "NBC": 0.6758320285485747
+        },
+        {
+          "index": "NBC",
+          "RBC": 0.6306544249855354,
+          "TD": 0.5823905780613855,
+          "BMO": 0.632176762027613,
+          "BNS": 0.6599412509153116,
+          "CIBC": 0.6758320285485747,
+          "NBC": 1.0
+        }
+      ],
+      "n_distinct_distress_sets": 6,
+      "pd": {
+        "RBC": 0.02515,
+        "TD": 0.02,
+        "BMO": 0.0233,
+        "BNS": 0.0016,
+        "CIBC": 0.00375,
+        "NBC": 0.0079
+      },
+      "qr_crosscheck": {
+        "RBC": {
+          "lp_optimal": true,
+          "lp_slope": 4.974370646486985,
+          "lp_check_loss": 194995.17905734142,
+          "statsmodels_slope": 4.974371158364638,
+          "statsmodels_check_loss": 194995.1790659582,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 8.616771083325148e-06
+        },
+        "TD": {
+          "lp_optimal": true,
+          "lp_slope": 5.568523901137911,
+          "lp_check_loss": 226086.39633758288,
+          "statsmodels_slope": 5.568523906947057,
+          "statsmodels_check_loss": 226086.3963383006,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 7.177295628935099e-07
+        },
+        "BMO": {
+          "lp_optimal": true,
+          "lp_slope": 8.028804661931723,
+          "lp_check_loss": 227761.03430023743,
+          "statsmodels_slope": 8.028804665605856,
+          "statsmodels_check_loss": 227761.0343008489,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 6.114714778959751e-07
+        },
+        "BNS": {
+          "lp_optimal": true,
+          "lp_slope": 8.227203814671693,
+          "lp_check_loss": 259162.0408462214,
+          "statsmodels_slope": 8.227203853817443,
+          "statsmodels_check_loss": 259162.040847279,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 1.0575749911367893e-06
+        },
+        "CIBC": {
+          "lp_optimal": true,
+          "lp_slope": 10.593044875281308,
+          "lp_check_loss": 264224.543227923,
+          "statsmodels_slope": 10.593045033404678,
+          "statsmodels_check_loss": 264224.5432291623,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 1.2392993085086346e-06
+        },
+        "NBC": {
+          "lp_optimal": true,
+          "lp_slope": 14.690537287020856,
+          "lp_check_loss": 370640.2776391596,
+          "statsmodels_slope": 14.690537410481852,
+          "statsmodels_check_loss": 370640.27764043084,
+          "statsmodels_iteration_warning": false,
+          "check_loss_gap_statsmodels_minus_lp": 1.2712553143501282e-06
+        }
+      }
+    }
+  },
+  "blend_robustness": {
+    "samples": {
+      "0": {
+        "source": "e18 optimisation sample (grid metrics reused)",
+        "seed": 20261206,
+        "S": 2000
+      },
+      "1": {
+        "source": "new independent shock sample",
+        "seed": 20270307,
+        "S": 2000
+      },
+      "2": {
+        "source": "new independent shock sample",
+        "seed": 20270308,
+        "S": 2000
+      },
+      "3": {
+        "source": "new independent shock sample",
+        "seed": 20270309,
+        "S": 2000
+      }
+    },
+    "alphas": [
+      0.95,
+      0.975,
+      0.99,
+      0.995
+    ],
+    "weights": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "grid_points": 3003,
+    "runtime_new_samples_s": 331.9493435000004,
+    "reference_allocations": {
+      "blend_w0.5_ES99_sample0": {
+        "RBC": 5.0,
+        "TD": 10.0,
+        "BMO": 10.0,
+        "BNS": 10.0,
+        "CIBC": 15.0,
+        "NBC": 0.0
+      },
+      "corner_ES99_sample0": {
+        "RBC": 0.0,
+        "TD": 0.0,
+        "BMO": 0.0,
+        "BNS": 50.0,
+        "CIBC": 0.0,
+        "NBC": 0.0
+      },
+      "mean_opt_sample0": {
+        "RBC": 10.0,
+        "TD": 5.0,
+        "BMO": 10.0,
+        "BNS": 10.0,
+        "CIBC": 15.0,
+        "NBC": 0.0
+      }
+    },
+    "blend_w0.5_ES99_argmin_by_sample": {
+      "0": {
+        "RBC": 5.0,
+        "TD": 10.0,
+        "BMO": 10.0,
+        "BNS": 10.0,
+        "CIBC": 15.0,
+        "NBC": 0.0
+      },
+      "1": {
+        "RBC": 5.0,
+        "TD": 5.0,
+        "BMO": 10.0,
+        "BNS": 15.0,
+        "CIBC": 15.0,
+        "NBC": 0.0
+      },
+      "2": {
+        "RBC": 5.0,
+        "TD": 5.0,
+        "BMO": 10.0,
+        "BNS": 15.0,
+        "CIBC": 15.0,
+        "NBC": 0.0
+      },
+      "3": {
+        "RBC": 5.0,
+        "TD": 5.0,
+        "BMO": 10.0,
+        "BNS": 15.0,
+        "CIBC": 15.0,
+        "NBC": 0.0
+      }
+    },
+    "blend_L1_share_vs_ref": {
+      "w0.5_all_alpha_all_samples_max": 0.1,
+      "w0.5_all_alpha_all_samples_median": 0.1,
+      "corner_solutions_share_w0.5": 0.0,
+      "min_banks_funded_w0.5": 5,
+      "max_share_w0.5_max": 0.3,
+      "nbc_funded_share_w0.5": 0.0
+    },
+    "regret_pct_blend_ref": {
+      "w0.25": {
+        "median": 1.0214061141625814,
+        "max": 2.5580079398987468
+      },
+      "w0.5": {
+        "median": 0.15966599060265296,
+        "max": 0.37481831056323567
+      },
+      "w0.75": {
+        "median": 0.2573218749603373,
+        "max": 0.40359461816969144
+      }
+    },
+    "regret_pct_corner_ref": {
+      "w0.25": {
+        "median": 1.3001928976507662,
+        "max": 2.9532179971243315
+      },
+      "w0.5": {
+        "median": 8.086439357656737,
+        "max": 9.956536811980726
+      },
+      "w0.75": {
+        "median": 20.687282935923022,
+        "max": 22.022985479473952
+      }
+    },
+    "dominance_vs_equal": {
+      "blend_w0.5_ES99_sample0": {
+        "point_all_samples": true,
+        "ci_all_samples": false,
+        "n_samples_point": 3,
+        "n_samples_ci": 2
+      },
+      "corner_ES99_sample0": {
+        "point_all_samples": false,
+        "ci_all_samples": false,
+        "n_samples_point": 0,
+        "n_samples_ci": 0
+      },
+      "mean_opt_sample0": {
+        "point_all_samples": true,
+        "ci_all_samples": false,
+        "n_samples_point": 3,
+        "n_samples_ci": 1
+      }
+    }
+  },
+  "runtime_s": {
+    "covar_exact": 220.87474691700118,
+    "blend_robustness": 334.03654791699955
+  },
+  "note": "Supplement to e18: exact-LP quantile-regression CoVaR (replaces an uncertified iterative fit) and robustness of the blended mean-tail allocation across confidence levels and NEW shock samples. Stress scenario inputs are HYPOTHETICAL unless labelled 'estimated'."
+}

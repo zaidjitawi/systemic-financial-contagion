@@ -1,0 +1,24 @@
+\begin{table}[htbp]\centering\small
+\caption{Per-institution caps and blended objectives $w\,E[L]+(1-w)\,\mathrm{ES}_{99}$ (grid search)}\label{tab:audcaps}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+ & Allocation (CAD bn) & ES 99\% & E[loss] \\
+\midrule
+100\% & BNS 50 & 1,605 & 839 \\
+60\% & RBC 30, TD 10, BNS 10 & 1,643 & 824 \\
+40\% & RBC 15, TD 15, BNS 20 & 1,648 & 824 \\
+30\% & RBC 15, TD 10, BNS 10, CIBC 15 & 1,650 & 726 \\
+20\% & RBC 10, TD 10, BMO 10, BNS 10, CIBC 10 & 1,655 & 586 \\
+blend w=0 & BNS 50 & 1,605 & 839 \\
+blend w=0.1 & BNS 50 & 1,605 & 839 \\
+blend w=0.25 & RBC 10, TD 10, BMO 10, BNS 10, CIBC 10 & 1,655 & 586 \\
+blend w=0.5 & RBC 5, TD 10, BMO 10, BNS 10, CIBC 15 & 1,658 & 580 \\
+blend w=0.75 & RBC 5, TD 10, BMO 10, BNS 10, CIBC 15 & 1,658 & 580 \\
+blend w=0.9 & RBC 10, TD 5, BMO 10, BNS 10, CIBC 15 & 1,660 & 580 \\
+blend w=1 & RBC 10, TD 5, BMO 10, BNS 10, CIBC 15 & 1,660 & 580 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Same grid and scenarios as Table~\ref{tab:audargmin}. CAD bn.}
+\end{table}

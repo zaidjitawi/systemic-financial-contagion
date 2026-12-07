@@ -1,0 +1,12 @@
+{
+  "source": "Bank of Canada Valet",
+  "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=1995-01-01",
+  "local_path": "data/raw/valet/BD.CDN.5YR.DQ.YLD.json",
+  "retrieved_utc": "2026-12-06T10:21:11+00:00",
+  "sha256": "b4343675b1198ce463ee90f5b6092d283ab934de9e4ba0cf2b5cdf91b18c8e19",
+  "n_bytes": 836740,
+  "data_class": "observed",
+  "description": "GoC benchmark bond yield, 5 year",
+  "licence_note": "Bank of Canada terms of use https://www.bankofcanada.ca/terms/",
+  "extra": {}
+}

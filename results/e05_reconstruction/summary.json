@@ -1,0 +1,159 @@
+{
+  "baseline": {
+    "CVaR_99_range": [
+      1232.6315609423302,
+      1235.547115431169
+    ],
+    "CVaR_99_q05_q95": [
+      1232.6557443152767,
+      1235.5228739741585
+    ],
+    "crisis_prob_range": [
+      0.0372,
+      0.0372
+    ],
+    "maxent_CVaR_99": 1234.0891475048836,
+    "most_vulnerable_counts": {
+      "RBC": 30
+    },
+    "by_method": [
+      {
+        "method": "concentrated",
+        "CVaR_99": 1233.367808482168,
+        "crisis_prob": 0.0372,
+        "density": 1.0
+      },
+      {
+        "method": "core_periphery",
+        "CVaR_99": 1234.1024848906454,
+        "crisis_prob": 0.0372,
+        "density": 1.0
+      },
+      {
+        "method": "fitness",
+        "CVaR_99": 1234.6810143348457,
+        "crisis_prob": 0.0372,
+        "density": 0.6666666666666666
+      },
+      {
+        "method": "maxent",
+        "CVaR_99": 1234.0891475048836,
+        "crisis_prob": 0.0372,
+        "density": 1.0
+      },
+      {
+        "method": "min_density",
+        "CVaR_99": 1235.4873748014145,
+        "crisis_prob": 0.0372,
+        "density": 0.36666666666666664
+      },
+      {
+        "method": "random_dense",
+        "CVaR_99": 1233.9014390914585,
+        "crisis_prob": 0.0372,
+        "density": 1.0
+      },
+      {
+        "method": "sparse_random",
+        "CVaR_99": 1234.656260807374,
+        "crisis_prob": 0.0372,
+        "density": 0.6333333333333333
+      }
+    ]
+  },
+  "severe_recession": {
+    "CVaR_99_range": [
+      1690.0884761250147,
+      1691.8145949617542
+    ],
+    "CVaR_99_q05_q95": [
+      1690.088490581293,
+      1691.8145824983062
+    ],
+    "crisis_prob_range": [
+      0.8924,
+      0.8924
+    ],
+    "maxent_CVaR_99": 1691.8145532175658,
+    "most_vulnerable_counts": {
+      "NBC": 30
+    },
+    "by_method": [
+      {
+        "method": "concentrated",
+        "CVaR_99": 1690.951535244263,
+        "crisis_prob": 0.8924,
+        "density": 1.0
+      },
+      {
+        "method": "core_periphery",
+        "CVaR_99": 1691.8145543350365,
+        "crisis_prob": 0.8924,
+        "density": 1.0
+      },
+      {
+        "method": "fitness",
+        "CVaR_99": 1691.4693306445092,
+        "crisis_prob": 0.8924,
+        "density": 0.6666666666666666
+      },
+      {
+        "method": "maxent",
+        "CVaR_99": 1691.8145532175658,
+        "crisis_prob": 0.8924,
+        "density": 1.0
+      },
+      {
+        "method": "min_density",
+        "CVaR_99": 1691.8145949617542,
+        "crisis_prob": 0.8924,
+        "density": 0.36666666666666664
+      },
+      {
+        "method": "random_dense",
+        "CVaR_99": 1691.296744281391,
+        "crisis_prob": 0.8924,
+        "density": 1.0
+      },
+      {
+        "method": "sparse_random",
+        "CVaR_99": 1690.77890916203,
+        "crisis_prob": 0.8924,
+        "density": 0.6333333333333333
+      }
+    ]
+  },
+  "theta_sensitivity_severe": [
+    {
+      "index": 0,
+      "theta": 0.05,
+      "CVaR_99": 1689.1565842900156,
+      "crisis_prob": 0.8812
+    },
+    {
+      "index": 1,
+      "theta": 0.1,
+      "CVaR_99": 1691.3316696316763,
+      "crisis_prob": 0.8814
+    },
+    {
+      "index": 2,
+      "theta": 0.25,
+      "CVaR_99": 1691.885663557388,
+      "crisis_prob": 0.8816
+    },
+    {
+      "index": 3,
+      "theta": 0.4,
+      "CVaR_99": 1692.2193778455628,
+      "crisis_prob": 0.8818
+    },
+    {
+      "index": 4,
+      "theta": 0.5,
+      "CVaR_99": 1692.606223808241,
+      "crisis_prob": 0.8818
+    }
+  ],
+  "note": "Sensitivity ensemble with matched marginals and common shocks; NOT a posterior distribution over true exposures."
+}

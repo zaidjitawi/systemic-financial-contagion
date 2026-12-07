@@ -1,0 +1,8 @@
+.venv
+data/raw
+data/interim
+results
+figures
+logs
+**/__pycache__
+.env

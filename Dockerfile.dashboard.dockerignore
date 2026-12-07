@@ -1,0 +1,14 @@
+.venv
+**/__pycache__
+data/raw
+data/interim
+data/processed
+data/synthetic
+logs
+.env
+.env.*
+.streamlit/secrets.toml
+secrets*.toml
+results/**/*.npz
+!results/dashboard/canadian_system.npz
+!results/e04_monte_carlo/losses.npz

@@ -1,0 +1,57 @@
+{
+  "table": [
+    {
+      "window": "GFC_2008_09",
+      "kind": "historical_reconstruction",
+      "start": "2008-06-30",
+      "end": "2009-03-31",
+      "predicted_bank_asset_return_pct": -1.7975665282394915,
+      "realised_deleveraged_return_pct": -1.1807493203052402,
+      "model_mean_equity_loss_pct": 64.91778657787687,
+      "realised_mean_equity_log_return_pct": -24.28747505659457,
+      "model_prob_any_default": 0.2012,
+      "observed_defaults": 0,
+      "model_ES99": 285.21763927518316
+    },
+    {
+      "window": "COVID_2020",
+      "kind": "pseudo_out_of_sample",
+      "start": "2019-12-31",
+      "end": "2020-03-31",
+      "predicted_bank_asset_return_pct": -0.9708268562130072,
+      "realised_deleveraged_return_pct": -1.3624245042371534,
+      "model_mean_equity_loss_pct": 34.806170497964565,
+      "realised_mean_equity_log_return_pct": -23.947363589989333,
+      "model_prob_any_default": 0.0625,
+      "observed_defaults": 0,
+      "model_ES99": 266.40229210929226
+    },
+    {
+      "window": "Tightening_2022_23",
+      "kind": "pseudo_out_of_sample",
+      "start": "2021-12-31",
+      "end": "2023-06-30",
+      "predicted_bank_asset_return_pct": 1.3434157370273059,
+      "realised_deleveraged_return_pct": -0.49899471318337635,
+      "model_mean_equity_loss_pct": -8.606985468623085,
+      "realised_mean_equity_log_return_pct": -8.319095642567824,
+      "model_prob_any_default": 0.0103,
+      "observed_defaults": 0,
+      "model_ES99": 553.7679664755784
+    },
+    {
+      "window": "Banking_turmoil_2023",
+      "kind": "pseudo_out_of_sample",
+      "start": "2022-12-31",
+      "end": "2023-03-31",
+      "predicted_bank_asset_return_pct": 0.1971621527749057,
+      "realised_deleveraged_return_pct": 0.0965305760155422,
+      "model_mean_equity_loss_pct": -5.328187494560368,
+      "realised_mean_equity_log_return_pct": 1.9689494837636046,
+      "model_prob_any_default": 0.0007,
+      "observed_defaults": 0,
+      "model_ES99": 138.0280460007009
+    }
+  ],
+  "notes": "Model validation: ablations, global sensitivity analysis, historical scenarios.\n\nTerminology (brief \u00a722) - every historical exercise is labelled as one of:\n\n* ``historical_reconstruction`` - realised macro changes over a past window fed\n  through the model on the point-in-time balance sheet; the econometric\n  mapping was ESTIMATED ON DATA INCLUDING the window (in-sample).\n* ``pseudo_out_of_sample`` - as above, but the mapping was estimated only on\n  data ending before the window starts (2005-2019 for the COVID and 2022-23\n  windows). This is the closest thing to a genuine predictive test the data\n  allow; no Big Six bank defaulted in any window, so validation targets\n  intermediate observables (equity drawdowns), not defaults.\n"
+}

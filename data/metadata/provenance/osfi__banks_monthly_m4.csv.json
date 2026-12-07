@@ -1,0 +1,12 @@
+{
+  "source": "OSFI open data",
+  "url": "https://open.canada.ca/data/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de/resource/d0f6040e-671c-4301-a235-e9e7ba164604/download/banks_monthly_m4.csv",
+  "local_path": "data/raw/osfi/banks_monthly_m4.csv",
+  "retrieved_utc": "2026-12-06T10:13:00+00:00",
+  "sha256": "def9cc81a9ac5ff8f62e2e0c36b57c7407f8efdb876219dc1524e10b5502f75a",
+  "n_bytes": 756995874,
+  "data_class": "observed",
+  "description": "OSFI banks return M4",
+  "licence_note": "Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada)",
+  "extra": {}
+}

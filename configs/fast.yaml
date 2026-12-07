@@ -1,0 +1,11 @@
+inherits: standard
+mode: fast
+monte_carlo: {S_baseline: 3000, S_scenario: 2000, S_convergence: 10000}
+ensemble: {n_members: 10}
+reconstruction_uncertainty: {S: 1500}
+optimization: {S_opt: 1000, S_eval: 3000, n_train_networks: 3, n_test_networks: 4, greedy_steps: 8, slp_iters: 3, frontier_budgets: [0, 25, 50, 100]}
+topology: {n: 20, S: 500, shock_grid: [0.03, 0.06, 0.09], density_grid: [0.05, 0.2, 0.5], leverage_grid: [0.04, 0.06, 0.08], illiquidity_grid: [0.5, 2, 8], n_seeds: 1}
+sensitivity: {n_traj: 3, S: 800}
+benchmark: {sizes: [1000, 10000]}
+audit: {grid_units: 4, coarse_units: 3, S_grid: 300, n_seed_checks: 2, n_network_checks: 2, n_oos_networks: 1, de_iters: 2, S_covar: 3000, S_liquidity: 800, S_hist: 600, n_networks: 3, n_params: 3, n_mc: 2, S_unc: 300}
+audit_supplement: {grid_units: 4, S: 300, n_samples: 2, blend_weights: [0.25, 0.5, 0.75]}

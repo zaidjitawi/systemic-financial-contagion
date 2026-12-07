@@ -1,0 +1,18 @@
+\begin{table}[htbp]\centering\small
+\caption{One-year systemic loss tail measures by shock distribution (CAD bn, simulated)}\label{tab:tail}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+ & gaussian & student\_t & jump & regime \\
+\midrule
+VaR 95 & 163 & 150 & 177 & 157 \\
+VaR 99 & 221 & 1,028 & 1,064 & 1,210 \\
+VaR 99.5 & 947 & 1,174 & 1,174 & 1,427 \\
+ES 95 & 294 & 469 & 507 & 610 \\
+ES 99 & 732 & 1,218 & 1,187 & 1,428 \\
+ES 99.5 & 1,078 & 1,342 & 1,260 & 1,522 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Systemic loss = equity destruction + external creditor loss. Reconstructed interbank exposures; calibrated shocks. Model outputs, not forecasts.}
+\end{table}

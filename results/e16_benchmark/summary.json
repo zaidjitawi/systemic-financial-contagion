@@ -1,0 +1,131 @@
+{
+  "benchmark": [
+    {
+      "index": 0,
+      "scenarios": 1000,
+      "n_banks": 6,
+      "runtime_s": 0.015237625000736443,
+      "scenarios_per_s": 65627.02520580926,
+      "n_jobs": 1,
+      "nonconverged": 0,
+      "system": "Big Six"
+    },
+    {
+      "index": 1,
+      "scenarios": 10000,
+      "n_banks": 6,
+      "runtime_s": 0.06603987500056974,
+      "scenarios_per_s": 151423.66638207188,
+      "n_jobs": 1,
+      "nonconverged": 0,
+      "system": "Big Six"
+    },
+    {
+      "index": 2,
+      "scenarios": 100000,
+      "n_banks": 6,
+      "runtime_s": 0.5481322910018207,
+      "scenarios_per_s": 182437.71009591522,
+      "n_jobs": 1,
+      "nonconverged": 0,
+      "system": "Big Six"
+    },
+    {
+      "index": 0,
+      "scenarios": 1000,
+      "n_banks": 6,
+      "runtime_s": 0.012580916998558678,
+      "scenarios_per_s": 79485.46199888007,
+      "n_jobs": 4,
+      "nonconverged": 0,
+      "system": "Big Six"
+    },
+    {
+      "index": 1,
+      "scenarios": 10000,
+      "n_banks": 6,
+      "runtime_s": 0.05650608300129534,
+      "scenarios_per_s": 176972.09696468894,
+      "n_jobs": 4,
+      "nonconverged": 0,
+      "system": "Big Six"
+    },
+    {
+      "index": 2,
+      "scenarios": 100000,
+      "n_banks": 6,
+      "runtime_s": 3.4372795000017504,
+      "scenarios_per_s": 29092.77526018733,
+      "n_jobs": 4,
+      "nonconverged": 0,
+      "system": "Big Six"
+    },
+    {
+      "index": 0,
+      "scenarios": 1000,
+      "n_banks": 50,
+      "runtime_s": 0.4702971250007977,
+      "scenarios_per_s": 2126.3153586114395,
+      "n_jobs": 4,
+      "nonconverged": 0,
+      "system": "synthetic n=50"
+    },
+    {
+      "index": 1,
+      "scenarios": 10000,
+      "n_banks": 50,
+      "runtime_s": 4.093910999999935,
+      "scenarios_per_s": 2442.6520263875204,
+      "n_jobs": 4,
+      "nonconverged": 0,
+      "system": "synthetic n=50"
+    }
+  ],
+  "scaling_n": [
+    {
+      "index": 0,
+      "n_institutions": 20,
+      "S": 1000,
+      "runtime_s": 0.14747495799747412,
+      "mean_defaults": 3.735,
+      "share_converged": 1.0,
+      "max_rounds": 28,
+      "accounting_gap_max": 1.1368683772161603e-12
+    },
+    {
+      "index": 1,
+      "n_institutions": 50,
+      "S": 1000,
+      "runtime_s": 0.18306916700021247,
+      "mean_defaults": 1.777,
+      "share_converged": 1.0,
+      "max_rounds": 28,
+      "accounting_gap_max": 8.526512829121202e-13
+    },
+    {
+      "index": 2,
+      "n_institutions": 100,
+      "S": 1000,
+      "runtime_s": 3.681569375003164,
+      "mean_defaults": 55.22,
+      "share_converged": 1.0,
+      "max_rounds": 34,
+      "accounting_gap_max": 5.4569682106375694e-12
+    },
+    {
+      "index": 3,
+      "n_institutions": 250,
+      "S": 1000,
+      "runtime_s": 10.065810750002129,
+      "mean_defaults": 52.599,
+      "share_converged": 1.0,
+      "max_rounds": 33,
+      "accounting_gap_max": 2.7284841053187847e-12
+    }
+  ],
+  "solver_check": {
+    "max_abs_diff": 4.547473508864641e-13,
+    "default_set_s": 0.002269791999424342,
+    "picard_s": 0.0011840000006486662
+  }
+}

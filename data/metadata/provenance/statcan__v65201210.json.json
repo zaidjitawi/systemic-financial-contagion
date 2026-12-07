@@ -1,0 +1,12 @@
+{
+  "source": "Statistics Canada WDS",
+  "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%2265201210%22&startRefPeriod=1995-01-01&endReferencePeriod=2030-12-31",
+  "local_path": "data/raw/statcan/v65201210.json",
+  "retrieved_utc": "2026-12-06T10:21:15+00:00",
+  "sha256": "52e4cd2bc565bcc127e9a418004bb3b1503ccbccda48c7397d9e08bec3df708d",
+  "n_bytes": 83333,
+  "data_class": "observed",
+  "description": "Real GDP at basic prices, all industries (Table 36-10-0434)",
+  "licence_note": "Statistics Canada Open Licence",
+  "extra": {}
+}

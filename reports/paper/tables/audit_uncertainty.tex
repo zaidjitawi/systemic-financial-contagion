@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\caption{Variance decomposition: network reconstruction vs parameters vs Monte Carlo}\label{tab:audunc}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+ & Network & Parameters & Monte Carlo & Interaction/resid. \\
+\midrule
+ES 0.99 & 0.0\% & 99.8\% & 0.0\% & 0.2\% \\
+expected loss & 0.0\% & 100.0\% & 0.0\% & 0.0\% \\
+crisis prob & 0.0\% & 99.0\% & 0.2\% & 0.8\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Main-effect shares over a full factorial of reconstructed networks $\times$ parameter draws $\times$ Monte Carlo repetitions (stratified uniform draws over the sensitivity ranges).}
+\end{table}

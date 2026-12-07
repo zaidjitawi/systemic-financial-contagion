@@ -1,0 +1,12 @@
+{
+  "source": "FRED (Federal Reserve Bank of St. Louis)",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+  "local_path": "data/raw/fred/VIXCLS.csv",
+  "retrieved_utc": "2026-12-06T10:21:14+00:00",
+  "sha256": "6d9787e8045a1e36c8c5a7cea62fd1f52b86f181146f93603893de729b1b94ac",
+  "n_bytes": 162207,
+  "data_class": "observed",
+  "description": "CBOE VIX (US equity implied volatility)",
+  "licence_note": "FRED terms of use; underlying series copyright of original source (OECD/BIS/ICE/CBOE)",
+  "extra": {}
+}

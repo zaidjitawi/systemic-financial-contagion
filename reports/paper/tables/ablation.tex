@@ -1,0 +1,19 @@
+\begin{table}[htbp]\centering\small
+\caption{Channel ablation under the severe-recession scenario}\label{tab:abl}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & E[loss] & ES 99\% & P(crisis) & E[defaults] & Fire-sale & Default costs \\
+\midrule
+direct\_interbank\_only (no fire sales) & 285 & 589 & 76.1\% & 0.70 & 0 & 44 \\
+common\_assets\_fire\_sales\_only (no interbank) & 863 & 1,563 & 83.6\% & 3.29 & 297 & 325 \\
+no\_contagion (no interbank, no fire sales) & 285 & 589 & 76.1\% & 0.70 & 0 & 44 \\
+combined\_multilayer & 879 & 1,565 & 83.6\% & 3.38 & 302 & 335 \\
+combined\_no\_default\_costs (EN) & 543 & 996 & 83.6\% & 3.36 & 302 & 0 \\
+combined\_heavy\_tailed & 892 & 1,673 & 88.6\% & 3.41 & 310 & 341 \\
+combined\_network\_ensemble (mixture) & 879 & 1,565 & 83.6\% & 3.38 & 302 & 335 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Identical shocks across variants (common random numbers). CAD bn.}
+\end{table}

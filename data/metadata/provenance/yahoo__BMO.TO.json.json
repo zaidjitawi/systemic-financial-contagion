@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/BMO.TO?period1=946684800&period2=1796552477&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/BMO.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:18+00:00",
+  "sha256": "bc94acc35b44e29f4b3c1db2b5e5090a3427ce11388399673eb8004bfea166f7",
+  "n_bytes": 714894,
+  "data_class": "observed",
+  "description": "Bank of Montreal common shares (TSX)",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

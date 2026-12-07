@@ -1,0 +1,1014 @@
+{
+  "topology_mean": [
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16402666666666665,
+      "ES_99": 1961.9037827297377
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.01,
+      "crisis_prob": 0.45349999999999996,
+      "default_share": 0.21553666666666663,
+      "ES_99": 2018.443742734222
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.02,
+      "crisis_prob": 0.6281666666666667,
+      "default_share": 0.33896,
+      "ES_99": 2117.1327976275784
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.62812,
+      "ES_99": 2286.9161284275233
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8397600000000001,
+      "ES_99": 2503.7766626602725
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.93465,
+      "ES_99": 2720.713635842932
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "complete",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9643,
+      "ES_99": 2890.9206143186602
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16528666666666667,
+      "ES_99": 1948.4339969727744
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.01,
+      "crisis_prob": 0.45366666666666666,
+      "default_share": 0.2168433333333333,
+      "ES_99": 2013.2229115830912
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.02,
+      "crisis_prob": 0.6281666666666667,
+      "default_share": 0.3403233333333333,
+      "ES_99": 2115.3404396156943
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.6275833333333333,
+      "ES_99": 2286.952530337202
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8368466666666666,
+      "ES_99": 2499.440615586203
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.9321966666666667,
+      "ES_99": 2719.352629672005
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "core_periphery",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9624199999999999,
+      "ES_99": 2890.219933191463
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16441333333333333,
+      "ES_99": 1949.3694486346167
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.01,
+      "crisis_prob": 0.45366666666666666,
+      "default_share": 0.21662,
+      "ES_99": 2013.503206757305
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.02,
+      "crisis_prob": 0.6281666666666667,
+      "default_share": 0.3407266666666667,
+      "ES_99": 2115.62192814319
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.6286366666666666,
+      "ES_99": 2284.700315276348
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.83933,
+      "ES_99": 2502.0458440984753
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.9350233333333332,
+      "ES_99": 2725.1520744057557
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "erdos_renyi",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.96447,
+      "ES_99": 2891.0406965423026
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16387000000000002,
+      "ES_99": 1958.6232831120215
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.01,
+      "crisis_prob": 0.45349999999999996,
+      "default_share": 0.21529333333333334,
+      "ES_99": 2019.224329371704
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.02,
+      "crisis_prob": 0.628,
+      "default_share": 0.33740666666666663,
+      "ES_99": 2117.354589554188
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.6223266666666666,
+      "ES_99": 2289.70294438126
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8327300000000001,
+      "ES_99": 2508.1380243901735
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.9299566666666667,
+      "ES_99": 2721.7533610840164
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "hub_spoke",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9612133333333334,
+      "ES_99": 2889.913929951927
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16587,
+      "ES_99": 1960.2622303732803
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.01,
+      "crisis_prob": 0.45366666666666666,
+      "default_share": 0.21846333333333331,
+      "ES_99": 2019.553147354248
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.02,
+      "crisis_prob": 0.6281666666666667,
+      "default_share": 0.3429433333333333,
+      "ES_99": 2118.7473684938536
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.6337833333333333,
+      "ES_99": 2290.5073674441815
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8425966666666667,
+      "ES_99": 2502.876859977048
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.9363066666666667,
+      "ES_99": 2723.9794113269727
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "modular",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9636299999999999,
+      "ES_99": 2889.7888469730638
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16089,
+      "ES_99": 1954.4560570154192
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.01,
+      "crisis_prob": 0.45349999999999996,
+      "default_share": 0.21145333333333335,
+      "ES_99": 2015.5741126043752
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.02,
+      "crisis_prob": 0.628,
+      "default_share": 0.33305,
+      "ES_99": 2118.0795150782196
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.6180566666666666,
+      "ES_99": 2288.3258010635127
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8308266666666667,
+      "ES_99": 2502.510589237753
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.9299333333333334,
+      "ES_99": 2721.295693402467
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "scale_free",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9619033333333333,
+      "ES_99": 2889.6164636190947
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16493666666666665,
+      "ES_99": 1953.8390174151634
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.01,
+      "crisis_prob": 0.45349999999999996,
+      "default_share": 0.21610666666666667,
+      "ES_99": 2017.2069947332595
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.02,
+      "crisis_prob": 0.6281666666666667,
+      "default_share": 0.33964333333333335,
+      "ES_99": 2116.696967054516
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.62611,
+      "ES_99": 2289.055440768201
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8367466666666666,
+      "ES_99": 2505.077594218025
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.9340333333333334,
+      "ES_99": 2720.545372873656
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "small_world",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9644833333333334,
+      "ES_99": 2889.577516326546
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.005,
+      "crisis_prob": 0.36516666666666664,
+      "default_share": 0.16344333333333336,
+      "ES_99": 1956.2311522313978
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.01,
+      "crisis_prob": 0.45366666666666666,
+      "default_share": 0.21481000000000003,
+      "ES_99": 2015.2705469981322
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.02,
+      "crisis_prob": 0.6281666666666667,
+      "default_share": 0.33646,
+      "ES_99": 2115.965458261166
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.04,
+      "crisis_prob": 0.894,
+      "default_share": 0.6217666666666667,
+      "ES_99": 2288.0280334460035
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.06,
+      "crisis_prob": 0.9848333333333333,
+      "default_share": 0.8338899999999999,
+      "ES_99": 2505.02059096101
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.08,
+      "crisis_prob": 0.9984999999999999,
+      "default_share": 0.93196,
+      "ES_99": 2716.068668670077
+    },
+    {
+      "interbank_share": 0.08,
+      "topology": "sparse_ring",
+      "shock": 0.1,
+      "crisis_prob": 1.0,
+      "default_share": 0.9631133333333333,
+      "ES_99": 2889.5528466767864
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11560333333333334,
+      "ES_99": 1724.9133779083702
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.01,
+      "crisis_prob": 0.39366666666666666,
+      "default_share": 0.15914,
+      "ES_99": 1772.6409209404385
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.26097333333333333,
+      "ES_99": 1852.9387863179943
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5436366666666667,
+      "ES_99": 1989.6057604422142
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.8021333333333334,
+      "ES_99": 2225.9691679829025
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9352833333333334,
+      "ES_99": 2424.2236273265335
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "complete",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.97653,
+      "ES_99": 2541.81469682626
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11036,
+      "ES_99": 1684.559764769707
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.01,
+      "crisis_prob": 0.39349999999999996,
+      "default_share": 0.15222,
+      "ES_99": 1753.8851139417065
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.25153333333333333,
+      "ES_99": 1841.9652419727615
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5231533333333334,
+      "ES_99": 1987.1788369021542
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.7805833333333334,
+      "ES_99": 2195.5157784041116
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9243799999999999,
+      "ES_99": 2402.851378509295
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "core_periphery",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.9743499999999999,
+      "ES_99": 2540.2103434895466
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11438333333333332,
+      "ES_99": 1693.0410659954762
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.01,
+      "crisis_prob": 0.39366666666666666,
+      "default_share": 0.15798666666666666,
+      "ES_99": 1756.1163794947977
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.2620866666666667,
+      "ES_99": 1848.8946102481787
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.54657,
+      "ES_99": 1989.7702010326657
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.8021766666666666,
+      "ES_99": 2223.6439919758545
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.93443,
+      "ES_99": 2418.018353872441
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "erdos_renyi",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.97657,
+      "ES_99": 2542.5619723727273
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11676333333333334,
+      "ES_99": 1717.7903091917622
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.01,
+      "crisis_prob": 0.39349999999999996,
+      "default_share": 0.16028,
+      "ES_99": 1767.591763875771
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.2635933333333333,
+      "ES_99": 1853.0451307688206
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5408966666666667,
+      "ES_99": 1987.413361485785
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.7939266666666667,
+      "ES_99": 2221.1858035312393
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9259533333333333,
+      "ES_99": 2419.9478462913034
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "hub_spoke",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.9701433333333332,
+      "ES_99": 2544.0313686956492
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11523333333333334,
+      "ES_99": 1718.5208917254533
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.01,
+      "crisis_prob": 0.39366666666666666,
+      "default_share": 0.15830333333333332,
+      "ES_99": 1771.5699835178132
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.02,
+      "crisis_prob": 0.5728333333333334,
+      "default_share": 0.2622,
+      "ES_99": 1853.8780494070213
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5455133333333334,
+      "ES_99": 1990.8656100119676
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.8042933333333333,
+      "ES_99": 2226.7034352174705
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9339666666666666,
+      "ES_99": 2419.2612589921955
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "modular",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.97372,
+      "ES_99": 2540.998349473431
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.10745666666666666,
+      "ES_99": 1670.5692331363189
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.01,
+      "crisis_prob": 0.39366666666666666,
+      "default_share": 0.14807666666666666,
+      "ES_99": 1747.493539679972
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.24476666666666666,
+      "ES_99": 1844.6246450497022
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5118766666666666,
+      "ES_99": 1986.722159109391
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.7699033333333333,
+      "ES_99": 2201.9272291349166
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9173366666666666,
+      "ES_99": 2402.248337248271
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "scale_free",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.9707233333333334,
+      "ES_99": 2539.6853102296277
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11511333333333333,
+      "ES_99": 1709.567849310447
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.01,
+      "crisis_prob": 0.39349999999999996,
+      "default_share": 0.15834333333333334,
+      "ES_99": 1771.2443842959758
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.26019333333333333,
+      "ES_99": 1851.7259396467573
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5384833333333333,
+      "ES_99": 1990.8672456469267
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.7955366666666667,
+      "ES_99": 2218.6061350606255
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9314733333333334,
+      "ES_99": 2415.324190929636
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "small_world",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.9758433333333333,
+      "ES_99": 2540.2655742621646
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.005,
+      "crisis_prob": 0.31066666666666665,
+      "default_share": 0.11585333333333332,
+      "ES_99": 1709.6489027807932
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.01,
+      "crisis_prob": 0.39366666666666666,
+      "default_share": 0.15986999999999998,
+      "ES_99": 1761.929209705073
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.02,
+      "crisis_prob": 0.5726666666666667,
+      "default_share": 0.2607933333333334,
+      "ES_99": 1846.8470573028935
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.04,
+      "crisis_prob": 0.8649999999999999,
+      "default_share": 0.5343033333333334,
+      "ES_99": 1992.8699352258652
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.06,
+      "crisis_prob": 0.9775,
+      "default_share": 0.79072,
+      "ES_99": 2226.1443417843707
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.08,
+      "crisis_prob": 0.9980000000000001,
+      "default_share": 0.9273433333333333,
+      "ES_99": 2412.9205036504627
+    },
+    {
+      "interbank_share": 0.2,
+      "topology": "sparse_ring",
+      "shock": 0.1,
+      "crisis_prob": 0.9998333333333335,
+      "default_share": 0.9728033333333332,
+      "ES_99": 2540.5193450280353
+    }
+  ],
+  "topology_spread_default_share": {
+    "(0.08, 0.005)": 0.0049799999999999844,
+    "(0.08, 0.01)": 0.007009999999999961,
+    "(0.08, 0.02)": 0.00989333333333331,
+    "(0.08, 0.04)": 0.015726666666666667,
+    "(0.08, 0.06)": 0.011769999999999947,
+    "(0.08, 0.08)": 0.006373333333333342,
+    "(0.08, 0.1)": 0.003269999999999995,
+    "(0.2, 0.005)": 0.009306666666666685,
+    "(0.2, 0.01)": 0.012203333333333344,
+    "(0.2, 0.02)": 0.01882666666666663,
+    "(0.2, 0.04)": 0.034693333333333354,
+    "(0.2, 0.06)": 0.03439000000000003,
+    "(0.2, 0.08)": 0.017946666666666777,
+    "(0.2, 0.1)": 0.006426666666666803
+  },
+  "density_trend_by_shock": {
+    "0.005": {
+      "spearman_density_vs_default_share": -0.10972649488965988,
+      "permutation_p": 0.6606696651674163,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.10071666666666668,
+        "0.05": 0.10024,
+        "0.1": 0.10056666666666668,
+        "0.2": 0.10044666666666667,
+        "0.4": 0.10070000000000001,
+        "0.7": 0.10057333333333333
+      }
+    },
+    "0.01": {
+      "spearman_density_vs_default_share": -0.10345640946739358,
+      "permutation_p": 0.6996501749125438,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.13642333333333334,
+        "0.05": 0.13574666666666665,
+        "0.1": 0.13624666666666665,
+        "0.2": 0.13581333333333334,
+        "0.4": 0.13608333333333333,
+        "0.7": 0.13545666666666667
+      }
+    },
+    "0.02": {
+      "spearman_density_vs_default_share": -0.09091623862286102,
+      "permutation_p": 0.7236381809095452,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.22339999999999996,
+        "0.05": 0.22204333333333334,
+        "0.1": 0.22317,
+        "0.2": 0.22208333333333333,
+        "0.4": 0.22275333333333333,
+        "0.7": 0.22244333333333333
+      }
+    },
+    "0.04": {
+      "spearman_density_vs_default_share": -0.06583589693379592,
+      "permutation_p": 0.8040979510244878,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.4621733333333333,
+        "0.05": 0.46031333333333335,
+        "0.1": 0.4620166666666667,
+        "0.2": 0.46016666666666667,
+        "0.4": 0.46121666666666666,
+        "0.7": 0.4614933333333333
+      }
+    },
+    "0.06": {
+      "spearman_density_vs_default_share": 0.06583589693379592,
+      "permutation_p": 0.8095952023988006,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.7135366666666667,
+        "0.05": 0.71205,
+        "0.1": 0.7154366666666667,
+        "0.2": 0.7130333333333333,
+        "0.4": 0.7150833333333333,
+        "0.7": 0.7150299999999999
+      }
+    },
+    "0.08": {
+      "spearman_density_vs_default_share": 0.17242734911232263,
+      "permutation_p": 0.4877561219390305,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.87759,
+        "0.05": 0.8766933333333333,
+        "0.1": 0.8801633333333333,
+        "0.2": 0.87891,
+        "0.4": 0.88103,
+        "0.7": 0.88044
+      }
+    },
+    "0.1": {
+      "spearman_density_vs_default_share": 0.23512820333498544,
+      "permutation_p": 0.3308345827086457,
+      "n_runs": 18,
+      "mean_default_share_by_density": {
+        "0.02": 0.9360766666666667,
+        "0.05": 0.9357066666666666,
+        "0.1": 0.9394433333333333,
+        "0.2": 0.9398466666666666,
+        "0.4": 0.9410066666666667,
+        "0.7": 0.9411999999999999
+      }
+    }
+  },
+  "rho_vs_crisis": {
+    "share_runs_rho_below_1_with_crisis": 0.0,
+    "n_runs_rho_below_1": 0
+  },
+  "note": "SYNTHETIC experiment (simulated institutions); not real banks. Interbank marginals and balance sheets matched across topologies within each seed."
+}

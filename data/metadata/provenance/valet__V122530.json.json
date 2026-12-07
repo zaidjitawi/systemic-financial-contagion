@@ -1,0 +1,12 @@
+{
+  "source": "Bank of Canada Valet",
+  "url": "https://www.bankofcanada.ca/valet/observations/V122530/json?start_date=1995-01-01",
+  "local_path": "data/raw/valet/V122530.json",
+  "retrieved_utc": "2026-12-06T10:21:46+00:00",
+  "sha256": "565729f32d276bfc544429f6488b11047933e7b32d6f9a5b0d470e5cb15b3245",
+  "n_bytes": 46159,
+  "data_class": "observed",
+  "description": "Bank Rate (policy rate + 25bp corridor ceiling; long history)",
+  "licence_note": "Bank of Canada terms of use https://www.bankofcanada.ca/terms/",
+  "extra": {}
+}

@@ -1,0 +1,77 @@
+# Publication safety: no secrets, raw or licensed third-party data, logs (which hold local paths) or build artefacts.
+# Check with `git status --ignored` and `git ls-files` before every push.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.hypothesis/
+.mypy_cache/
+build/
+dist/
+
+# Secrets and local configuration (never commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+credentials*.json
+secrets*.toml
+.streamlit/secrets.toml
+.netrc
+
+# Data (large / third-party licensed). Metadata and data dictionary ARE committed.
+data/raw/**
+data/interim/**
+data/processed/**
+data/synthetic/**
+!data/**/.gitkeep
+!data/metadata/**
+
+# Large experiment outputs (summaries in results/*.json and results/*.csv are committed)
+results/**/*.npz
+# small derived files the dashboard needs on a fresh clone (public-data derived, < 1 MB)
+!results/dashboard/canadian_system.npz
+!results/e04_monte_carlo/losses.npz
+results/**/*.parquet
+results/cache/
+
+# Run logs: contain absolute local paths (user name) and machine details
+logs/
+*.log
+nohup.out
+
+# Editor / OS / tool state
+*.tmp
+*.bak
+.cache/
+tmp/
+.ipython/
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+Thumbs.db
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+.DS_Store

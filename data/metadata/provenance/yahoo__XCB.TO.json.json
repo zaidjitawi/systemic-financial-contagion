@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XCB.TO?period1=946684800&period2=1796552480&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/XCB.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:20+00:00",
+  "sha256": "f1128069a7766cd891e10774e4ef1603aff509eeb5924c8b2437ff8369983a16",
+  "n_bytes": 555715,
+  "data_class": "observed",
+  "description": "iShares Canadian Corporate Bond ETF",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

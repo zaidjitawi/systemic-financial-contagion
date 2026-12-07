@@ -1,0 +1,423 @@
+{
+  "stationarity": [
+    {
+      "variable": "gdp_growth",
+      "n": 87,
+      "adf_stat": -10.793445380965972,
+      "adf_p": 2.1045151732936036e-19,
+      "kpss_stat": 0.04296107447947572,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "unemp_change",
+      "n": 88,
+      "adf_stat": -8.9311627503558,
+      "adf_p": 9.806554540046077e-15,
+      "kpss_stat": 0.02603304537242041,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "policy_change",
+      "n": 88,
+      "adf_stat": -3.3711088997212695,
+      "adf_p": 0.011984091577496133,
+      "kpss_stat": 0.06974004256612952,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "d_goc10",
+      "n": 88,
+      "adf_stat": -4.0640722171470545,
+      "adf_p": 0.0011097782725794912,
+      "kpss_stat": 0.286408253264204,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "hpi_growth",
+      "n": 86,
+      "adf_stat": -2.6694092643630576,
+      "adf_p": 0.07948303182896627,
+      "kpss_stat": 0.319007237386,
+      "kpss_p": 0.1,
+      "verdict": "inconclusive"
+    },
+    {
+      "variable": "d_credit_spread",
+      "n": 88,
+      "adf_stat": -7.195011165697971,
+      "adf_p": 2.447513057400669e-10,
+      "kpss_stat": 0.06156606198205543,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "d_vix",
+      "n": 88,
+      "adf_stat": -7.364175926702306,
+      "adf_p": 9.330108097619797e-11,
+      "kpss_stat": 0.08166467478704424,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "credit_spread",
+      "n": 88,
+      "adf_stat": -3.166295455355373,
+      "adf_p": 0.02202041770381939,
+      "kpss_stat": 0.49418550616488205,
+      "kpss_p": 0.04297623735025179,
+      "verdict": "inconclusive"
+    },
+    {
+      "variable": "policy_rate",
+      "n": 88,
+      "adf_stat": -3.111398652205692,
+      "adf_p": 0.02572105690316752,
+      "kpss_stat": 0.23509065436421261,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    },
+    {
+      "variable": "inflation_yoy",
+      "n": 88,
+      "adf_stat": -1.649034104947864,
+      "adf_p": 0.4575442163013571,
+      "kpss_stat": 0.3762395825955417,
+      "kpss_p": 0.08739673163985272,
+      "verdict": "inconclusive"
+    },
+    {
+      "variable": "term_spread",
+      "n": 88,
+      "adf_stat": -2.982867366551017,
+      "adf_p": 0.036525645732013,
+      "kpss_stat": 0.5277926343259145,
+      "kpss_p": 0.03540706434101025,
+      "verdict": "inconclusive"
+    },
+    {
+      "variable": "unemployment",
+      "n": 88,
+      "adf_stat": -3.1839633979137214,
+      "adf_p": 0.02093190934021909,
+      "kpss_stat": 0.19150832496979844,
+      "kpss_p": 0.1,
+      "verdict": "stationary"
+    }
+  ],
+  "satellite": {
+    "table": [
+      {
+        "index": "gdp_growth",
+        "coef": 0.14418822728221597,
+        "se_driscoll_kraay": 0.06369277883537051,
+        "p_value": 0.02358592143234807
+      },
+      {
+        "index": "unemp_change",
+        "coef": 0.34752518596239435,
+        "se_driscoll_kraay": 0.18264191097859606,
+        "p_value": 0.05707082283182659
+      },
+      {
+        "index": "policy_change",
+        "coef": 0.22621476022283132,
+        "se_driscoll_kraay": 0.14495514863562167,
+        "p_value": 0.11862181490686749
+      },
+      {
+        "index": "d_goc10",
+        "coef": -0.06129077762540969,
+        "se_driscoll_kraay": 0.1428768294377228,
+        "p_value": 0.667940451948744
+      },
+      {
+        "index": "hpi_growth",
+        "coef": -0.016877954282271353,
+        "se_driscoll_kraay": 0.014841804871158335,
+        "p_value": 0.2554588044825392
+      },
+      {
+        "index": "d_credit_spread",
+        "coef": -0.6897926654728818,
+        "se_driscoll_kraay": 0.09776963309483534,
+        "p_value": 1.7224681505488967e-12
+      },
+      {
+        "index": "d_vix",
+        "coef": -0.0035023175557440858,
+        "se_driscoll_kraay": 0.004772910479261724,
+        "p_value": 0.463076279566338
+      }
+    ],
+    "n_train": 360,
+    "n_test": 156,
+    "train_period": [
+      "2005-03-31",
+      "2019-12-31"
+    ],
+    "test_period": [
+      "2020-03-31",
+      "2026-06-30"
+    ],
+    "r2_within_like": 0.5622166700984652,
+    "breusch_pagan_p": 2.358530868259403e-06,
+    "ljung_box_p_mean_resid_lag4": 0.0012812516007852412,
+    "cusum_p": 0.925665825740468,
+    "oos_rmse": 0.5958993587833469,
+    "oos_rmse_benchmark": 0.6475565390667537,
+    "vif": {
+      "gdp_growth": 2.243048739372151,
+      "unemp_change": 2.5356927912579823,
+      "policy_change": 2.047117492844708,
+      "d_goc10": 1.7799272505114345,
+      "hpi_growth": 1.3581888812612088,
+      "d_credit_spread": 2.553726436243992,
+      "d_vix": 1.5347616145634235
+    },
+    "fixed_effects": {
+      "fe_BMO": 0.07801795712192228,
+      "fe_BNS": 0.07573715509641221,
+      "fe_CIBC": 0.04780009582572785,
+      "fe_NBC": 0.10072071554399858,
+      "fe_RBC": 0.11746906692321325,
+      "fe_TD": 0.12527816146227408
+    },
+    "regressors": [
+      "gdp_growth",
+      "unemp_change",
+      "policy_change",
+      "d_goc10",
+      "hpi_growth",
+      "d_credit_spread",
+      "d_vix"
+    ],
+    "note": "Driscoll-Kraay SEs (Bartlett kernel); 6 banks share common regressors so effective sample ~ number of quarters."
+  },
+  "asset_class_regressions": {
+    "equities": {
+      "params": {
+        "const": 0.14061979129123425,
+        "gdp_growth": 1.7343965471857383,
+        "unemp_change": -0.6653439701396331,
+        "policy_change": 1.5373696290284344,
+        "d_goc10": -1.9147008873549336,
+        "hpi_growth": -0.006743763187638474,
+        "d_credit_spread": -10.169392933134606,
+        "d_vix": -0.3342957431416829
+      },
+      "se": {
+        "const": 0.7270355365719819,
+        "gdp_growth": 0.9138436227084049,
+        "unemp_change": 2.3761532021951592,
+        "policy_change": 2.1533607130541323,
+        "d_goc10": 1.5691711295198663,
+        "hpi_growth": 0.23201653543356424,
+        "d_credit_spread": 1.4008222928728702,
+        "d_vix": 0.06714022908629132
+      },
+      "p": {
+        "const": 0.8466337395219741,
+        "gdp_growth": 0.05770742020391095,
+        "unemp_change": 0.7794707006749916,
+        "policy_change": 0.4752644879861465,
+        "d_goc10": 0.22238948348481336,
+        "hpi_growth": 0.9768120535726434,
+        "d_credit_spread": 3.8827066306178554e-13,
+        "d_vix": 6.38913067607154e-07
+      },
+      "r2": 0.7498966000675409,
+      "n": 60,
+      "oos_rmse": 7.5256057097032345,
+      "oos_rmse_benchmark": 7.9096955950486985
+    },
+    "gov_bonds": {
+      "params": {
+        "const": 0.7441993461333756,
+        "gdp_growth": 0.08505524748451435,
+        "unemp_change": 0.7222289478057508,
+        "policy_change": -0.12231878920380962,
+        "d_goc10": -6.19424042482329,
+        "hpi_growth": 0.010675302405582107,
+        "d_credit_spread": -1.8055730326558677,
+        "d_vix": -0.007675201280982605
+      },
+      "se": {
+        "const": 0.09204250317043379,
+        "gdp_growth": 0.15440244039811532,
+        "unemp_change": 0.33206794098989384,
+        "policy_change": 0.22518240618169522,
+        "d_goc10": 0.19254899540886147,
+        "hpi_growth": 0.02684383325226714,
+        "d_credit_spread": 0.1313592989956971,
+        "d_vix": 0.008036746329693558
+      },
+      "p": {
+        "const": 6.196662596765655e-16,
+        "gdp_growth": 0.5817246804907913,
+        "unemp_change": 0.0296343645965101,
+        "policy_change": 0.5869930049198373,
+        "d_goc10": 4.686739917745934e-227,
+        "hpi_growth": 0.6908647965871972,
+        "d_credit_spread": 5.434696754483367e-43,
+        "d_vix": 0.3395708674812056
+      },
+      "r2": 0.9374197046034197,
+      "n": 60,
+      "oos_rmse": 1.2316062523185398,
+      "oos_rmse_benchmark": 3.4557613179655777
+    },
+    "corp_bonds": {
+      "params": {
+        "const": 0.9527911777671302,
+        "gdp_growth": -0.1989035438183058,
+        "unemp_change": 1.1406284946003227,
+        "policy_change": 0.10956877170520819,
+        "d_goc10": -5.4850655340129375,
+        "hpi_growth": 0.014589193762231056,
+        "d_credit_spread": -3.1796570319300956,
+        "d_vix": -0.0074149917722417195
+      },
+      "se": {
+        "const": 0.12101056709002368,
+        "gdp_growth": 0.2197885304344411,
+        "unemp_change": 0.589783348688417,
+        "policy_change": 0.32894359440348026,
+        "d_goc10": 0.24637326640103593,
+        "hpi_growth": 0.04454038097863328,
+        "d_credit_spread": 0.20578060952322394,
+        "d_vix": 0.015294047095776687
+      },
+      "p": {
+        "const": 3.445253050347576e-15,
+        "gdp_growth": 0.3654776229647696,
+        "unemp_change": 0.05311573412042494,
+        "policy_change": 0.7390641680364574,
+        "d_goc10": 8.396744313813714e-110,
+        "hpi_growth": 0.7432520684278306,
+        "d_credit_spread": 7.349740311022281e-54,
+        "d_vix": 0.6277979181164667
+      },
+      "r2": 0.8755585619526405,
+      "n": 52,
+      "oos_rmse": 2.17983816052682,
+      "oos_rmse_benchmark": 3.6188741987995665
+    },
+    "cre": {
+      "params": {
+        "const": 0.8765445414752983,
+        "gdp_growth": 0.9213945584213385,
+        "unemp_change": 4.125413151932844,
+        "policy_change": 11.231685096791189,
+        "d_goc10": -12.43431202365745,
+        "hpi_growth": 0.390714132638665,
+        "d_credit_spread": -14.67546652251376,
+        "d_vix": -0.09910579386287965
+      },
+      "se": {
+        "const": 0.5243137786665749,
+        "gdp_growth": 1.336509534053002,
+        "unemp_change": 2.944791864096977,
+        "policy_change": 2.2078537071794364,
+        "d_goc10": 1.7208594257076069,
+        "hpi_growth": 0.2257127231843917,
+        "d_credit_spread": 1.5821302328273368,
+        "d_vix": 0.0751039744528957
+      },
+      "p": {
+        "const": 0.09456498341839435,
+        "gdp_growth": 0.4905692836552865,
+        "unemp_change": 0.16123847122040547,
+        "policy_change": 3.634825128359191e-07,
+        "d_goc10": 4.987445386927802e-13,
+        "hpi_growth": 0.08344749056063439,
+        "d_credit_spread": 1.7635074734429973e-20,
+        "d_vix": 0.1869748780810766
+      },
+      "r2": 0.7577175131874176,
+      "n": 60,
+      "oos_rmse": 9.96309420963658,
+      "oos_rmse_benchmark": 10.74276665570905
+    }
+  },
+  "var": {
+    "lag_order_bic": 1,
+    "stable": true,
+    "n_obs": 85,
+    "sample": [
+      "2005-03-31",
+      "2026-06-30"
+    ],
+    "max_root_modulus": 0.9052204276447977
+  },
+  "irf_policy_shock_orthogonalised": [
+    {
+      "quarter": 0,
+      "gdp_growth": 0.0,
+      "unemp_change": 0.0,
+      "credit_spread": -0.2011379570562515,
+      "hpi_growth": 0.0
+    },
+    {
+      "quarter": 1,
+      "gdp_growth": 0.10085056850986347,
+      "unemp_change": -0.027658442674655875,
+      "credit_spread": -0.16711964079148228,
+      "hpi_growth": 0.019558583014519352
+    },
+    {
+      "quarter": 2,
+      "gdp_growth": 0.0213436939815539,
+      "unemp_change": 0.003631376291158333,
+      "credit_spread": -0.13670892294474746,
+      "hpi_growth": 0.0029279615167354138
+    },
+    {
+      "quarter": 3,
+      "gdp_growth": 0.018261088016960473,
+      "unemp_change": 0.003012663628473874,
+      "credit_spread": -0.10908213559370307,
+      "hpi_growth": -0.02894358234299606
+    },
+    {
+      "quarter": 4,
+      "gdp_growth": 0.007864992635946333,
+      "unemp_change": 0.008586447240876533,
+      "credit_spread": -0.08459508017959064,
+      "hpi_growth": -0.04646175665322126
+    },
+    {
+      "quarter": 5,
+      "gdp_growth": -0.008096796546942724,
+      "unemp_change": 0.014636567044922517,
+      "credit_spread": -0.06402867603679778,
+      "hpi_growth": -0.05557421405196409
+    },
+    {
+      "quarter": 6,
+      "gdp_growth": -0.014793801836107554,
+      "unemp_change": 0.016875124725780025,
+      "credit_spread": -0.04695958490502146,
+      "hpi_growth": -0.056296532506245583
+    },
+    {
+      "quarter": 7,
+      "gdp_growth": -0.02027409470715307,
+      "unemp_change": 0.018491605860110248,
+      "credit_spread": -0.033083797389641706,
+      "hpi_growth": -0.049768439632570285
+    },
+    {
+      "quarter": 8,
+      "gdp_growth": -0.0233176079327976,
+      "unemp_change": 0.018766085655467828,
+      "credit_spread": -0.022009753256436667,
+      "hpi_growth": -0.038937277410545715
+    }
+  ],
+  "identification": "Recursive ordering gdp_growth > inflation_yoy > unemp_change > hpi_growth > policy_rate > term_spread > credit_spread (assumption)."
+}

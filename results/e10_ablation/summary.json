@@ -1,0 +1,69 @@
+{
+  "table": [
+    {
+      "variant": "direct_interbank_only (no fire sales)",
+      "expected_loss": 284.9565807170798,
+      "CVaR_0.99": 588.8561838679199,
+      "crisis_prob": 0.7614,
+      "expected_defaults": 0.7002,
+      "fire_sale_loss": 0.0,
+      "default_costs": 43.659064277192535
+    },
+    {
+      "variant": "common_assets_fire_sales_only (no interbank)",
+      "expected_loss": 862.7224510066931,
+      "CVaR_0.99": 1562.6967406905392,
+      "crisis_prob": 0.8356,
+      "expected_defaults": 3.2926,
+      "fire_sale_loss": 296.63384442525984,
+      "default_costs": 324.79230886519844
+    },
+    {
+      "variant": "no_contagion (no interbank, no fire sales)",
+      "expected_loss": 285.1054823064661,
+      "CVaR_0.99": 589.2094986133293,
+      "crisis_prob": 0.761,
+      "expected_defaults": 0.7002,
+      "fire_sale_loss": 0.0,
+      "default_costs": 43.809184590231524
+    },
+    {
+      "variant": "combined_multilayer",
+      "expected_loss": 878.792918055138,
+      "CVaR_0.99": 1565.4056064383046,
+      "crisis_prob": 0.8358,
+      "expected_defaults": 3.3821,
+      "fire_sale_loss": 302.33402400242744,
+      "default_costs": 335.1613776128232
+    },
+    {
+      "variant": "combined_no_default_costs (EN)",
+      "expected_loss": 543.4455782169342,
+      "CVaR_0.99": 995.9029677747593,
+      "crisis_prob": 0.8357,
+      "expected_defaults": 3.3588,
+      "fire_sale_loss": 302.1480617770469,
+      "default_costs": 0.0
+    },
+    {
+      "variant": "combined_heavy_tailed",
+      "expected_loss": 891.6025973444544,
+      "CVaR_0.99": 1672.8229199855195,
+      "crisis_prob": 0.8856,
+      "expected_defaults": 3.4079,
+      "fire_sale_loss": 309.7946110186997,
+      "default_costs": 340.6154076420107
+    },
+    {
+      "variant": "combined_network_ensemble (mixture)",
+      "expected_loss": 878.6889473514286,
+      "CVaR_0.99": 1565.4056083437765,
+      "crisis_prob": 0.8358000000000001,
+      "expected_defaults": 3.3813699999999995,
+      "fire_sale_loss": 302.30505292923476,
+      "default_costs": 335.0863779823065
+    }
+  ],
+  "scenario": "severe_recession",
+  "note": "Stress scenario inputs are HYPOTHETICAL unless labelled 'estimated'."
+}

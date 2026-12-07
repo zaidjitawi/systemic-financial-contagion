@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/BNS.TO?period1=946684800&period2=1796552478&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/BNS.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:18+00:00",
+  "sha256": "1a45ed2af80bc09376287418b2f97ecb569b6e28163ac880a32c88a27da80b36",
+  "n_bytes": 715264,
+  "data_class": "observed",
+  "description": "Bank of Nova Scotia common shares (TSX)",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

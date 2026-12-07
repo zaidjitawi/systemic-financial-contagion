@@ -1,0 +1,12 @@
+{
+  "source": "Statistics Canada WDS",
+  "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%2241690973%22&startRefPeriod=1995-01-01&endReferencePeriod=2030-12-31",
+  "local_path": "data/raw/statcan/v41690973.json",
+  "retrieved_utc": "2026-12-06T10:21:16+00:00",
+  "sha256": "aa2951a4637cba9f93f0c21aa49c3a6685b56aa4d2d8385d6e8817d3c77d786f",
+  "n_bytes": 87540,
+  "data_class": "observed",
+  "description": "CPI all-items, Canada (Table 18-10-0004)",
+  "licence_note": "Statistics Canada Open Licence",
+  "extra": {}
+}

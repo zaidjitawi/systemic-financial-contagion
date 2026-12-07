@@ -1,0 +1,219 @@
+%=====================================================================
+\section{Methodological audit}\label{sec:audit}
+Before drawing conclusions we audited the headline results that looked most fragile or most surprising:
+\begin{itemize}
+\item the concentration of the CVaR-optimal capital allocation;
+\item CoVaR values that are identical across banks;
+\item the absence of any effect of emergency liquidity assistance;
+\item the historical validation failures.
+\end{itemize}
+We also separated reconstruction uncertainty from parameter uncertainty. The audit (experiment \texttt{e18}) uses the same calibration and shocks as the main results. It changes no parameter in response to what it found. A supplement (experiment \texttt{e19}) replaces an uncertified iterative quantile-regression fit with an exact linear programme. It also tests the blended allocation on new shock samples.
+
+\subsection{Is the tail-optimal allocation robust?}\label{sec:audit:alloc}
+\paragraph{Design.} Gradient-free and local methods can stop at different corners of a nonconvex objective. We therefore evaluated \emph{every} allocation on a simplex grid: \NAudGridN\ allocations in steps of CAD \NAudGridStep\ bn, plus no intervention, each on the same \NAudSGrid\ common-random-number scenarios (severe recession, Student-$t$). On that finite set the minimiser is exact (Appendix~\ref{app:math}). With \NAudSGrid\ scenarios, however, ES$_{99}$ and ES$_{99.5}$ on the grid rest on only \NAudGridTailNinetynine\ and \NAudGridTailNinetyninefive\ tail scenarios, below the 50-observation reliability threshold applied to reported tail measures elsewhere in this paper. The grid is therefore a search device. Every candidate it selects is re-evaluated on the independent \NAudSEval-scenario evaluation sample (Section~\ref{sec:audit:alloc}, out-of-sample comparison), and the instability of the tail minimiser reported below is consistent with, and may partly reflect, the small number of tail scenarios used to select it.
+
+We then repeated the search at four confidence levels and on independent shock samples. We also repeated it on held-out reconstructed networks, and with an engine variant in which injected cash is not haircut in default. Finally we compared the grid minimiser with five optimisers run on the same sample. Table~\ref{tab:audargmin} summarises the results.
+
+\input{tables/audit_argmin.tex}
+
+\paragraph{Findings.}
+\begin{enumerate}
+\item \emph{The minimiser is always a single-bank corner, usually but not always \NAudArgminninenine.} At 95\%, 97.5\% and 99\% the grid puts the whole budget in one bank (\NAudArgminninefive; \NAudArgminninesevenfive; \NAudArgminninenine). At 99.5\% it moves to \NAudArgminnineninefive. Three independent shock samples, searched on the coarse grid, give \NAudSeedArgmins. All \NAudNNets\ held-out networks give \NAudNetArgmins: the choice does not depend on the reconstruction, which is consistent with the weak direct channel.
+
+\item \emph{At 99\% the winning corner is not statistically separated from the next one.} The runner-up (\NAudArgminninenineRunnerUp) is CAD \NAudArgminninenineRunnerUpGap\ bn of ES worse, with a paired bootstrap 95\% CI for the gap of \NAudArgminninenineGapLo\ to \NAudArgminninenineGapHi\ bn, which contains zero. At 99.5\% the gap is \NAudArgminnineninefiveRunnerUpGap\ bn (CI \NAudArgminnineninefiveGapLo\ to \NAudArgminnineninefiveGapHi). What the sample supports is that concentrating the whole budget in \emph{one} well-capitalised bank minimises the tail. Which bank is not determined at the confidence levels a regulator would use.
+
+\item \emph{Optimisers disagree.} On the same sample:
+  \begin{itemize}
+  \item COBYLA started from the equal allocation reaches the grid minimiser (\NAudMethcobylafromequal; ES \NAudMethcobylafromequalES);
+  \item greedy allocation in CAD 2.5 bn steps stops at \NAudMethgreedytwozero\ (\NAudMethgreedytwozeroES);
+  \item SLP stops near a spread allocation (\NAudMethslpfromequal; \NAudMethslpfromequalES);
+  \item differential evolution, at its iteration limit, ends at \NAudMethdifferentialevolution\ (\NAudMethdifferentialevolutionES).
+  \end{itemize}
+  The grid minimum is \NAudArgminninenineES. An earlier draft stated that ``greedy, SLP and COBYLA find the same allocation''. That statement does \emph{not} hold on this sample and is withdrawn. Only the exhaustive grid gives a certificate, and only on the grid.
+
+\item \emph{The corner is not caused by the cash haircut.} When injected cash is realised at 100\% in default, the 99\% minimiser is still a single-bank corner, but a different one (\NAudCashExArgmin). This modelling convention therefore affects \emph{which} bank, not \emph{whether} to concentrate.
+\end{enumerate}
+
+\paragraph{Mechanism: why one bank, and why \NAudMechBank?} Proposition~\ref{prop:neutral} shows that capital reduces systemic loss only through default costs and fire sales. In the severe-recession scenario, stressed default probabilities without intervention range from \NAudMechPDbaseMin\% to \NAudMechPDbaseMax\%. In the \NAudMechTailN\ scenarios of the 1\% tail, every bank defaults in at least 99\% of scenarios.
+
+Capital spread equally (CAD 8.3 bn each) changes almost nothing there: the lowest tail default frequency of any bank stays at \NAudMechEqualTailDefMin\%. Banks that default anyway keep defaulting, and $(1-\alpha)$ of the injected cash is lost with them.
+
+The same CAD 50 bn in one bank is \NAudMechBankCapPctTA\% of \NAudMechBank's assets. It lowers that bank's default probability from \NAudMechBankPDbase\% to \NAudMechBankPDalloc\%, and keeps it solvent in \NAudMechBankTailSurv\% of tail scenarios. Every other bank still defaults in at least \NAudMechOthersTailDefMin\% of them.
+
+\NAudMechBank\ is the cheapest bank to rescue in this sense, for two reasons.
+\begin{itemize}
+\item It starts with a high equity ratio (\NAudMechEqRatioBNS\%, against \NAudMechEqRatioCIBC\% for CIBC and \NAudMechEqRatioTD\% for TD) and a low stressed default probability (\NAudMechPDbaseBNS\%, CIBC \NAudMechPDbaseCIBC\%, TD \NAudMechPDbaseTD\%). The budget therefore suffices to lift it over the solvency threshold.
+\item It is large (CAD \NAudMechTABNS\ bn of assets, against \NAudMechTACIBC\ bn for CIBC). Keeping it solvent avoids default costs and resolution sales proportional to its size.
+\end{itemize}
+TD has the highest equity ratio but a far higher stressed default probability, given its asset mix. It wins only at 99.5\%, where the tail is made of the most extreme scenarios.
+
+Under common random numbers, the 99\% minimiser cuts mean tail default costs from \NAudMechtaildefaultcostsbase\ to \NAudMechtaildefaultcostsalloc\ bn. Fire-sale losses barely move (\NAudMechtailfiresalebase\ to \NAudMechtailfiresalealloc\ bn). Equal allocation lowers tail default costs less (to \NAudMechEqualtaildefaultcostsalloc\ bn) and \emph{raises} tail fire-sale losses (to \NAudMechEqualtailfiresalealloc\ bn). Banks that survive longer deleverage into falling markets instead of being resolved.
+
+Outside the tail, the picture reverses. The concentrated allocation lowers \emph{mean} loss only from \NAudMechmeanlossbase\ to \NAudMechmeanlossalloc\ bn, whereas equal allocation lowers it to \NAudMechEqualMean\ bn. In moderate scenarios, small amounts of capital keep several banks just solvent.
+
+\paragraph{Mean--tail trade-off and diversification constraints.} Fig.~\ref{fig:pareto} plots every grid allocation in the (mean, ES$_{99}$) plane; the Pareto front has \NAudParetoN\ points. Table~\ref{tab:audcaps} reports:
+\begin{itemize}
+\item the ES-minimising allocation under per-bank caps;
+\item the minimisers of the blended objective $w\,E[L]+(1-w)\,\mathrm{ES}_{99}$.
+\end{itemize}
+The front is sharply kinked.
+\begin{itemize}
+\item A blend weight on the mean of only 0.25 already moves the minimiser from the corner to a spread allocation.
+\item With a 40\% cap the ES minimiser is \NAudCapzeropfour\ (ES \NAudCapzeropfourES, mean \NAudCapzeropfourMean). It keeps most of the corner's mean cost and little of its tail benefit.
+\item With equal weight on mean and tail ($w=0.5$) the minimiser is \NAudBlendzeropfive\ (ES \NAudBlendzeropfiveES, mean \NAudBlendzeropfiveMean).
+\end{itemize}
+No allocation on the Pareto front gives NBC anything. NBC is the smallest bank with the highest stressed default probability, so small injections rarely keep it solvent.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f26_pareto_mean_vs_tail.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f27_capped_allocations.pdf}
+\caption{Left: expected loss vs.\ ES$_{99}$ for every grid allocation; the Pareto front is highlighted. Right: ES-optimal allocations under per-bank caps.}\label{fig:pareto}
+\end{figure}
+\input{tables/audit_caps.tex}
+
+\paragraph{Out of sample.} Table~\ref{tab:audoos} re-evaluates candidate allocations on fresh shocks, on the maximum-entropy network and on held-out networks. Differences are paired against equal allocation (negative means lower ES).
+\begin{itemize}
+\item The 99\% grid minimiser lowers ES by \NAudOosmaxentgridargminESnineninedES\ bn (95\% CI \NAudOosmaxentgridargminESninenineLo\ to \NAudOosmaxentgridargminESninenineHi), roughly 4\% of ES. Its expected loss is \NAudOosmaxentgridargminESninenineMean\ bn, against \NAudOosmaxentequalMean\ bn for equal allocation, about one third higher.
+\item The 40\%-cap allocation lowers ES by only \NAudOosmaxentcapfourzeropctdES\ bn (CI \NAudOosmaxentcapfourzeropctLo\ to \NAudOosmaxentcapfourzeropctHi), with an expected loss of \NAudOosmaxentcapfourzeropctMean\ bn. It is a poor compromise.
+\item The mean-optimal grid allocation lowers ES by \NAudOosmaxentgridargminmeandES\ bn (CI \NAudOosmaxentgridargminmeanLo\ to \NAudOosmaxentgridargminmeanHi) \emph{and} expected loss, to \NAudOosmaxentgridargminmeanMean\ bn. The 20\%-cap allocation does the same (\NAudOosmaxentcaptwozeropctdES\ bn; mean \NAudOosmaxentcaptwozeropctMean\ bn). Both therefore \emph{dominate} equal allocation on both criteria.
+\end{itemize}
+These rankings are identical on every held-out network.
+
+\input{tables/audit_oos.tex}
+
+\paragraph{Verdict.}
+\begin{itemize}
+\item \emph{Verified:} the tail benefit of concentration holds out of sample, and so does its cost in mean loss.
+\item \emph{Verified:} equal allocation is dominated by spread allocations that exclude the highest-default-probability bank.
+\item \emph{Not robust:} which bank should receive the concentrated budget. It changes with the confidence level, the shock sample and the cash convention, though not with the network.
+\item \emph{Verified (\texttt{e19}, below):} the equal-weight blend is stable across new shock samples and confidence levels.
+\end{itemize}
+A recommendation to capitalise one named institution would therefore over-read the model. The defensible output is the frontier, together with the observation that a single-institution corner buys about 4\% of tail loss for about a third more expected loss.
+
+\paragraph{Robustness of the blended allocation on new shock samples (\texttt{e19}).} We re-ran the full grid (3,003 allocations) on \NSupNSamples\ new shock samples (seeds \NSupSeeds; $S=2{,}000$ each). Each sample uses four confidence levels ($\alpha\in\{0.95,0.975,0.99,0.995\}$) and three blend weights ($w\in\{0.25,0.5,0.75\}$). The reference is the $w=0.5$, ES$_{99}$ minimiser of the optimisation sample, \NSupRef.
+\begin{itemize}
+\item \emph{The minimiser barely moves.} At $w=0.5$ and $\alpha=0.99$ the new-sample minimisers are \NSupBlendArgmins. Across all samples and confidence levels at $w=0.5$:
+  \begin{itemize}
+  \item every minimiser funds at least \NSupMinBanks\ banks, with at most \NSupMaxShare\% of the budget in any one;
+  \item NBC is never funded;
+  \item no minimiser is more than \NSupLOneMax\% of the budget away from the reference (half the $L_1$ distance).
+  \end{itemize}
+\item \emph{Regret is small.} Keeping the reference allocation costs a median \NSupRegretBlendzeropfiveMed\% (maximum \NSupRegretBlendzeropfiveMax\%) of the best achievable $w=0.5$ objective on each sample and level. The ES$_{99}$ corner costs a median \NSupRegretCornerzeropfiveMed\% (maximum \NSupRegretCornerzeropfiveMax\%) on the same objective.
+\item \emph{Against equal allocation} (paired bootstrap, new samples of \NSupS\ scenarios each), the blend lowers mean loss by \NSupBlenddMeanLo\ to \NSupBlenddMeanHi\ bn and ES at every confidence level. It dominates equal allocation on all five criteria by point estimate in \NSupDomBlendPoint/3 samples. With 95\% intervals it does so in \NSupDomBlendCI/3; in the remaining sample the ES$_{95}$ interval reaches $+$\NSupBlenddESninefiveCIHiMax\ bn. At 99\% and 99.5\% each sample has only \NSupTailNinetynine\ and \NSupTailNinetyninefive\ tail scenarios, so the bootstrap intervals at those levels are indicative rather than reliable; the mean-loss comparison and ES$_{95}$ (100 tail scenarios) carry the most weight.
+\item \emph{The corner} lowers ES$_{99}$ relative to equal allocation (by \NSupCornerdESninenineLo\ to \NSupCornerdESninenineHi\ bn). But it raises mean loss by \NSupCornerdMeanLo--\NSupCornerdMeanHi\ bn, so it dominates in \NSupDomCornerPoint/3 samples.
+\end{itemize}
+Scope: one scenario (severe recession, Student-$t$), the maximum-entropy network, the base calibration and \NSupS\ scenarios per sample. Robustness to parameter draws, which dominate the uncertainty (Section~\ref{sec:audit:unc}), is not tested.
+
+\subsection{Why CoVaR is (almost) identical across banks}\label{sec:audit:covar}
+The Girardi--Ergün CoVaR conditions on $\{L_i\ge\mathrm{VaR}_{95}(L_i)\}$ and takes the 95\% quantile of system loss in that set. In the Gaussian baseline it equals \NAudCvgaussianbaselineGELo\ bn for \emph{every} bank.
+
+The audit rules out the obvious explanations.
+\begin{itemize}
+\item The six distress sets are distinct (\NAudCvgaussianbaselineSets\ different sets; pairwise Jaccard overlap \NAudCvgaussianbaselineJacLo--\NAudCvgaussianbaselineJacHi).
+\item The bank-specific shocks are independent of the asset-class factors \emph{by construction}. So ``weakening'' that correlation, a variant we first tried, is a no-op. We report it as a design lesson.
+\end{itemize}
+
+The identical values have two causes, both mechanical.
+\begin{enumerate}
+\item The system loss contains the conditioning bank's own loss, and that loss is capped at its equity.
+\item The upper 5\% of every distress set is made of the same all-bank-default scenarios. Their 95\% quantile is therefore the same order statistic.
+\end{enumerate}
+Two checks confirm this. Excluding the bank's own loss from the system loss makes CoVaR bank-specific (\NAudCvgaussianbaselineExLo--\NAudCvgaussianbaselineExHi\ bn). A quantile-regression $\Delta$CoVaR also differs across banks (\NSupCvgaussianbaselineQRLo--\NSupCvgaussianbaselineQRHi\ bn).
+
+\emph{Estimator certification (\texttt{e19}).} The quantile regression is solved exactly as the Koenker--Bassett linear programme with HiGHS. The solver reports optimality for all 24 fits (six banks $\times$ four variants). The earlier iterative fit hit its iteration limit in one case (tripled idiosyncratic volatility). It nevertheless attains the LP check loss to within \NSupCvidiosyncraticvolxthreeSMgapMax\ in absolute terms, on a check loss of order $10^{5}$, and its slopes agree with the LP's to within \NSupCvgaussianbaselineSlopeDiffMax. The Girardi--Ergün values are reproduced exactly. A unit test checks the LP against a brute-force search (\texttt{test\_quantile\_regression\_lp\_matches\_brute\_force}).
+
+Halving the common-factor correlations lowers the level sharply (to \NAudCvcommonfactorcorrhalvedGELo--\NAudCvcommonfactorcorrhalvedGEHi\ bn) but leaves the values nearly equal across banks. Tripling idiosyncratic volatility raises the level (\NAudCvidiosyncraticvolxthreeGELo--\NAudCvidiosyncraticvolxthreeGEHi\ bn) and again leaves it nearly equal. Simulated bank losses are highly correlated in the baseline (pairwise $0.85$--$0.93$), because all banks load on the same asset-class factors. A synthetic test reproduces the effect exactly (\texttt{test\_covar\_self\_inclusion\_mechanism}).
+
+\emph{Conclusion.} Inequality-conditioned CoVaR on model output with capped losses and a common default tail does not discriminate between institutions. MES, ex-own-loss CoVaR or $\Delta$CoVaR should be used instead. The implementation is correct; the measure is uninformative in this setting.
+
+\subsection{Liquidity, funding and emergency liquidity assistance}\label{sec:audit:liq}
+We stressed the model with three cases:
+\begin{itemize}
+\item the severe recession;
+\item the hypothetical liquidity crisis;
+\item a \emph{pure funding run}: a run trigger of 7\% equity/assets and a 50\% run rate, with no change in asset means.
+\end{itemize}
+Each case is run under five variants (Table~\ref{tab:audliq}). ELA of CAD \NAudLiqBudget\ bn (1\% of RWA) changes ES$_{99}$ by less than CAD 3 bn in every case, with or without the deleveraging rule, including the pure run (\NAudLiqpurefundingrunbaselineES\ vs \NAudLiqpurefundingrunELAcashliabilityES). Recapitalisation with the same budget lowers expected loss in every case (in the liquidity crisis from \NAudLiqliquiditycrisisbaselineEL\ to \NAudLiqliquiditycrisiscapitalcashequityEL\ bn). In that case, however, ES$_{99}$ rises slightly (\NAudLiqliquiditycrisisbaselineES\ to \NAudLiqliquiditycrisiscapitalcashequityES), for the reason given in Section~\ref{sec:audit:alloc}: capital spread over banks that default anyway is partly lost to default costs.
+
+\input{tables/audit_liquidity.tex}
+
+Three features of the engine explain this.
+\begin{enumerate}
+\item \emph{Leverage targeting absorbs ELA.} ELA adds cash and an equal liability, so it \emph{lowers} the equity/assets ratio. A bank below its trigger then uses the cash to repay debt rather than to avoid sales. Switching deleveraging off changes ES and mean loss materially, while ELA continues to do nothing.
+\item \emph{Runs follow solvency.} Wholesale run-off starts only below an equity/assets trigger. There is no run on a solvent bank driven by uncertainty or rollover risk.
+\item \emph{Liquidity failure is a flag, not a default.} In the severe recession, \NAudLiqsevererecessionbaselineLiqFailSolv\% of scenarios contain a solvent bank that could not meet its run-off. In the pure run the share is \NAudLiqpurefundingrunbaselineLiqFailSolv\%. Such a bank keeps the unpaid liability and is not resolved. As a first-order estimate, we treat those banks as defaulting: their remaining equity plus $(1-\alpha)$ times their assets is added, with no re-clearing. This leaves the severe-recession ES unchanged, because those scenarios are already all-default tails. In the pure run, however, it raises ES from \NAudLiqpurefundingrunbaselineES\ to \NAudLiqpurefundingrunbaselineESfo\ bn, and more than doubles expected loss (\NAudLiqpurefundingrunbaselineEL\ to \NAudLiqpurefundingrunbaselineELfo\ bn). The missing channel is therefore material precisely in the scenarios where ELA is meant to act.
+\end{enumerate}
+
+\emph{Conclusion.} The model captures forced sales and solvency-driven runs, but \emph{not} liquidity-driven insolvency. ``ELA has no effect'' is a property of these modelling choices, not an empirical finding. It should not be used to argue against liquidity facilities. This is our most important unresolved limitation for policy use.
+
+\subsection{Diagnosing the historical errors}\label{sec:audit:hist}
+For each window we decompose the model's mean equity-loss prediction (Table~\ref{tab:audhist}). The \emph{oracle} run replaces the macro mapping with the \emph{realised} deleveraged bank asset return over the window. It isolates the mapping error from the balance-sheet and amplification machinery. The oracle is a diagnostic, not a forecast, and nothing is re-tuned.
+
+\input{tables/audit_historical.tex}
+
+\begin{itemize}
+\item \emph{GFC (in-sample).} Several factors contribute.
+  \begin{itemize}
+  \item The mapping works in two stages. The satellite regression predicts a bank asset return of \NAudHistGFCPredictedBankReturnPct\% against \NAudHistGFCRealisedDeleveragedReturnPct\% realised; almost all of the predicted loss comes from the credit-spread coefficient (Fig.~\ref{fig:histcontrib}). The translation into asset-class price shifts, which is what the engine uses, implies \NAudHistGFCImpliedByClassShiftsPct\%. Each stage overshoots.
+  \item With the realised return imposed, the model still predicts a \NAudHistGFCOracleStochasticPct\% equity loss. Without fire sales the deterministic oracle gives \NAudHistGFCOracleDeterministicNoFireSalesPct\%. Realised market equity fell by \NAudHistGFCRealisedEquityLogReturnPct\% (log).
+  \end{itemize}
+  So both the mapping and fire-sale amplification overshoot. Even the no-fire-sale oracle compares a \emph{book} equity loss with a \emph{market} equity return, which are different objects.
+\item \emph{COVID (pseudo-OOS).} The oracle (\NAudHistCOVIDOracleStochasticPct\%) is close to the realised \NAudHistCOVIDRealisedEquityLogReturnPct\%. The model's \NAudHistCOVIDModelStochasticPct\% overshoot therefore comes from the mapping. It sits in the \emph{class-shift} stage, not the regression: the regression predicts a \emph{smaller} asset loss (\NAudHistCOVIDPredictedBankReturnPct\%) than realised (\NAudHistCOVIDRealisedDeleveragedReturnPct\%), but the class shifts imply \NAudHistCOVIDImpliedByClassShiftsPct\%. Scenario severity is set by how macro paths are mapped to individual asset classes, a calibration choice we flag as a first-order uncertainty.
+\item \emph{2022--23 tightening.} The mapping predicts a \emph{positive} asset return (\NAudHistTighteningPredictedBankReturnPct\%), because rate increases and modest spread moves map to gains. With the realised return the oracle gives a loss of \NAudHistTighteningOracleStochasticPct\% against a realised \NAudHistTighteningRealisedEquityLogReturnPct\%. The sign error is a \emph{transmission} failure: the model has no duration or net-interest-margin channel. The balance-sheet engine is not at fault.
+\end{itemize}
+We deliberately do \emph{not} re-estimate or re-scale the mapping to match these windows. With four windows and no defaults, tuning to them would overfit.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\linewidth]{f28_historical_contributions.pdf}
+\caption{Contribution of each macro variable to the predicted bank asset return in each window (percentage points).}\label{fig:histcontrib}
+\end{figure}
+
+\subsection{Network versus parameter uncertainty}\label{sec:audit:unc}
+A full factorial crosses reconstructed networks (maximum entropy, sparse, core--periphery, random and others), stratified draws of the engine and shock parameters ($\alpha,\beta$, price impact, deleveraging trigger, run rate, a volatility multiplier, correlation stress) and independent Monte Carlo repetitions. Table~\ref{tab:audunc} decomposes the variance of each metric.
+\begin{itemize}
+\item Parameters explain \NAudUncESzeroninenineparamdraw\% of the variance of ES$_{99}$.
+\item The network explains \NAudUncESzeronineninenetwork\%, and Monte Carlo noise \NAudUncESzeronineninemcrep\%.
+\item Given parameters, the median range of ES$_{99}$ across networks is CAD \NAudUncESzeronineninemediannetworkrangegivenparams\ bn. Given a network, the median range across parameter draws is CAD \NAudUncESzeronineninemedianparameterrangegivennetwork\ bn.
+\end{itemize}
+Model risk in this study is therefore overwhelmingly \emph{parameter} risk, especially in price impact and default costs (the Morris screening in Section~\ref{sec:sens} ranks default costs and price impact first). Two caveats apply.
+\begin{itemize}
+\item The parameter share depends on the ranges we draw from. These are deliberately wide, plausible ranges, not posterior distributions, so the share measures sensitivity, not probability.
+\item The network share is small because the calibrated interbank share $\theta$ is small. Section~\ref{sec:topology} examines larger interbank shares in synthetic systems.
+\end{itemize}
+The ranking itself is robust: even the \emph{largest} network range given parameters (CAD \NAudUncESzeronineninemaxnetworkrangegivenparams\ bn) is two orders of magnitude below the median parameter range. Network reconstruction risk is small at the calibrated within-network share $\theta$. Effort should go to estimating $\lambda$ and default costs, not to refining the reconstruction.
+
+\input{tables/audit_uncertainty.tex}
+
+\subsection{Independent verification and performance}\label{sec:audit:verify}
+\texttt{tests/test\_independent\_verification.py} re-derives each core computation from first principles:
+\begin{itemize}
+\item EN clearing against an LP written in the test with SciPy's HiGHS;
+\item RV clearing, with scalar and bank-specific $\alpha$, against a hand-written Picard iteration from $\bar p$;
+\item batched against looped clearing;
+\item zero fire-sale loss without price impact, and monotonicity in the impact scale;
+\item capital neutrality without deadweight channels (Proposition~\ref{prop:neutral});
+\item the haircut on injected cash;
+\item CVaR three ways (estimator, RU minimum over $\eta$, sorted tail);
+\item completeness of the simplex grid;
+\item brute-force optimality of the grid minimiser and the Pareto front;
+\item the CoVaR self-inclusion mechanism;
+\item the quantile-regression LP against brute force.
+\end{itemize}
+
+Profiling showed the clearing solve dominated run time. Two changes address it:
+\begin{itemize}
+\item solving only the reduced $|D|\times|D|$ systems, grouped by default-set size and only for scenarios whose set changed;
+\item a process pool with one BLAS thread per worker.
+\end{itemize}
+Both reproduce the original dense solver to $\sim10^{-13}$ and serial results exactly (\texttt{tests/test\_performance\_equivalence.py}). Regression snapshots of synthetic systems are unchanged.
+
+\paragraph{Scaling (\texttt{e16}).} For the Big Six, \NBenchScen\ scenarios run at about \NBenchRate\ scenarios per second on one core (\NBenchBigSerial\ s). With a \NBenchBigPoolJobs-worker pool the same job takes \NBenchBigPool\ s: process start-up and data transfer outweigh the work. Parallelism therefore pays only for expensive evaluations such as the allocation grid, where it is used.
+
+On synthetic core--periphery systems with \NScaleS\ scenarios, one serial evaluation takes:
+\begin{itemize}
+\item \NScaleRuntimetwozero\ s for $n=20$ (\NScaleDefaultstwozero\ defaults per scenario on average);
+\item \NScaleRuntimefivezero\ s for $n=50$ (\NScaleDefaultsfivezero);
+\item \NScaleRuntimeonezerozero\ s for $n=100$ (\NScaleDefaultsonezerozero);
+\item \NScaleRuntimetwofivezero\ s for $n=250$ (\NScaleDefaultstwofivezero).
+\end{itemize}
+All scenarios converge, and the loss identity holds to \NScaleGapMax. Run time is driven mainly by the number of defaults: the reduced solves grow with $|D|$, and the cascade needs up to \NScaleRoundsonezerozero\ rounds. Size matters less. Because the random systems differ in fragility, these figures show feasibility up to $n=250$. They are not a clean complexity estimate.

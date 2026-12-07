@@ -1,0 +1,27 @@
+\begin{table}[htbp]\centering\small
+\caption{Liquidity and emergency liquidity assistance (ELA) audit}\label{tab:audliq}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+ & ES 99\% & E[loss] & Fire-sale & P(liq. fail, solvent) & ES 99\% if liq. fail = default \\
+\midrule
+severe recession: baseline & 1,680 & 896 & 312 & 61\% & 1,680 \\
+severe recession: ELA (cash + liability) & 1,682 & 896 & 312 & 61\% & 1,682 \\
+severe recession: capital (cash + equity) & 1,671 & 732 & 234 & 57\% & 1,671 \\
+severe recession: ELA, deleveraging off & 1,713 & 563 & 126 & 39\% & 1,713 \\
+severe recession: baseline, deleveraging off & 1,710 & 563 & 126 & 39\% & 1,710 \\
+liquidity crisis: baseline & 2,111 & 1,337 & 737 & 23\% & 2,111 \\
+liquidity crisis: ELA (cash + liability) & 2,112 & 1,333 & 734 & 23\% & 2,112 \\
+liquidity crisis: capital (cash + equity) & 2,116 & 1,087 & 584 & 32\% & 2,116 \\
+liquidity crisis: ELA, deleveraging off & 1,973 & 1,245 & 646 & 40\% & 1,973 \\
+liquidity crisis: baseline, deleveraging off & 1,974 & 1,248 & 648 & 39\% & 1,974 \\
+pure funding run: baseline & 1,204 & 435 & 344 & 83\% & 1,295 \\
+pure funding run: ELA (cash + liability) & 1,204 & 432 & 342 & 83\% & 1,295 \\
+pure funding run: capital (cash + equity) & 1,159 & 345 & 289 & 71\% & 1,282 \\
+pure funding run: ELA, deleveraging off & 1,120 & 384 & 315 & 83\% & 1,276 \\
+pure funding run: baseline, deleveraging off & 1,122 & 386 & 317 & 84\% & 1,277 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Resources CAD 29.5 bn (1\% of RWA), spread equally. Last column: first-order estimate (remaining equity plus $(1-\alpha)\times$ assets of liquidity-failed solvent banks added; no re-clearing). Liquidity crisis and pure funding run are HYPOTHETICAL.}
+\end{table}

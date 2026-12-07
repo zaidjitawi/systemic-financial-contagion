@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPTSE?period1=946684800&period2=1796552479&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/IDX_GSPTSE.json",
+  "retrieved_utc": "2026-12-06T10:21:19+00:00",
+  "sha256": "1bdce16920a57af86d925a2a362e06a3a5862847b01bef3a83fff5f02e55f9fd",
+  "n_bytes": 632336,
+  "data_class": "observed",
+  "description": "S&P/TSX Composite index",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

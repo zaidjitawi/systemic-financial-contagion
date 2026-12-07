@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. Independent academic research; not affiliated with, endorsed by, or using confidential data from any bank or regulator."
+title: "Nonlinear Systemic Financial Contagion: Spectral Network Theory, Stochastic Financial Dynamics and Robust Optimal Capital Allocation"
+abstract: "A reproducible model of direct (interbank) and indirect (fire-sale) contagion among Canada's six largest banks, built on public OSFI data, with reconstructed exposures, calibrated stochastic shocks, Monte Carlo tail-risk estimation, robust CVaR capital allocation and a methodological audit."
+type: software
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+authors:
+  # Replace with your name (and optionally an ORCID) before publishing.
+  - name: "Project author (Honours Economics & Mathematics)"
+keywords: [systemic risk, financial networks, Eisenberg-Noe, DebtRank, fire sales, CVaR, Canadian banks]

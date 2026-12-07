@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance chart endpoint",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/NA.TO?period1=946684800&period2=1796552479&interval=1d&events=div%2Csplit",
+  "local_path": "data/raw/yahoo/NA.TO.json",
+  "retrieved_utc": "2026-12-06T10:21:19+00:00",
+  "sha256": "581377614eebafd79f7d4a2e1ae1f653325fe1da33e99cfcf234684e56420b9e",
+  "n_bytes": 721834,
+  "data_class": "observed",
+  "description": "National Bank of Canada common shares (TSX)",
+  "licence_note": "Yahoo terms of service: personal/research use; not redistributed",
+  "extra": {}
+}

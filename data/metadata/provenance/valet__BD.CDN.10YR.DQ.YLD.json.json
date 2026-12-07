@@ -1,0 +1,12 @@
+{
+  "source": "Bank of Canada Valet",
+  "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json?start_date=1995-01-01",
+  "local_path": "data/raw/valet/BD.CDN.10YR.DQ.YLD.json",
+  "retrieved_utc": "2026-12-06T10:21:11+00:00",
+  "sha256": "3ada252482db035c629be0d702ab60ec7c6f6a746b090a0cda07fd57d523eec2",
+  "n_bytes": 843411,
+  "data_class": "observed",
+  "description": "GoC benchmark bond yield, 10 year",
+  "licence_note": "Bank of Canada terms of use https://www.bankofcanada.ca/terms/",
+  "extra": {}
+}

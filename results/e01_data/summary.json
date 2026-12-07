@@ -1,0 +1,325 @@
+{
+  "date": "2026-09-30",
+  "data_status": {
+    "H": "observed (OSFI M4, mapped to classes)",
+    "equity": "observed (OSFI M4 shareholders' equity incl. preferred & NCI)",
+    "interbank_marginals": "observed aggregates x calibrated within-network share theta=0.25",
+    "L": "reconstructed (maximum entropy)",
+    "ext_liab": "derived from accounting identity",
+    "rwa_cet1": "observed (OSFI BCAR, quarter ending 2026-07-31)",
+    "date": "2026-09-30"
+  },
+  "aggregate_total_assets_gross": 10101.32639,
+  "aggregate_equity": 554.4974120000003,
+  "aggregate_interbank_within": 79.49280124999999,
+  "accounting_checks_pass_rate": {
+    "identity_ok": 1.0,
+    "no_double_count_ok": 1.0,
+    "equity_positive_ok": 1.0
+  },
+  "n_bank_months_checked": 2214,
+  "coverage": {
+    "BMO": {
+      "start": "1996-01-31",
+      "end": "2026-09-30",
+      "months": "369"
+    },
+    "BNS": {
+      "start": "1996-01-31",
+      "end": "2026-09-30",
+      "months": "369"
+    },
+    "CIBC": {
+      "start": "1996-01-31",
+      "end": "2026-09-30",
+      "months": "369"
+    },
+    "NBC": {
+      "start": "1996-01-31",
+      "end": "2026-09-30",
+      "months": "369"
+    },
+    "RBC": {
+      "start": "1996-01-31",
+      "end": "2026-09-30",
+      "months": "369"
+    },
+    "TD": {
+      "start": "1996-01-31",
+      "end": "2026-09-30",
+      "months": "369"
+    }
+  },
+  "series_verification": [
+    {
+      "key": "policy_rate",
+      "source": "valet",
+      "code": "V39079",
+      "status": "ok",
+      "start": "2009-04-21",
+      "end": "2026-12-03",
+      "n_obs": 4584
+    },
+    {
+      "key": "goc_2y",
+      "source": "valet",
+      "code": "BD.CDN.2YR.DQ.YLD",
+      "status": "ok",
+      "start": "2001-01-02",
+      "end": "2026-12-03",
+      "n_obs": 6481
+    },
+    {
+      "key": "goc_5y",
+      "source": "valet",
+      "code": "BD.CDN.5YR.DQ.YLD",
+      "status": "ok",
+      "start": "2001-01-02",
+      "end": "2026-12-03",
+      "n_obs": 6481
+    },
+    {
+      "key": "goc_10y",
+      "source": "valet",
+      "code": "BD.CDN.10YR.DQ.YLD",
+      "status": "ok",
+      "start": "2001-01-02",
+      "end": "2026-12-03",
+      "n_obs": 6482
+    },
+    {
+      "key": "goc_long",
+      "source": "valet",
+      "code": "BD.CDN.LONG.DQ.YLD",
+      "status": "ok",
+      "start": "2001-01-02",
+      "end": "2026-12-03",
+      "n_obs": 6481
+    },
+    {
+      "key": "bank_rate",
+      "source": "valet",
+      "code": "V122530",
+      "status": "ok",
+      "start": "1995-01-01",
+      "end": "2026-11-01",
+      "n_obs": 383
+    },
+    {
+      "key": "usdcad",
+      "source": "valet",
+      "code": "FXUSDCAD",
+      "status": "ok",
+      "start": "2017-01-03",
+      "end": "2026-12-04",
+      "n_obs": 2476
+    },
+    {
+      "key": "real_gdp_q",
+      "source": "fred",
+      "code": "NAEXKP01CAQ189S",
+      "status": "ok",
+      "start": "1961-01-01",
+      "end": "2023-07-01",
+      "n_obs": 251
+    },
+    {
+      "key": "unemployment_rate",
+      "source": "fred",
+      "code": "LRUNTTTTCAM156S",
+      "status": "ok",
+      "start": "1955-01-01",
+      "end": "2026-10-01",
+      "n_obs": 862
+    },
+    {
+      "key": "cpi_index",
+      "source": "fred",
+      "code": "CANCPIALLMINMEI",
+      "status": "ok",
+      "start": "1914-01-01",
+      "end": "2025-03-01",
+      "n_obs": 1335
+    },
+    {
+      "key": "house_price_real",
+      "source": "fred",
+      "code": "QCAR628BIS",
+      "status": "ok",
+      "start": "1970-01-01",
+      "end": "2026-04-01",
+      "n_obs": 226
+    },
+    {
+      "key": "house_price_nominal",
+      "source": "fred",
+      "code": "QCAN628BIS",
+      "status": "ok",
+      "start": "1970-01-01",
+      "end": "2026-04-01",
+      "n_obs": 226
+    },
+    {
+      "key": "vix",
+      "source": "fred",
+      "code": "VIXCLS",
+      "status": "ok",
+      "start": "1990-01-02",
+      "end": "2026-12-03",
+      "n_obs": 9331
+    },
+    {
+      "key": "us_bbb_oas",
+      "source": "fred",
+      "code": "BAMLC0A4CBBB",
+      "status": "ok",
+      "start": "2023-12-05",
+      "end": "2026-12-03",
+      "n_obs": 786
+    },
+    {
+      "key": "baa_10y_spread",
+      "source": "fred",
+      "code": "BAA10Y",
+      "status": "ok",
+      "start": "1986-01-02",
+      "end": "2026-12-03",
+      "n_obs": 10230
+    },
+    {
+      "key": "us_hy_oas",
+      "source": "fred",
+      "code": "BAMLH0A0HYM2",
+      "status": "ok",
+      "start": "2023-12-05",
+      "end": "2026-12-03",
+      "n_obs": 786
+    },
+    {
+      "key": "ca_3m_interbank",
+      "source": "fred",
+      "code": "IR3TIB01CAM156N",
+      "status": "ok",
+      "start": "1956-01-01",
+      "end": "2026-10-01",
+      "n_obs": 850
+    },
+    {
+      "key": "gdp_monthly",
+      "source": "statcan",
+      "code": "65201210",
+      "status": "ok",
+      "start": "1997-01-01",
+      "end": "2026-09-01",
+      "n_obs": 357
+    },
+    {
+      "key": "cpi_statcan",
+      "source": "statcan",
+      "code": "41690973",
+      "status": "ok",
+      "start": "1995-01-01",
+      "end": "2026-10-01",
+      "n_obs": 382
+    },
+    {
+      "key": "unemployment_statcan",
+      "source": "statcan",
+      "code": "2062815",
+      "status": "ok",
+      "start": "1995-01-01",
+      "end": "2026-11-01",
+      "n_obs": 383
+    },
+    {
+      "key": "eq_RBC",
+      "source": "yahoo",
+      "code": "RY.TO",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6764
+    },
+    {
+      "key": "eq_TD",
+      "source": "yahoo",
+      "code": "TD.TO",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6764
+    },
+    {
+      "key": "eq_BMO",
+      "source": "yahoo",
+      "code": "BMO.TO",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6764
+    },
+    {
+      "key": "eq_BNS",
+      "source": "yahoo",
+      "code": "BNS.TO",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6764
+    },
+    {
+      "key": "eq_CIBC",
+      "source": "yahoo",
+      "code": "CM.TO",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6765
+    },
+    {
+      "key": "eq_NBC",
+      "source": "yahoo",
+      "code": "NA.TO",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6764
+    },
+    {
+      "key": "idx_tsx",
+      "source": "yahoo",
+      "code": "^GSPTSE",
+      "status": "ok",
+      "start": "2000-01-04",
+      "end": "2026-12-04",
+      "n_obs": 6764
+    },
+    {
+      "key": "etf_bond_universe",
+      "source": "yahoo",
+      "code": "XBB.TO",
+      "status": "ok",
+      "start": "2000-11-23",
+      "end": "2026-12-04",
+      "n_obs": 6538
+    },
+    {
+      "key": "etf_corp_bond",
+      "source": "yahoo",
+      "code": "XCB.TO",
+      "status": "ok",
+      "start": "2006-11-10",
+      "end": "2026-12-04",
+      "n_obs": 5037
+    },
+    {
+      "key": "etf_reit",
+      "source": "yahoo",
+      "code": "XRE.TO",
+      "status": "ok",
+      "start": "2002-10-22",
+      "end": "2026-12-04",
+      "n_obs": 6059
+    }
+  ]
+}

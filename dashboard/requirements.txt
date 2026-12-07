@@ -1,0 +1,15 @@
+# Runtime dependencies of the public dashboard (Streamlit Community Cloud reads this file first because it sits
+# next to the entry point dashboard/app.py). Versions are pinned to requirements-lock.txt, the environment in which
+# the project was validated (Python 3.13). Research-only packages (cvxpy, statsmodels, SALib, networkx, ...) are
+# not needed: the dashboard reads precomputed results and imports only the engine. See DEPLOYMENT.md.
+streamlit==1.68.0
+plotly==7.2.0
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+requests==2.34.2
+pypdf==7.2.0
+python-pptx==1.0.2

@@ -1,0 +1,819 @@
+{
+  "mode": "standard",
+  "started_utc": "2026-12-07T11:36:26+00:00",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "networkx": "3.7",
+    "git_commit": null,
+    "cpu_count": 8
+  },
+  "config": {
+    "mode": "standard",
+    "seed": 20261206,
+    "canada": {
+      "date": null,
+      "theta": 0.25,
+      "theta_grid": [
+        0.05,
+        0.1,
+        0.25,
+        0.4,
+        0.5
+      ]
+    },
+    "engine": {
+      "alpha": 0.9,
+      "beta": 0.95,
+      "impact_kind": "exp",
+      "impact_scale": 1.0,
+      "strategy": "pecking",
+      "deleverage_trigger": 0.04,
+      "deleverage_target": 0.045,
+      "run_trigger": 0.03,
+      "run_rate": 0.25,
+      "resolution_sale_rate": 0.5
+    },
+    "shock": {
+      "horizon": 1.0,
+      "nu": 4,
+      "jump_intensity": 0.2,
+      "regime_prob": 0.1,
+      "regime_vol_mult": 2.5,
+      "regime_corr_shift": 0.5
+    },
+    "crisis": {
+      "min_defaults": 2,
+      "equity_destruction_share": 0.3,
+      "defaulted_asset_share": 0.2
+    },
+    "monte_carlo": {
+      "S_baseline": 20000,
+      "S_scenario": 10000,
+      "S_convergence": 100000
+    },
+    "ensemble": {
+      "n_members": 30
+    },
+    "reconstruction_uncertainty": {
+      "S": 5000
+    },
+    "importance": {
+      "proportional_shock": 0.1,
+      "absolute_shock": 50.0
+    },
+    "optimization": {
+      "scenario": "severe_recession",
+      "dist": "student_t",
+      "budget": 50.0,
+      "alpha": 0.99,
+      "S_opt": 4000,
+      "S_eval": 20000,
+      "n_train_networks": 8,
+      "n_test_networks": 12,
+      "greedy_steps": 20,
+      "slp_iters": 10,
+      "run_de": false,
+      "frontier_budgets": [
+        0,
+        10,
+        25,
+        50,
+        100,
+        150,
+        200
+      ]
+    },
+    "topology": {
+      "n": 50,
+      "S": 2000,
+      "shock_grid": [
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.1
+      ],
+      "leverage_shock": 0.06,
+      "density_grid": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "leverage_grid": [
+        0.03,
+        0.04,
+        0.055,
+        0.07,
+        0.09
+      ],
+      "illiquidity_grid": [
+        0.25,
+        0.5,
+        1,
+        2,
+        4,
+        8
+      ],
+      "n_seeds": 3
+    },
+    "sensitivity": {
+      "method": "morris",
+      "n_traj": 10,
+      "S": 3000
+    },
+    "benchmark": {
+      "sizes": [
+        1000,
+        10000,
+        100000
+      ]
+    },
+    "audit": {
+      "grid_units": 10,
+      "coarse_units": 5,
+      "S_grid": 2000,
+      "n_seed_checks": 3,
+      "n_network_checks": 4,
+      "n_oos_networks": 2,
+      "de_iters": 8,
+      "S_covar": 20000,
+      "S_liquidity": 5000,
+      "S_hist": 5000,
+      "n_networks": 8,
+      "n_params": 8,
+      "n_mc": 2,
+      "S_unc": 2000
+    },
+    "audit_supplement": {
+      "grid_units": 10,
+      "S": 2000,
+      "n_samples": 3,
+      "blend_weights": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    }
+  },
+  "data_provenance": [
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+      "retrieved_utc": "2026-12-06T10:21:46+00:00",
+      "sha256": "46f788e03d3b0a099692d96f5a3de330bae3ceff45225aa0b3065b567942a6bf",
+      "n_bytes": 169056
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A4CBBB",
+      "retrieved_utc": "2026-12-06T10:21:14+00:00",
+      "sha256": "e9a83bb0a7e0460dc98528d53bbefad11f1294dfae9189585b6881b5c37178b2",
+      "n_bytes": 12702
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+      "retrieved_utc": "2026-12-06T10:21:14+00:00",
+      "sha256": "19d7a9596aaeb2973f2fed229aef6fbd0f571084e31ad8925be431900c394a64",
+      "n_bytes": 12702
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI",
+      "retrieved_utc": "2026-12-06T10:21:13+00:00",
+      "sha256": "e1b335f40b26951c317d71c5cdcbf4d45b3fd25dca96504d3b5e1c6f489440af",
+      "n_bytes": 41096
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CAM156N",
+      "retrieved_utc": "2026-12-06T10:21:14+00:00",
+      "sha256": "fcbb70c4153d87812a3f00768ac8757c931fb38328211858e94a12f457a28949",
+      "n_bytes": 19687
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTCAM156S",
+      "retrieved_utc": "2026-12-06T10:21:13+00:00",
+      "sha256": "cbaeabb4a678086831858a3676ddbe77f06e82de988aefeaf0911cc03b9acd97",
+      "n_bytes": 13057
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01CAQ189S",
+      "retrieved_utc": "2026-12-06T10:21:12+00:00",
+      "sha256": "2f800dcf0784794040039f7a81094ece7e13336a5b1f620dc7f0830315c7535b",
+      "n_bytes": 7558
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAN628BIS",
+      "retrieved_utc": "2026-12-06T10:21:14+00:00",
+      "sha256": "1ad4531ade34ca417a7c3a0a8ffb8007a7c8fa876441eda639e4e73f5532397f",
+      "n_bytes": 4371
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAR628BIS",
+      "retrieved_utc": "2026-12-06T10:21:14+00:00",
+      "sha256": "bb1ffff91c8ccc4631d7f94b32149deab7cc5ef48ed217908921f54e22cfb63b",
+      "n_bytes": 4386
+    },
+    {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "retrieved_utc": "2026-12-06T10:21:14+00:00",
+      "sha256": "6d9787e8045a1e36c8c5a7cea62fd1f52b86f181146f93603893de729b1b94ac",
+      "n_bytes": 162207
+    },
+    {
+      "source": "OSFI open data",
+      "url": "https://open.canada.ca/data/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de/resource/d0f6040e-671c-4301-a235-e9e7ba164604/download/banks_monthly_m4.csv",
+      "retrieved_utc": "2026-12-06T10:13:00+00:00",
+      "sha256": "def9cc81a9ac5ff8f62e2e0c36b57c7407f8efdb876219dc1524e10b5502f75a",
+      "n_bytes": 756995874
+    },
+    {
+      "source": "OSFI open data",
+      "url": "https://open.canada.ca/data/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de/resource/fe7617f7-a676-4966-aae3-c4cfbab4b935/download/banks_quarterly_ba.csv",
+      "retrieved_utc": "2026-12-06T10:10:28+00:00",
+      "sha256": "63956f24e857cdb17796e245848cbb9a18eef3351bb8282628d1e2ba42b2e062",
+      "n_bytes": 151397398
+    },
+    {
+      "source": "OSFI open data",
+      "url": "https://open.canada.ca/data/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de/resource/817d4005-aa4a-4c4f-9dad-6ce7eca40700/download/banks_quarterly_lr.csv",
+      "retrieved_utc": "2026-12-06T10:09:44+00:00",
+      "sha256": "bf56f8c8c8cb32734e4ae230ef1a6aa189c0458d97800e8d40436923991a2668",
+      "n_bytes": 1859056
+    },
+    {
+      "source": "Statistics Canada WDS",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%222062815%22&startRefPeriod=1995-01-01&endReferencePeriod=2030-12-31",
+      "retrieved_utc": "2026-12-06T10:21:16+00:00",
+      "sha256": "1ca71d79e59f264e88a73ffcc4bcdc3848cfedb83782914ff081579b5f8cae12",
+      "n_bytes": 87097
+    },
+    {
+      "source": "Statistics Canada WDS",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%2241690973%22&startRefPeriod=1995-01-01&endReferencePeriod=2030-12-31",
+      "retrieved_utc": "2026-12-06T10:21:16+00:00",
+      "sha256": "aa2951a4637cba9f93f0c21aa49c3a6685b56aa4d2d8385d6e8817d3c77d786f",
+      "n_bytes": 87540
+    },
+    {
+      "source": "Statistics Canada WDS",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%2265201210%22&startRefPeriod=1995-01-01&endReferencePeriod=2030-12-31",
+      "retrieved_utc": "2026-12-06T10:21:15+00:00",
+      "sha256": "52e4cd2bc565bcc127e9a418004bb3b1503ccbccda48c7397d9e08bec3df708d",
+      "n_bytes": 83333
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:11+00:00",
+      "sha256": "3ada252482db035c629be0d702ab60ec7c6f6a746b090a0cda07fd57d523eec2",
+      "n_bytes": 843411
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:10+00:00",
+      "sha256": "916391a6765936b249e504bdf278d8239feaf3b44f9f3d46a48e9f8b63a3b0ab",
+      "n_bytes": 836756
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:11+00:00",
+      "sha256": "b4343675b1198ce463ee90f5b6092d283ab934de9e4ba0cf2b5cdf91b18c8e19",
+      "n_bytes": 836740
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.LONG.DQ.YLD/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:11+00:00",
+      "sha256": "604d1763eb8e75f7127523029d2e8af0f197d705d3b3b0d69bf202c1532000b6",
+      "n_bytes": 843288
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:12+00:00",
+      "sha256": "dbfe603f9d96b564a4eb13310448a5b5ad340b161cc56bd37d12028c2db20381",
+      "n_bytes": 302645
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/V122530/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:46+00:00",
+      "sha256": "565729f32d276bfc544429f6488b11047933e7b32d6f9a5b0d470e5cb15b3245",
+      "n_bytes": 46159
+    },
+    {
+      "source": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=1995-01-01",
+      "retrieved_utc": "2026-12-06T10:21:10+00:00",
+      "sha256": "d1a0b08798e10b1a8ed47e19656d9b091096e3e40de1fddf1a4a3c6c96af32b8",
+      "n_bytes": 541586
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BMO.TO?period1=946684800&period2=1796552477&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:18+00:00",
+      "sha256": "bc94acc35b44e29f4b3c1db2b5e5090a3427ce11388399673eb8004bfea166f7",
+      "n_bytes": 714894
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BNS.TO?period1=946684800&period2=1796552478&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:18+00:00",
+      "sha256": "1a45ed2af80bc09376287418b2f97ecb569b6e28163ac880a32c88a27da80b36",
+      "n_bytes": 715264
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CM.TO?period1=946684800&period2=1796552478&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:18+00:00",
+      "sha256": "77d664fb3e3275907dbae11e88ed4cf223b3b7ba52538e10125532e7e711576d",
+      "n_bytes": 718306
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPTSE?period1=946684800&period2=1796552479&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:19+00:00",
+      "sha256": "1bdce16920a57af86d925a2a362e06a3a5862847b01bef3a83fff5f02e55f9fd",
+      "n_bytes": 632336
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NA.TO?period1=946684800&period2=1796552479&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:19+00:00",
+      "sha256": "581377614eebafd79f7d4a2e1ae1f653325fe1da33e99cfcf234684e56420b9e",
+      "n_bytes": 721834
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RY.TO?period1=946684800&period2=1796552476&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:17+00:00",
+      "sha256": "0cfab726277aeed0b1a5a1574ced355a26bababa947475c7a0afc6e60f472dd0",
+      "n_bytes": 715873
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TD.TO?period1=946684800&period2=1796552477&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:17+00:00",
+      "sha256": "049e9aa05a661093f0541aba7571928670d0ac08fd5dadcf96c93380332d1d24",
+      "n_bytes": 717914
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XBB.TO?period1=946684800&period2=1796552479&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:20+00:00",
+      "sha256": "62dfff863341cdaf97176e8a161c05a7ab843f790c90c5a4d5991e40d6d2d9bc",
+      "n_bytes": 715923
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XCB.TO?period1=946684800&period2=1796552480&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:20+00:00",
+      "sha256": "f1128069a7766cd891e10774e4ef1603aff509eeb5924c8b2437ff8369983a16",
+      "n_bytes": 555715
+    },
+    {
+      "source": "Yahoo Finance chart endpoint",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XRE.TO?period1=946684800&period2=1796552480&interval=1d&events=div%2Csplit",
+      "retrieved_utc": "2026-12-06T10:21:20+00:00",
+      "sha256": "fd153aa0d6e78670e60da2bafb555d20cc63964fca8ac5ab0a645df4eeb71742",
+      "n_bytes": 678902
+    }
+  ],
+  "experiments": {
+    "e01_data": {
+      "completed_utc": "2026-12-06T10:55:03+00:00",
+      "runtime_s": 1.68,
+      "seed": null,
+      "params": {
+        "theta": 0.25
+      },
+      "outputs": [
+        "results/e01_data/summary.json",
+        "results/e01_data/canadian_balance_sheets.csv",
+        "results/e01_data/asset_composition.csv",
+        "figures/f00_equity_to_assets_history.png",
+        "figures/f00_equity_to_assets_history.pdf",
+        "figures/f00b_asset_composition.png",
+        "figures/f00b_asset_composition.pdf"
+      ],
+      "notes": ""
+    },
+    "e02_network_spectral": {
+      "completed_utc": "2026-12-06T10:55:05+00:00",
+      "runtime_s": 1.42,
+      "seed": null,
+      "params": {},
+      "outputs": [
+        "results/e02_network_spectral/summary.json",
+        "results/e02_network_spectral/node_metrics.csv",
+        "figures/f01_network.png",
+        "figures/f01_network.pdf",
+        "figures/f02_liabilities_heatmap.png",
+        "figures/f02_liabilities_heatmap.pdf",
+        "figures/f03_asset_overlap.png",
+        "figures/f03_asset_overlap.pdf",
+        "figures/f04_eigen_spectrum.png",
+        "figures/f04_eigen_spectrum.pdf",
+        "figures/f05_spectral_radius_sensitivity.png",
+        "figures/f05_spectral_radius_sensitivity.pdf"
+      ],
+      "notes": ""
+    },
+    "e03_demo": {
+      "completed_utc": "2026-12-06T10:55:05+00:00",
+      "runtime_s": 0.55,
+      "seed": null,
+      "params": {},
+      "outputs": [
+        "results/e03_demo/summary.json",
+        "figures/f07_default_cascade.png",
+        "figures/f07_default_cascade.pdf",
+        "figures/f08_contagion_timeline.png",
+        "figures/f08_contagion_timeline.pdf",
+        "figures/f07b_failure_rate_by_recovery.png",
+        "figures/f07b_failure_rate_by_recovery.pdf"
+      ],
+      "notes": ""
+    },
+    "e17_econometrics": {
+      "completed_utc": "2026-12-06T10:55:06+00:00",
+      "runtime_s": 0.35,
+      "seed": null,
+      "params": {},
+      "outputs": [
+        "results/e17_econometrics/summary.json",
+        "results/e17_econometrics/stationarity.csv",
+        "results/e17_econometrics/satellite_panel.csv",
+        "results/e17_econometrics/var_irf_policy_shock.csv",
+        "figures/f25_var_irf_policy.png",
+        "figures/f25_var_irf_policy.pdf"
+      ],
+      "notes": ""
+    },
+    "e04_monte_carlo": {
+      "completed_utc": "2026-12-06T10:55:13+00:00",
+      "runtime_s": 7.2,
+      "seed": 20261206,
+      "params": {
+        "S": 20000,
+        "S_convergence": 100000
+      },
+      "outputs": [
+        "results/e04_monte_carlo/summary.json",
+        "results/e04_monte_carlo/conditional_default_t.csv",
+        "results/e04_monte_carlo/convergence.csv",
+        "figures/f09_loss_distribution.png",
+        "figures/f09_loss_distribution.pdf",
+        "figures/f10_expected_shortfall.png",
+        "figures/f10_expected_shortfall.pdf",
+        "figures/f11_conditional_default.png",
+        "figures/f11_conditional_default.pdf",
+        "figures/f09b_mc_convergence.png",
+        "figures/f09b_mc_convergence.pdf",
+        "figures/f16_gaussian_vs_heavy.png",
+        "figures/f16_gaussian_vs_heavy.pdf"
+      ],
+      "notes": ""
+    },
+    "e05_reconstruction": {
+      "completed_utc": "2026-12-06T10:55:28+00:00",
+      "runtime_s": 15.75,
+      "seed": 20261211,
+      "params": {
+        "S": 5000,
+        "n_members": 30
+      },
+      "outputs": [
+        "results/e05_reconstruction/summary.json",
+        "results/e05_reconstruction/ensemble_results.csv",
+        "figures/f20_reconstruction_uncertainty.png",
+        "figures/f20_reconstruction_uncertainty.pdf"
+      ],
+      "notes": ""
+    },
+    "e06_importance": {
+      "completed_utc": "2026-12-06T10:55:30+00:00",
+      "runtime_s": 1.6,
+      "seed": 20261213,
+      "params": {
+        "proportional_shock": 0.1,
+        "absolute_shock": 50.0
+      },
+      "outputs": [
+        "results/e06_importance/summary.json",
+        "results/e06_importance/importance_all_members.csv",
+        "figures/f06_systemic_importance.png",
+        "figures/f06_systemic_importance.pdf",
+        "figures/f06b_size_vs_impact_synthetic.png",
+        "figures/f06b_size_vs_impact_synthetic.pdf"
+      ],
+      "notes": ""
+    },
+    "e07_scenarios": {
+      "completed_utc": "2026-12-06T10:55:36+00:00",
+      "runtime_s": 6.19,
+      "seed": 20261217,
+      "params": {
+        "S": 10000
+      },
+      "outputs": [
+        "results/e07_scenarios/summary.json",
+        "results/e07_scenarios/scenarios.csv",
+        "figures/f21_stress_scenarios.png",
+        "figures/f21_stress_scenarios.pdf"
+      ],
+      "notes": ""
+    },
+    "e08_historical": {
+      "completed_utc": "2026-12-06T10:55:37+00:00",
+      "runtime_s": 0.83,
+      "seed": 20261219,
+      "params": {},
+      "outputs": [
+        "results/e08_historical/summary.json",
+        "results/e08_historical/historical.csv",
+        "figures/f21b_historical_validation.png",
+        "figures/f21b_historical_validation.pdf"
+      ],
+      "notes": ""
+    },
+    "e09_topology": {
+      "completed_utc": "2026-12-06T12:37:02+00:00",
+      "runtime_s": 702.45,
+      "seed": 20261306,
+      "params": {
+        "n": 50,
+        "S": 2000,
+        "shock_grid": [
+          0.005,
+          0.01,
+          0.02,
+          0.04,
+          0.06,
+          0.08,
+          0.1
+        ],
+        "leverage_shock": 0.06,
+        "density_grid": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.7
+        ],
+        "leverage_grid": [
+          0.03,
+          0.04,
+          0.055,
+          0.07,
+          0.09
+        ],
+        "illiquidity_grid": [
+          0.25,
+          0.5,
+          1,
+          2,
+          4,
+          8
+        ],
+        "n_seeds": 3
+      },
+      "outputs": [
+        "results/e09_topology/summary.json",
+        "results/e09_topology/topology.csv",
+        "results/e09_topology/density_phase.csv",
+        "results/e09_topology/leverage_illiquidity.csv",
+        "figures/f12b_topology_comparison.png",
+        "figures/f12b_topology_comparison.pdf",
+        "figures/f12b_topology_comparison_high_interbank.png",
+        "figures/f12b_topology_comparison_high_interbank.pdf",
+        "figures/f15_phase_density_shock.png",
+        "figures/f15_phase_density_shock.pdf",
+        "figures/f12_density_vs_risk.png",
+        "figures/f12_density_vs_risk.pdf",
+        "figures/f15b_phase_leverage_illiquidity.png",
+        "figures/f15b_phase_leverage_illiquidity.pdf",
+        "figures/f13_leverage_vs_risk.png",
+        "figures/f13_leverage_vs_risk.pdf",
+        "figures/f14_illiquidity_vs_contagion.png",
+        "figures/f14_illiquidity_vs_contagion.pdf",
+        "figures/f05b_rho_vs_defaults.png",
+        "figures/f05b_rho_vs_defaults.pdf"
+      ],
+      "notes": ""
+    },
+    "e10_ablation": {
+      "completed_utc": "2026-12-06T11:46:22+00:00",
+      "runtime_s": 6.8,
+      "seed": 20261227,
+      "params": {
+        "S": 10000
+      },
+      "outputs": [
+        "results/e10_ablation/summary.json",
+        "results/e10_ablation/ablation.csv",
+        "figures/f22_ablation.png",
+        "figures/f22_ablation.pdf"
+      ],
+      "notes": ""
+    },
+    "e11_sensitivity": {
+      "completed_utc": "2026-12-06T11:46:39+00:00",
+      "runtime_s": 17.27,
+      "seed": 20261237,
+      "params": {
+        "method": "morris",
+        "n_traj": 10,
+        "S": 3000
+      },
+      "outputs": [
+        "results/e11_sensitivity/summary.json",
+        "figures/f23_global_sensitivity.png",
+        "figures/f23_global_sensitivity.pdf"
+      ],
+      "notes": ""
+    },
+    "e12_optimization": {
+      "completed_utc": "2026-12-06T11:57:55+00:00",
+      "runtime_s": 675.78,
+      "seed": 20261247,
+      "params": {
+        "scenario": "severe_recession",
+        "dist": "student_t",
+        "budget": 50.0,
+        "alpha": 0.99,
+        "S_opt": 4000,
+        "S_eval": 20000,
+        "n_train_networks": 8,
+        "n_test_networks": 12,
+        "greedy_steps": 20,
+        "slp_iters": 10,
+        "run_de": false,
+        "frontier_budgets": [
+          0,
+          10,
+          25,
+          50,
+          100,
+          150,
+          200
+        ]
+      },
+      "outputs": [
+        "results/e12_optimization/summary.json",
+        "results/e12_optimization/strategies_oos_maxent.csv",
+        "results/e12_optimization/strategies_oos_heldout_networks.csv",
+        "figures/f17_capital_allocation.png",
+        "figures/f17_capital_allocation.pdf",
+        "figures/f17b_strategy_oos.png",
+        "figures/f17b_strategy_oos.pdf"
+      ],
+      "notes": ""
+    },
+    "e13_frontier": {
+      "completed_utc": "2026-12-06T12:13:42+00:00",
+      "runtime_s": 939.48,
+      "seed": 20261247,
+      "params": {
+        "budgets": [
+          0,
+          10,
+          25,
+          50,
+          100,
+          150,
+          200
+        ]
+      },
+      "outputs": [
+        "results/e13_frontier/summary.json",
+        "results/e13_frontier/frontier.csv",
+        "figures/f18_efficient_frontier.png",
+        "figures/f18_efficient_frontier.pdf",
+        "figures/f18b_frontier_crisis_prob.png",
+        "figures/f18b_frontier_crisis_prob.pdf",
+        "figures/f19_marginal_capital.png",
+        "figures/f19_marginal_capital.pdf"
+      ],
+      "notes": ""
+    },
+    "e14_policy": {
+      "completed_utc": "2026-12-06T12:16:20+00:00",
+      "runtime_s": 157.59,
+      "seed": 20261248,
+      "params": {
+        "budget": 29.46989611
+      },
+      "outputs": [
+        "results/e14_policy/summary.json",
+        "results/e14_policy/policy.csv",
+        "figures/f24_policy_comparison.png",
+        "figures/f24_policy_comparison.pdf"
+      ],
+      "notes": ""
+    },
+    "e15_demo_allocation": {
+      "completed_utc": "2026-12-06T12:16:40+00:00",
+      "runtime_s": 18.82,
+      "seed": 20261257,
+      "params": {
+        "budget": 10.0
+      },
+      "outputs": [
+        "results/e15_demo_allocation/summary.json",
+        "results/e15_demo_allocation/demo_strategies.csv"
+      ],
+      "notes": ""
+    },
+    "e16_benchmark": {
+      "completed_utc": "2026-12-06T12:37:25+00:00",
+      "runtime_s": 23.48,
+      "seed": null,
+      "params": {},
+      "outputs": [
+        "results/e16_benchmark/summary.json",
+        "results/e16_benchmark/benchmark.csv",
+        "results/e16_benchmark/scaling_n.csv"
+      ],
+      "notes": ""
+    },
+    "e18_audit": {
+      "completed_utc": "2026-12-06T12:24:46+00:00",
+      "runtime_s": 422.24,
+      "seed": 20261206,
+      "params": {
+        "grid_units": 10,
+        "coarse_units": 5,
+        "S_grid": 2000,
+        "n_seed_checks": 3,
+        "n_network_checks": 4,
+        "n_oos_networks": 2,
+        "de_iters": 8,
+        "S_covar": 20000,
+        "S_liquidity": 5000,
+        "S_hist": 5000,
+        "n_networks": 8,
+        "n_params": 8,
+        "n_mc": 2,
+        "S_unc": 2000
+      },
+      "outputs": [
+        "results/e18_audit/summary.json",
+        "results/e18_audit/grid_metrics.csv",
+        "results/e18_audit/pareto_front.csv",
+        "results/e18_audit/candidates_out_of_sample.csv",
+        "results/e18_audit/liquidity_audit.csv",
+        "results/e18_audit/historical_diagnosis.csv",
+        "results/e18_audit/uncertainty_factorial.csv",
+        "figures/f26_pareto_mean_vs_tail.png",
+        "figures/f26_pareto_mean_vs_tail.pdf",
+        "figures/f27_capped_allocations.png",
+        "figures/f27_capped_allocations.pdf",
+        "figures/f28_historical_contributions.png",
+        "figures/f28_historical_contributions.pdf"
+      ],
+      "notes": ""
+    },
+    "e19_audit_supplement": {
+      "completed_utc": "2026-12-07T11:45:41+00:00",
+      "runtime_s": 554.92,
+      "seed": 20261206,
+      "params": {
+        "grid_units": 10,
+        "S": 2000,
+        "n_samples": 3,
+        "blend_weights": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "outputs": [
+        "results/e19_audit_supplement/summary.json",
+        "results/e19_audit_supplement/blend_argmins.csv",
+        "results/e19_audit_supplement/blend_regret.csv",
+        "results/e19_audit_supplement/blend_vs_equal_new_samples.csv"
+      ],
+      "notes": ""
+    }
+  }
+}

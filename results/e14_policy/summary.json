@@ -1,0 +1,156 @@
+{
+  "table": [
+    {
+      "policy": "baseline",
+      "instrument": "none",
+      "resources_cad_bn": 0.0,
+      "ES_0.99": 1689.0733575567301,
+      "expected_loss": 888.3912215608173,
+      "crisis_prob": 0.8903,
+      "expected_defaults": 3.392533333333333,
+      "external_creditor_loss": 471.58770508947646,
+      "fire_sale_loss": 307.6288283078036,
+      "default_costs": 338.9987264818698,
+      "ES_reduction": 0.0,
+      "ES_reduction_per_cad": null
+    },
+    {
+      "policy": "uniform_capital_+1pp_RWA",
+      "instrument": "equity",
+      "resources_cad_bn": 29.46989611,
+      "ES_0.99": 1674.4985219294779,
+      "expected_loss": 752.7241727693366,
+      "crisis_prob": 0.8727,
+      "expected_defaults": 2.7250833333333335,
+      "external_creditor_loss": 364.02448578849777,
+      "fire_sale_loss": 243.86933846238279,
+      "default_costs": 267.0911675358097,
+      "ES_reduction": 14.574835627252241,
+      "ES_reduction_per_cad": 0.494566915772281
+    },
+    {
+      "policy": "dsib_surcharge_size_weighted",
+      "instrument": "equity",
+      "resources_cad_bn": 29.46989611,
+      "ES_0.99": 1674.6532082450058,
+      "expected_loss": 756.1322512161593,
+      "crisis_prob": 0.8727,
+      "expected_defaults": 2.735025,
+      "external_creditor_loss": 366.09846417636874,
+      "fire_sale_loss": 245.90564576840913,
+      "default_costs": 268.462938676606,
+      "ES_reduction": 14.420149311724344,
+      "ES_reduction_per_cad": 0.4893179554450877
+    },
+    {
+      "policy": "cvar_optimized_capital",
+      "instrument": "equity",
+      "resources_cad_bn": 29.46989611,
+      "ES_0.99": 1669.2849639854583,
+      "expected_loss": 761.1711048041949,
+      "crisis_prob": 0.8712,
+      "expected_defaults": 3.0662083333333334,
+      "external_creditor_loss": 374.04216092296815,
+      "fire_sale_loss": 232.52409476352003,
+      "default_costs": 286.88334326953077,
+      "ES_reduction": 19.788393571271854,
+      "ES_reduction_per_cad": 0.6714782263707089
+    },
+    {
+      "policy": "exposure_limit_25pct_equity",
+      "instrument": "structure",
+      "resources_cad_bn": 0.0,
+      "ES_0.99": 1689.07335755673,
+      "expected_loss": 888.3912215608173,
+      "crisis_prob": 0.8903,
+      "expected_defaults": 3.392533333333333,
+      "external_creditor_loss": 471.58770508947646,
+      "fire_sale_loss": 307.6288283078036,
+      "default_costs": 338.9987264818698,
+      "ES_reduction": 2.2737367544323206e-13,
+      "ES_reduction_per_cad": null
+    },
+    {
+      "policy": "exposure_limit_5pct_equity_hypothetical",
+      "instrument": "structure",
+      "resources_cad_bn": 0.0,
+      "ES_0.99": 1688.8900645352583,
+      "expected_loss": 884.6441105326434,
+      "crisis_prob": 0.8902333333333333,
+      "expected_defaults": 3.37045,
+      "external_creditor_loss": 468.9554120387765,
+      "fire_sale_loss": 306.4904555729156,
+      "default_costs": 336.3911246145675,
+      "ES_reduction": 0.18329302147185444,
+      "ES_reduction_per_cad": null
+    },
+    {
+      "policy": "liquidity_requirement_2pct_TA",
+      "instrument": "composition",
+      "resources_cad_bn": 0.0,
+      "ES_0.99": 1557.6169901318335,
+      "expected_loss": 677.3929812086175,
+      "crisis_prob": 0.8609,
+      "expected_defaults": 2.535716666666666,
+      "external_creditor_loss": 313.5002097216415,
+      "fire_sale_loss": 203.5835332172261,
+      "default_costs": 248.3236913525161,
+      "ES_reduction": 131.4563674248966,
+      "ES_reduction_per_cad": null
+    },
+    {
+      "policy": "emergency_liquidity_assistance",
+      "instrument": "loan (liability)",
+      "resources_cad_bn": 29.46989611,
+      "ES_0.99": 1690.634278267664,
+      "expected_loss": 888.7642396766422,
+      "crisis_prob": 0.8903,
+      "expected_defaults": 3.392516666666667,
+      "external_creditor_loss": 471.96233751078506,
+      "fire_sale_loss": 307.62896391986743,
+      "default_costs": 339.37160898563087,
+      "ES_reduction": -1.5609207109339422,
+      "ES_reduction_per_cad": -0.05296661736124261
+    },
+    {
+      "policy": "countercyclical_buffer_release",
+      "instrument": "rule",
+      "resources_cad_bn": 0.0,
+      "ES_0.99": 1690.2906696338105,
+      "expected_loss": 592.0471282222736,
+      "crisis_prob": 0.8887,
+      "expected_defaults": 2.1099666666666668,
+      "external_creditor_loss": 271.5101835535531,
+      "fire_sale_loss": 155.4326831936863,
+      "default_costs": 194.85077825744352,
+      "ES_reduction": -1.2173120770803507,
+      "ES_reduction_per_cad": null
+    },
+    {
+      "policy": "market_stabilisation_purchases",
+      "instrument": "market",
+      "resources_cad_bn": 0.0,
+      "ES_0.99": 1502.55287940776,
+      "expected_loss": 513.1797818006538,
+      "crisis_prob": 0.8605,
+      "expected_defaults": 1.5564833333333334,
+      "external_creditor_loss": 153.93780842779196,
+      "fire_sale_loss": 144.22024313068107,
+      "default_costs": 127.19587189882895,
+      "ES_reduction": 186.52047814897014,
+      "ES_reduction_per_cad": null
+    }
+  ],
+  "budget_equivalent_cad_bn": 29.46989611,
+  "exposure_limit_binding": {
+    "25pct": {
+      "rerouted_cad_bn_mean_over_test_networks": 0.0,
+      "max_exposure_to_equity_mean": 0.13795231625743912
+    },
+    "5pct": {
+      "rerouted_cad_bn_mean_over_test_networks": 19.45560647658576,
+      "max_exposure_to_equity_mean": 0.13795231625743912
+    }
+  },
+  "note": "Capital injections raise equity (cash); ELA is a loan (cash and liabilities both rise; equity unchanged). Policy effects on lending, profitability and incentives are NOT modelled. Stress scenario inputs are HYPOTHETICAL unless labelled 'estimated'."
+}

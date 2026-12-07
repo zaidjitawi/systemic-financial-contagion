@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{caption}
+\captionsetup{font=small}
+\graphicspath{{../../figures/}}
+\input{numbers.tex}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Nonlinear Systemic Financial Contagion in Canadian Banking:\\
+Spectral Network Theory, Stochastic Financial Dynamics and\\ Robust Optimal Capital Allocation}
+\author{Independent undergraduate research (Honours Economics \& Mathematics)\thanks{Independent academic research. Not affiliated with, endorsed by, or based on confidential information from any bank, the Office of the Superintendent of Financial Institutions (OSFI) or the Bank of Canada. Balance sheets are from public OSFI returns; bilateral interbank exposures are \emph{reconstructed}, not observed; stress scenarios are hypothetical unless labelled estimated; simulated probabilities are model outputs, not forecasts. Code, data provenance and every number in this paper are reproducible from the accompanying repository (results mode: \NMode).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We build a reproducible model of systemic risk among Canada's six largest banks. It combines Eisenberg--Noe clearing with Rogers--Veraart default costs, common-asset fire sales with price impact, deleveraging and wholesale funding runs, correlated heavy-tailed shocks calibrated to market data, and macro-financial stress scenarios estimated with a satellite panel.
+Public OSFI returns pin down balance sheets (CAD \NTotalAssets\ bn of assets, \NDate). Bilateral interbank exposures are not public, so we reconstruct them as an ensemble with maximum-entropy, sparse and structured methods.
+
+Four findings stand out.
+(i) The spectral radius of the interbank exposure matrix is \NRho\ (ensemble range \NRhoEnsLo--\NRhoEnsHi), far below one. Direct balance-sheet contagion among the Big Six is weak, and reconstruction uncertainty barely moves tail losses.
+(ii) Systemic tail losses are driven by common-asset exposure, fire sales and default costs. In channel ablations, removing interbank exposures leaves losses essentially unchanged; removing fire sales collapses them.
+(iii) Heavy tails matter. Moving from Gaussian to variance-matched Student-$t$ shocks raises one-year expected shortfall at 99\% from CAD \NGaussianESninenine\ bn to \NStudenttESninenine\ bn.
+(iv) A CVaR-optimised allocation of a hypothetical CAD \NBudget\ bn capital budget lowers stressed ES out of sample relative to equal allocation (by \NOptGainVsEqual\ bn; 95\% CI \NOptGainLo--\NOptGainHi\ bn), but it raises \emph{average} losses.
+An exhaustive-grid audit explains why the tail optimum puts the entire budget in one bank. In the 1\% tail nearly every bank defaults, and capital reduces systemic loss only by preventing defaults and forced sales. Only concentration keeps any bank solvent there, and the bank chosen (usually \NAudArgminninenine) is the one whose high equity ratio and low stressed default probability let the budget lift it over the solvency threshold.
+That corner is robust to the reconstructed network but not to the confidence level, the shock sample or the cash convention, and at 99\% it is not statistically separated from the runner-up. Local optimisers disagree.
+The concentrated allocation buys about 4\% of tail loss for about one third more expected loss. Spread allocations that minimise mean or blended loss beat equal allocation on both criteria.
+The audit also finds three things. Parameter uncertainty (price impact, default costs) dwarfs network-reconstruction uncertainty. Identical CoVaR values across banks are a mechanical artefact. The absence of any effect of emergency liquidity assistance reflects the model's lack of liquidity-driven insolvency.
+Policies acting on the common-asset channel dominate bilateral exposure limits in this model. Historical checks show that the model overstates equity losses in the GFC and COVID windows, mainly through the macro mapping and fire-sale amplification, and misses the sign of the 2022--23 tightening because it has no rate-risk channel.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+\paragraph{Question.} How do losses propagate among Canada's six largest banks? Which channel matters? How should a hypothetical regulator allocate a fixed capital budget when the bilateral network is unknown?
+
+\paragraph{Verified findings} (robust across reconstructed networks, seeds and solvers; supported by tests and out-of-sample evaluation):
+\begin{itemize}
+\item The direct channel is weak: $\rho(M)=$ \NRho\ (ensemble \NRhoEnsLo--\NRhoEnsHi), and interbank-only contagion adds almost nothing to losses.
+\item Common-asset fire sales and default costs drive tail losses. This is conditional on calibrated price impact.
+\item Variance-matched heavy tails raise ES$_{99}$ from \NGaussianESninenine\ to \NStudenttESninenine\ bn.
+\item Concentrating capital lowers out-of-sample tail loss modestly (\NAudOosmaxentgridargminESnineninedES\ bn ES vs equal) but raises mean loss (\NAudOosmaxentgridargminESninenineMean\ vs \NAudOosmaxentequalMean\ bn). Capital affects systemic loss \emph{only} through default costs and fire sales (Proposition~\ref{prop:neutral}), which explains why the tail optimum is a single-bank corner.
+\item Equal allocation is dominated: the mean-optimal grid allocation lowers both ES and mean loss out of sample, on every held-out network.
+\item Parameter uncertainty dominates network uncertainty (\NAudUncESzeroninenineparamdraw\% vs \NAudUncESzeronineninenetwork\% of ES variance).
+\end{itemize}
+\paragraph{Preliminary findings} (direction supported; magnitude or robustness limited):
+\begin{itemize}
+\item The policy ranking (market stabilisation and liquidity requirements first). It depends on calibrated $\lambda$ and ignores costs.
+\item Systemic-importance rankings, which have six observations and no power.
+\end{itemize}
+\paragraph{Failed hypotheses and withdrawn claims.}
+\begin{itemize}
+\item That a single, robust ``best bank'' exists for tail-optimal capital. \NAudArgminninenine\ is the modal choice and does not depend on the network, but it changes with the confidence level (\NAudArgminnineninefive\ at 99.5\%), the shock sample and the cash convention, and at 99\% it is not statistically separated from \NAudArgminninenineRunnerUp.
+\item That different optimisers agree.
+\item That CoVaR discriminates between banks here.
+\item That network topology or density materially changes default rates in our synthetic systems: differences are at most \NTopoSpreadMaxtwozero\ percentage points across \NTopoNTop\ topologies, and density shows no association with defaults at any shock size.
+\item The ``robust-yet-fragile'' pattern could \emph{not} be tested: the synthetic systems are fragile even at the smallest shock and always have $\rho(M)>1$ (Section~\ref{sec:topology}).
+\item That the macro mapping reproduces historical windows: it overshoots GFC/COVID and has the wrong sign in 2022--23.
+\end{itemize}
+\paragraph{Unresolved limitations.}
+\begin{itemize}
+\item No liquidity-driven insolvency, so ELA cannot help by construction.
+\item No interest-rate risk.
+\item Calibrated, not estimated, price impact.
+\item Injected cash haircut in default (a convention).
+\item One-period horizon.
+\item Zero observed defaults for validation.
+\end{itemize}
+\newpage
+
+%=====================================================================
+\section{Introduction}
+Since 2008, systemic risk analysis has emphasised that bank failures are rarely independent events. Losses propagate through two channels:
+\begin{itemize}
+\item \emph{direct} counterparty exposures \citep{eisenberg2001,rogers2013,glasserman2015,acemoglu2015};
+\item \emph{indirect} channels: common asset holdings, fire sales and funding runs \citep{cifuentes2005,greenwood2015,cont2017,caccioli2014}.
+\end{itemize}
+Canada is an interesting case. The six largest banks hold the large majority of banking assets, have no history of failure, and are designated domestically systemically important. Yet the bilateral exposures needed to model the direct channel are confidential.
+
+This paper asks three questions, each answered under explicitly stated assumptions:
+\begin{enumerate}
+\item How much can losses be amplified among the Big Six, and through which channel?
+\item How sensitive are the answers to the unknown network, to shock distributions and to modelling choices?
+\item If a regulator had a fixed capital budget, how should it be allocated to minimise tail systemic losses, and how robust is that allocation to network uncertainty?
+\end{enumerate}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A fully reproducible pipeline from public OSFI returns to a balance-sheet-consistent six-bank system with an outside node. Every quantity is labelled observed, reconstructed, calibrated, hypothetical or simulated.
+\item A joint clearing and fire-sale engine that satisfies an exact loss-accounting identity. Its consolidated systemic-loss measure avoids double-counting interbank transfers.
+\item Spectral diagnostics with analytic eigenvalue sensitivities, verified by finite differences.
+\item A robust CVaR capital-allocation exercise with common random numbers and strictly out-of-sample evaluation, on new shocks and on held-out reconstructed networks. We make no claim of global optimality.
+\end{enumerate}
+
+\paragraph{What this paper does not claim.} We do not observe interbank exposures, so we never claim to have measured them. Our scenario mappings are reduced-form associations, not causal effects. Simulated crisis probabilities are conditional model outputs, not predictions of real-world events.
+
+%=====================================================================
+\section{Related literature}
+Clearing models start with \citet{eisenberg2001}, who prove the existence of a greatest clearing vector. \citet{rogers2013} add default costs, which break uniqueness and create incentives for rescues. \citet{elsinger2006} and \citet{upper2011} survey simulation methods for interbank contagion.
+
+\citet{glasserman2015} show that direct contagion in Eisenberg--Noe networks is bounded by a factor that depends on banks' outside leverage and the share of interbank liabilities. Large amplification therefore requires additional channels. \citet{acemoglu2015} show that dense networks are robust to small shocks but fragile to large ones (``robust-yet-fragile''), and \citet{gai2010} find similar threshold effects.
+
+Indirect contagion through common assets is modelled by \citet{cifuentes2005}, \citet{greenwood2015}, \citet{caccioli2014} and \citet{cont2017}. The last emphasise that fire-sale losses can exceed losses from direct exposures. \citet{battiston2012} introduced DebtRank and \citet{bardoscia2015} generalised it.
+
+When bilateral data are unavailable, exposures must be reconstructed \citep{squartini2018}. \citet{anand2015} show that maximum entropy tends to understate contagion while sparse (minimum-density) networks overstate it.
+
+Several studies are directly relevant to Canada and to the design of macroprudential stress tests:
+\begin{itemize}
+\item \citet{feinstein2020} model interbank networks with fire-sale management on Canadian supervisory data. They find that very large funding shocks are unlikely to trigger default cascades, while fire-sale losses can be substantial.
+\item \citet{aldasoro2016} study prudential policy in a bank network with fire sales and liquidity hoarding.
+\item \citet{aikman2023} survey macroprudential stress-test models.
+\item \citet{duarte2019} bound default spillovers in the US.
+\end{itemize}
+Systemic risk measures follow \citet{adrian2016} (CoVaR), \citet{girardi2013} and \citet{acharya2017} (MES), and CVaR optimisation follows \citet{rockafellar2000}.
+
+%=====================================================================
+\section{Data and system construction}\label{sec:data}
+\subsection{Public data}
+Balance sheets come from OSFI's monthly M4 return and capital ratios from the quarterly BCAR return, both published as open data. Accounting checks pass for all \NBankMonthsChecked\ bank-months: the balance-sheet identity, no double counting, and positive equity.
+
+Market and macro series are drawn from:
+\begin{itemize}
+\item the Bank of Canada (yields, Bank Rate);
+\item Statistics Canada (GDP, unemployment, CPI);
+\item FRED (credit spread proxy, VIX, house prices);
+\item Yahoo Finance (bank equity, index and ETF prices).
+\end{itemize}
+Each download is recorded with its URL, retrieval time and SHA-256 hash.
+
+\input{tables/balance_sheets.tex}
+
+\subsection{From returns to a network}
+External assets are mapped to ten asset classes. Each class carries a price-impact parameter if it is marketable; illiquid classes are held to resolution.
+
+OSFI reports deposits with, and loans to, \emph{all} regulated deposit-taking institutions, not to the other five Big Six banks. A calibrated within-network share $\theta=0.25$ (sensitivity $0.05$--$0.6$) converts these into marginals of the Big Six interbank matrix $L$, where $L_{ij}$ is what bank $i$ owes bank $j$. With this choice, total within-network exposure is CAD \NInterbankWithin\ bn.
+
+External liabilities are set so that the balance-sheet identity holds exactly. They are split into stable and runnable wholesale funding.
+
+\subsection{Network reconstruction}
+Given row sums $r$ and column sums $c$ with zero diagonal, we generate:
+\begin{itemize}
+\item the maximum-entropy matrix, via iterative proportional fitting;
+\item sparse vertices of the transportation polytope, which have at most $2n-1$ links by the rank of the constraint matrix;
+\item random feasible, core--periphery, concentrated and fitness-model matrices.
+\end{itemize}
+All matrices match the marginals exactly. Fig.~\ref{fig:network} shows the maximum-entropy network and Fig.~\ref{fig:recon} the spread of outcomes across the ensemble.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f01_network.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f02_liabilities_heatmap.pdf}
+\caption{Reconstructed (maximum-entropy) interbank network among the Big Six. Exposures are \emph{not observed}.}\label{fig:network}
+\end{figure}
+
+%=====================================================================
+\section{Model}\label{sec:model}
+\subsection{Clearing}
+Let $\bar p_i=\sum_j L_{ij}+\ell^{ext}_i$ and $\Pi_{ij}=L_{ij}/\bar p_i$. A clearing vector solves
+\begin{equation}
+p_i=\begin{cases}\bar p_i & \text{if } x_i+\sum_j\Pi_{ji}p_j\ge\bar p_i,\\
+\alpha x_i+\beta\sum_j \Pi_{ji}p_j & \text{otherwise,}\end{cases}\label{eq:rv}
+\end{equation}
+with $\alpha=\beta=1$ giving Eisenberg--Noe. We compute the \emph{greatest} clearing vector with the default-set algorithm and cross-check it against Picard iteration and, in the Eisenberg--Noe case, a linear programme.
+
+\begin{proposition}\label{prop:greatest}
+The map $\Phi$ defined by the right-hand side of \eqref{eq:rv} is monotone on the lattice $[0,\bar p]$. It therefore has a greatest fixed point $p^\ast$ (Tarski). Picard iteration from $\bar p$ decreases monotonically to $p^\ast$. The default-set algorithm reaches $p^\ast$ in at most $n$ iterations.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Monotonicity follows because $\Pi\ge0$, the indicator of solvency is increasing in $p$, and $\alpha,\beta\le1$ only lower the payment of insolvent banks. For the default-set algorithm, let $D_k$ be the set of banks declared in default at step $k$. Solving the linear system on $D_k$ with $p=\bar p$ off $D_k$ gives payments that dominate $p^\ast$. Hence any bank found insolvent at those payments is insolvent at $p^\ast$. So $D_k\subseteq D_{k+1}\subseteq D^\ast$, and the sequence stops after at most $n$ strict enlargements. Full proofs are in \citet{eisenberg2001} and \citet{rogers2013}.
+\end{proof}
+
+\subsection{Fire sales, deleveraging and runs}
+Marketable asset $k$ trades at $P_k=P^s_k\exp(-\lambda_kQ_k)$, where $Q_k$ is cumulative liquidation; linear and square-root laws are used in sensitivity analysis. In each round:
+\begin{enumerate}
+\item banks are valued at current marks;
+\item a provisional clearing vector values interbank claims;
+\item banks whose equity-to-assets ratio falls below 4\% sell to restore 4.5\%;
+\item banks below 3\% face a wholesale run of 25\% of remaining wholesale funding per round;
+\item defaulted banks liquidate half of their remaining marketable assets per round.
+\end{enumerate}
+Sales execute at the post-impact price, and proceeds repay external debt. The loop continues until sales and the default set stop changing.
+
+\subsection{Loss accounting}
+Define systemic loss as aggregate equity destruction plus external creditors' losses. The engine satisfies, scenario by scenario and to machine precision,
+\begin{equation}
+\sum_i (E_i^0-E_i^{+})+L^{ext} = \text{shock loss} + \text{fire-sale loss} + \text{default costs}.\label{eq:identity}
+\end{equation}
+Interbank losses are transfers within the system and cancel. When capital is injected, losses are measured relative to the recapitalised balance sheet, so the injection is never counted as a reduction in loss.
+
+\subsection{Spectral amplification}
+Let $M_{ij}=L_{ji}/E_i$. Under zero recovery, a vector $h$ of relative equity losses propagates linearly as $h\mapsto Mh$, so the Perron root $\rho(M)$ governs first-order amplification.
+
+\begin{proposition}\label{prop:sens}
+If $\rho$ is a simple eigenvalue with right and left Perron vectors $v,u$, then $\partial\rho/\partial M_{ij}=u_iv_j/(u^\top v)$. Moreover,
+\[
+\frac{\partial\rho}{\partial E_k}=-\frac{\rho\,u_kv_k}{E_k\,u^\top v}.
+\]
+\end{proposition}
+\begin{proof}
+The first identity is standard first-order perturbation theory for simple eigenvalues. For the second, $E_k$ enters only row $k$ of $M$ as $M_{kj}=L_{jk}/E_k$, so $\partial M_{kj}/\partial E_k=-M_{kj}/E_k$. Summing, $\partial\rho/\partial E_k=-\sum_j u_kv_jM_{kj}/(E_ku^\top v)=-u_k(Mv)_k/(E_ku^\top v)=-\rho u_kv_k/(E_ku^\top v)$.
+\end{proof}
+\noindent Both formulas are verified against central finite differences in the test suite.
+
+%=====================================================================
+\section{Shocks, calibration and econometrics}\label{sec:shocks}
+\subsection{Shock model}
+One-year log-returns of asset classes and bank-specific loan-book shocks are drawn jointly from four distributions:
+\begin{itemize}
+\item Gaussian;
+\item Student-$t$ ($\nu=4$);
+\item jump-diffusion;
+\item a two-regime mixture.
+\end{itemize}
+All non-Gaussian distributions are variance-matched to the Gaussian.
+
+Volatilities and correlations of marketable classes are estimated from monthly ETF and index returns over 2007--2026; a correlation matrix that is not positive semidefinite would be repaired by the nearest-correlation algorithm of \citet{higham2002}. The systematic bank asset factor is the deleveraged equity return $(E/A)\,r^E$. A \citet{merton1974} cross-check gives a similar asset volatility of about 1\%.
+
+Loan-class riskiness multipliers are \emph{calibrated}. A moment-matching step scales class volatilities so that the mean model-implied bank asset volatility equals the mean equity-implied asset volatility.
+
+\subsection{Satellite model}
+Table~\ref{tab:sat} reports a panel regression of deleveraged bank returns on macro variables. It uses bank fixed effects and \citet{driscoll1998} standard errors, and is estimated on data to 2019. The change in the credit spread is the strongest predictor (coefficient \NSatdcreditspreadCoef, $p$ \NSatdcreditspreadP), followed by GDP growth (\NSatgdpgrowthCoef, $p=$\NSatgdpgrowthP).
+
+The unemployment coefficient has the wrong sign (\NSatunempchangeCoef, $p=$\NSatunempchangeP). We report it rather than suppress it; it likely reflects collinearity with GDP growth.
+
+Out-of-sample RMSE (2020--2026) is \NSatoosrmse\ against \NSatoosrmsebenchmark\ for a constant benchmark, a modest improvement. Residuals are heteroskedastic and serially correlated (Breusch--Pagan and Ljung--Box tests reject), which motivates the Driscoll--Kraay errors. The coefficients are reduced-form associations, not causal effects.
+
+\input{tables/satellite.tex}
+
+\subsection{Scenarios}
+Eight narrative scenarios set four-quarter macro paths. These paths are \emph{hypothetical}. They are mapped to asset-class mean shifts through the estimated regressions, with an explicit split between the estimated component and hypothetical overlays.
+
+One additional scenario, \texttt{var\_severe\_estimated}, is statistically estimated: it is the 1\% quantile GDP path of a VAR(1) selected by BIC.
+
+%=====================================================================
+\section{Results}\label{sec:results}
+\subsection{Spectral structure}
+The Perron root of the exposure matrix is \NRho\ for the maximum-entropy network and lies in [\NRhoEnsLo, \NRhoEnsHi] across the ensemble (Fig.~\ref{fig:spectral}). Interbank claims among the Big Six are small relative to equity, so first-order direct amplification decays quickly.
+
+For contrast, the stylised six-bank teaching network of Appendix~\ref{app:demo} has $\rho\approx1.43$, and a fixed-recovery cascade there can wipe out every bank.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f04_eigen_spectrum.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f05_spectral_radius_sensitivity.pdf}
+\caption{Eigenvalues of $M$ and the sensitivity of $\rho(M)$ to the within-network share $\theta$.}\label{fig:spectral}
+\end{figure}
+
+\subsection{Unconditional tail risk}
+Table~\ref{tab:tail} and Fig.~\ref{fig:loss} report one-year systemic loss.
+
+Under Gaussian shocks ($N=$\NGaussianN):
+\begin{itemize}
+\item bank default probabilities range from \NGaussianPDmin\% to \NGaussianPDmax\%;
+\item expected shortfall at 99\% is CAD \NGaussianESninenine\ bn (s.e.\ \NGaussianESnineninese).
+\end{itemize}
+Under variance-matched Student-$t$ shocks:
+\begin{itemize}
+\item default probabilities range from \NStudenttPDmin\% to \NStudenttPDmax\%;
+\item ES$_{99}$ rises to CAD \NStudenttESninenine\ bn.
+\end{itemize}
+The probability of a crisis (by our multi-criteria definition) is \NGaussianCrisis\% under Gaussian and \NStudenttCrisis\% under Student-$t$ shocks. With the same variance, the $t$ distribution puts less mass in moderate tails and more in extreme ones.
+
+The tail amplification ratio, ES of systemic loss over ES of direct shock loss, is \NGaussianAmp\ (Gaussian) and \NStudenttAmp\ (Student-$t$).
+
+\input{tables/tail_measures.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f09_loss_distribution.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f16_gaussian_vs_heavy.pdf}
+\caption{Simulated distribution of one-year systemic loss, and the effect of heavy tails. Model outputs, not forecasts.}\label{fig:loss}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f09b_mc_convergence.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f11_conditional_default.pdf}
+\caption{Monte Carlo convergence of ES 99\% (95\% bands), and conditional default probabilities $P(D_j\mid D_i)$.}
+\end{figure}
+
+\subsection{Reconstruction uncertainty}
+Across the network ensemble, ES$_{99}$ under the severe-recession scenario ranges only from CAD \NReconSevereLo\ to \NReconSevereHi\ bn (Fig.~\ref{fig:recon}). Because the direct channel is weak, the unknown network matters little for tail losses at the calibrated $\theta$. This conclusion is conditional on $\theta$ and on the absence of off-balance-sheet exposures, which we do not model.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.6\linewidth]{f20_reconstruction_uncertainty.pdf}
+\caption{Reconstruction uncertainty: risk metrics across the ensemble of interbank networks consistent with the observed marginals.}\label{fig:recon}
+\end{figure}
+
+\subsection{Channels: ablation}
+Table~\ref{tab:abl} isolates the transmission channels under the severe-recession scenario with common random numbers:
+\begin{itemize}
+\item \emph{Interbank only}, without fire sales: expected loss is CAD \NAbdirectinterbankonlyEL\ bn, essentially equal to the \emph{no-contagion} benchmark (\NAbnocontagionEL\ bn).
+\item \emph{Common assets only}: expected loss is \NAbcommonassetsfiresalesonlyEL\ bn, close to the combined model's \NAbcombinedmultilayerEL\ bn.
+\item Removing default costs (pure Eisenberg--Noe) lowers ES from \NAbcombinedmultilayerES\ to \NAbcombinednodefaultcostsES\ bn.
+\end{itemize}
+This is the central finding. For the Big Six, systemic amplification runs through common exposures, fire sales and the deadweight costs of default, not through direct interbank claims. It is consistent with \citet{glasserman2015}, \citet{cont2017} and \citet{feinstein2020}.
+
+\input{tables/ablation.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f22_ablation.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f03_asset_overlap.pdf}
+\caption{Channel ablation, and the overlap of asset portfolios that drives common-asset contagion.}
+\end{figure}
+
+\subsection{Stress scenarios}
+Table~\ref{tab:scen} ranks the scenarios. Multi-factor and liquidity-crisis scenarios generate the largest tails because they combine asset losses with higher market illiquidity and runs. The estimated VAR scenario is milder than the severe hypothetical recession.
+
+\input{tables/scenarios.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\linewidth]{f21_stress_scenarios.pdf}
+\caption{Stress scenarios. Scenario inputs are hypothetical except the VAR scenario.}
+\end{figure}
+
+\subsection{Systemic importance}
+Single-bank shocks rank banks by the systemic loss they cause (Fig.~\ref{fig:imp}). With six banks, rank correlations between centrality measures and simulated impact have very low statistical power, so we report them descriptively only. A synthetic 50-bank system shows the same qualitative pattern: size and portfolio overlap matter more than network centrality.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f06_systemic_importance.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f06b_size_vs_impact_synthetic.pdf}
+\caption{Systemic importance from single-bank shocks (reconstructed networks), and size versus impact in a synthetic 50-bank system.}\label{fig:imp}
+\end{figure}
+
+\subsection{Topology, leverage and illiquidity (synthetic systems)}\label{sec:topology}
+Experiment \texttt{e09} varies network structure on synthetic 50-bank systems, holding balance sheets and interbank marginals fixed within each seed (Figs.~\ref{fig:topo}--\ref{fig:phase}). It compares \NTopoNTop\ topologies at interbank shares of 8\% and 20\% of assets and common shocks from \NTopoShockMin\% to \NTopoShockMax\%. It also sweeps target density at each shock (\NTopoDensNRuns\ runs per shock), and varies leverage and price impact. All statements here are about synthetic systems, not Canadian banks.
+
+\paragraph{Topology matters little.}
+\begin{itemize}
+\item At an 8\% interbank share, the spread in mean default share across topologies is at most \NTopoSpreadMaxeight\ percentage points at any shock size. At 20\% it is at most \NTopoSpreadMaxtwozero\ points, largest at intermediate shocks.
+\item System crisis probabilities differ across topologies by less than 0.1 percentage points at every shock size.
+\item The Spearman correlation between network density and default share lies between \NTopoDensRhoLo\ and \NTopoDensRhoHi\ across shock sizes, with no permutation $p$-value below \NTopoDensPMin.
+\end{itemize}
+The hypothesis that density or topology materially changes default rates is therefore not supported in these systems.
+
+\paragraph{Leverage and illiquidity matter a great deal.}
+At a 6\% common shock, the mean default share falls from \NTopoLevthreezeroImpzeropfive\% to \NTopoLevninezeroImpzeropfive\% as the equity ratio rises from 3\% to 9\% at half the calibrated price impact. At the calibrated impact ($\times1$) it falls from \NTopoLevthreezeroImponepzero\% to \NTopoLevninezeroImponepzero\%. Raising impact from $\times0.25$ to $\times8$ at a 7\% equity ratio raises it from \NTopoLevsevenzeroImpzeroptwofive\% to \NTopoLevsevenzeroImpeightpzero\%. This mirrors the Canadian ablation: the common-asset channel, not the network, carries the amplification.
+
+\paragraph{What could not be tested.} The extended shock grid was meant to test the ``robust-yet-fragile'' pattern (small shocks absorbed, large shocks amplified by dense networks). These synthetic systems are already fragile at the smallest shock: \NTopoDefSmalleight\% of banks default at an 8\% interbank share, and the crisis probability is at least \NTopoCrisisSmall\%. Every run also has $\rho(M)>1$ (minimum \NTopoSpecRadMin; \NTopoRhoBelowOneRuns\ runs with $\rho<1$). So neither the absorbing regime nor the spectral-stability boundary is reached, and the pattern remains \emph{untested} rather than rejected. We did not re-tune the synthetic generator to produce it.
+
+A higher interbank share \emph{lowers} defaults at small shocks (\NTopoDefSmalltwozero\% vs \NTopoDefSmalleight\%). Interbank claims replace shocked external assets on balance sheets matched in size, so a smaller share of each balance sheet is exposed to the common shock.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f12b_topology_comparison.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f12b_topology_comparison_high_interbank.pdf}
+\caption{Default share by topology for interbank shares of 8\% and 20\% of assets (SYNTHETIC).}\label{fig:topo}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f15_phase_density_shock.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f15b_phase_leverage_illiquidity.pdf}
+\caption{Phase diagrams (SYNTHETIC): density $\times$ shock, and leverage $\times$ price-impact scale.}\label{fig:phase}
+\end{figure}
+
+\subsection{Global sensitivity}\label{sec:sens}
+\citet{morris1991} screening (Fig.~\ref{fig:sens}) identifies the realisation rate of assets in default ($\alpha$), price impact and shock volatility as the parameters that matter most for ES. The within-network share $\theta$ matters little, consistent with the ablation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\linewidth]{f23_global_sensitivity.pdf}
+\caption{Morris elementary effects ($\mu^\ast$) for ES 99\%.}\label{fig:sens}
+\end{figure}
+
+%=====================================================================
+\section{Robust capital allocation}\label{sec:opt}
+\subsection{Problem}
+A hypothetical regulator allocates $c\ge0$, with $\sum_ic_i\le B=$ CAD \NBudget\ bn, to minimise ES$_{99}$ of systemic loss under the severe-recession scenario with Student-$t$ shocks. Losses are measured relative to the recapitalised balance sheets.
+
+The objective is computed with the Rockafellar--Uryasev representation on 4{,}000 common-random-number scenarios. It is either pooled across 8 training networks (the \emph{mixture}) or maximised over them (the \emph{worst case}). At 99\% this in-sample objective rests on 40 tail scenarios per network, below the 50-observation threshold used for reported tail measures, which is why every allocation is judged on independent evaluation samples below. Both robust formulations select the same allocation, as expected given the weak direct channel.
+
+Because defaults and fire-sale triggers make the loss discontinuous in $c$, the problem is nonconvex. We use greedy marginal allocation, sequential linear programming with a trust region, and COBYLA, and we \emph{do not claim global optimality}.
+
+\subsection{Out-of-sample results}
+Table~\ref{tab:strat} evaluates every strategy on new shock draws, both on the maximum-entropy network and on held-out networks never seen by the optimiser.
+
+The robust CVaR allocation reduces out-of-sample ES relative to equal allocation by \NOptGainVsEqual\ bn (paired bootstrap 95\% CI \NOptGainLo--\NOptGainHi\ bn). It places \NOptTopShare\% of the budget in \NOptTopBank.
+
+Its expected loss, however, is CAD \NOptrobustcvarmixtureEL\ bn, against \NOptequalEL\ bn under equal allocation and \NOptaltminmeansystemicEL\ bn when mean loss is the objective. Minimising the extreme tail and minimising average losses lead to different allocations; the choice of objective is a policy judgement, not a technical one.
+
+Because the direct channel is weak, network uncertainty changes the optimised allocation little (Table~\ref{tab:strat}). Section~\ref{sec:audit} shows, however, that the \emph{identity} of the bank that receives the budget is not robust to the confidence level, the shock sample or the solver. The exhaustive grid, unlike these local methods, puts the whole budget in a single bank (\NAudArgminninenine\ at 99\%).
+
+\input{tables/strategies.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f17_capital_allocation.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f17b_strategy_oos.pdf}
+\caption{Allocations by strategy, and the out-of-sample change in ES relative to no intervention.}
+\end{figure}
+
+\subsection{Frontier}
+Fig.~\ref{fig:frontier} traces ES against the budget. Marginal ES reductions per CAD of capital are small: on held-out networks, a 5\% ES reduction requires about CAD \NFrontierForfive\ bn, and the budget needed for a 10\% reduction is: \NFrontierForonezero. Capital alone is an expensive tool against tail losses driven by system-wide fire sales.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{f18_efficient_frontier.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f19_marginal_capital.pdf}
+\caption{Capital--risk frontier and marginal ES reduction per CAD of capital (held-out networks).}\label{fig:frontier}
+\end{figure}
+
+\subsection{Policy comparison}
+Table~\ref{tab:pol} compares stylised policies on identical shocks.
+\begin{itemize}
+\item Instruments acting on the common-asset channel give the largest ES reductions: halving price impact (market stabilisation) and holding more liquid assets.
+\item Capital raised by 1 percentage point of RWA lowers expected losses and defaults materially, but ES only slightly.
+\item A 25\%-of-equity bilateral exposure limit does not bind on any evaluated network. Even a hypothetical 5\% limit has negligible effect.
+\item Emergency liquidity assistance does not affect solvency-driven tail losses in this model.
+\end{itemize}
+These comparisons ignore costs to lending, profitability and incentives.
+
+\input{tables/policy.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\linewidth]{f24_policy_comparison.pdf}
+\caption{Reduction in ES 99\% by policy (stylised, hypothetical).}
+\end{figure}
+
+%=====================================================================
+\section{Validation}\label{sec:val}
+Validation proceeds at three levels.
+\begin{itemize}
+\item \emph{Engineering.} The test suite checks:
+  \begin{itemize}
+  \item the identity \eqref{eq:identity};
+  \item agreement of the three clearing algorithms;
+  \item analytic small networks;
+  \item finite-difference eigen-sensitivities;
+  \item seed reproducibility;
+  \item regression snapshots.
+  \end{itemize}
+\item \emph{Convergence.} ES standard errors and bands are reported up to 100{,}000 paths.
+\item \emph{History.} Table~\ref{tab:hist} compares model outputs driven by realised macro changes with realised outcomes.
+\end{itemize}
+
+The historical comparison is sobering:
+\begin{itemize}
+\item In the GFC window, which lies inside the estimation sample, the model predicts a mean equity loss of \NHistGFCEqLoss\%. Banks' market equity fell by \NHistGFCEqReal\% (log). These are different quantities: the model loss is of book equity in a one-period model, the realised figure a market-equity log return. A model-consistent benchmark, the book-equity loss implied by the realised deleveraged asset return, is \NAudHistGFCNaiveEquityLossFromRealisedPct\% (Section~\ref{sec:audit:hist}); the model also exceeds that.
+\item In COVID-2020 (pseudo-out-of-sample), the model's \NHistCOVIDEqLoss\% compares with a realised \NHistCOVIDEqReal\%.
+\item In the 2022--23 tightening the model predicts a small \emph{gain}, while bank equity fell. The model has no interest-rate risk in the banking book and no net-interest-margin dynamics.
+\item No Big Six bank defaulted in any window. The model's default probabilities (up to \NHistGFCPD\% in the GFC window) cannot be validated with four observations and zero events.
+\end{itemize}
+We conclude the model is conservative in severe downturns and blind to rate-driven stress. Its absolute probabilities should not be read as forecasts.
+
+\input{tables/historical.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\linewidth]{f21b_historical_validation.pdf}
+\caption{Historical windows: model predictions vs.\ realised outcomes.}
+\end{figure}
+
+\input{audit_section.tex}
+
+%=====================================================================
+\section{Economic interpretation and policy implications}\label{sec:econ}
+\paragraph{Why the direct channel is weak.} Glasserman and Young's bound applies. When interbank liabilities are a small share of each bank's total liabilities and equity buffers are positive, losses passed along interbank claims are a fraction of the initial loss. For the Big Six, within-network exposures are small relative to equity, so $\rho(M)\ll1$. Even total default of one bank transmits little through bilateral claims.
+
+\paragraph{Why common assets matter.} The banks' marketable portfolios overlap strongly (Fig.~\ref{fig:loss} and the overlap heatmap). A bank that deleverages imposes a price externality on every other holder; it does not internalise it. That is the classic pecuniary externality behind macroprudential policy. Because the externality runs through prices rather than bilateral links, exposure limits cannot address it, while measures that make markets deeper or reduce forced selling can.
+
+\paragraph{What capital does, and what it costs.} Proposition~\ref{prop:neutral} implies that capital reduces \emph{systemic} losses only by preventing defaults (default costs) and forced sales. It is not a transfer that absorbs losses on its own. Capital put into a bank that fails anyway is largely wasted for the system.
+
+This explains why the tail-optimal allocation concentrates, and why the mean-optimal allocation spreads. In moderate scenarios several banks can be saved with a little capital each. In the extreme tail only concentration saves anyone.
+
+The opportunity cost of capital (lower lending, higher funding costs) is not modelled. The frontier (Fig.~\ref{fig:frontier}) shows diminishing ES returns, so the marginal social value of capital against \emph{tail} losses is low compared with its likely private cost.
+
+\paragraph{Policy implications (model-conditional).}
+\begin{enumerate}
+\item Prioritise instruments that act on market liquidity and forced selling: liquidity buffers, market backstops, and deleveraging rules that are less pro-cyclical. This is conditional on the calibrated price impact.
+\item Do not target a single institution on the basis of a tail optimiser. Its choice of bank is not robust, and its tail gain (about 4\% of ES) costs about one third more expected loss. Spread allocations that exclude the most fragile bank beat equal allocation on both criteria. A cap of 40\% per bank is \emph{not} a good compromise: it keeps most of the mean cost and little of the tail gain.
+\item Bilateral exposure limits address a channel that is weak at current exposure levels. Their value lies in preventing that channel from growing.
+\item The model cannot evaluate liquidity facilities. Without liquidity-driven insolvency, ``ELA has no effect'' is an artefact.
+\end{enumerate}
+
+%=====================================================================
+\section{Limitations}
+\begin{enumerate}
+\item Interbank bilateral exposures are reconstructed; results on the direct channel are conditional on $\theta$.
+\item Derivatives, securities financing, guarantees, foreign operations and non-bank counterparties are not modelled as network links.
+\item Price-impact parameters are calibrated, not estimated from Canadian transactions.
+\item The model has one period and no earnings, management actions or central-bank backstops (except as explicit policy experiments).
+\item Accounting equity is not regulatory capital.
+\item Large hypothetical scenarios extrapolate outside the estimation sample.
+\item The historical validation has almost no power for tail events.
+\item A liquidity failure of a solvent bank is flagged but does not cause default. Runs are triggered only by low solvency, and ELA is absorbed by the leverage-target rule (Section~\ref{sec:audit:liq}).
+\item No interest-rate (duration, net-interest-margin) risk: the 2022--23 sign error.
+\item Injected cash is haircut by $1-\alpha$ in default. Under the alternative convention the tail optimum is still a single-bank corner, but a different bank (\NAudCashExArgmin).
+\item The tail-optimal allocation is a sample-dependent corner. Grid search is global only on the grid.
+\end{enumerate}
+
+\section{Future research}
+\begin{enumerate}
+\item Estimate price impact $\lambda$ from Canadian bond and equity transaction data. Parameter uncertainty dominates our results.
+\item Add liquidity-driven default, rollover-risk runs that do not require insolvency, and central-bank facilities that are exempt from leverage targets.
+\item Add a banking-book rate-risk and net-interest-margin channel, and re-run the 2022--23 window.
+\item Use a multi-period model with earnings, management actions and dynamic deleveraging.
+\item Optimise capital with explicit costs and a blended objective. Characterise the Pareto front on the continuum rather than on a grid.
+\item Replace reconstruction with supervisory bilateral data where access is authorised.
+\end{enumerate}
+
+\section{Conclusion}
+For Canada's largest banks, the evidence from this model points away from direct interbank contagion and towards common exposures, fire sales and the deadweight costs of failure. This conclusion is robust across reconstructed networks but conditional on calibrated market illiquidity.
+
+Optimising capital for the tail is possible and beats simple rules out of sample. However, it concentrates capital and trades off against average losses, and capital is a costly tool relative to measures that act on market liquidity.
+
+The model's weaknesses, most clearly its blindness to interest-rate stress, are as informative as its findings.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Appendix C teaching network}\label{app:demo}
+The synthetic six-bank network (equities A--F = 10, 7, 9, 6, 8, 5; nine interbank links) has $\rho(M)\approx1.43$. A CAD 15 bn shock to A with fixed 20\% recovery defaults all six banks in four rounds. Under Eisenberg--Noe clearing, A's endogenous recovery is 90\% and only A defaults.
+
+Fig.~\ref{fig:demo} shows both cascades; the hand calculation is in \texttt{documentation/LEARNING\_GUIDE.md}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{f07_default_cascade.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{f08_contagion_timeline.pdf}
+\caption{Fixed-recovery cascade vs.\ the joint clearing engine on the synthetic teaching network.}\label{fig:demo}
+\end{figure}
+
+\input{appendix_math.tex}
+
+\section{Reproducibility}
+\sloppy
+\begin{itemize}
+\item Run \texttt{make data}, \texttt{make standard} and \texttt{make audit} to reproduce every table and figure, then \texttt{make report} to rebuild numbers, tables, slides and PDFs.
+\item \texttt{scripts/build\_numbers.py} writes every number in this paper from \texttt{results/}.
+\item \texttt{results/manifest.json} records seeds, configuration, software versions and data hashes.
+\end{itemize}
+Additional figures: \texttt{f00\_equity\_to\_assets\_history}, \texttt{f10\_expected\_shortfall}, \texttt{f13\_leverage\_vs\_risk}, \texttt{f14\_illiquidity\_vs\_contagion}, \texttt{f18b\_frontier\_crisis\_prob}, \texttt{f25\_var\_irf\_policy}.
+\end{document}

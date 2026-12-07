@@ -1,0 +1,76 @@
+% One-page executive summary. Every number is a macro generated from results/
+% by scripts/build_numbers.py (reports/paper/numbers.tex); none is typed by hand.
+% Build:  cd reports/executive_summary && tectonic executive_summary.tex
+\documentclass[10pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\input{../paper/numbers.tex}
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+{\Large\bfseries Systemic contagion among Canada's Big Six banks: executive summary}\\[2pt]
+{\small Independent research; hypothetical consulting engagement. Not affiliated with, endorsed by, or based on
+confidential information from any bank, OSFI or the Bank of Canada. Data as of \NDate.}
+
+\textbf{Question.} How far can losses be amplified among Canada's six largest banks, through which channel,
+and how should a fixed, hypothetical CAD 50 bn capital buffer be placed to reduce systemic tail losses?
+
+\textbf{Approach.} Public OSFI balance sheets (observed); bilateral interbank exposures reconstructed by maximum
+entropy (not observed); Eisenberg--Noe clearing with default costs, joint with common-asset fire sales; calibrated
+Gaussian and Student-$t$ shocks; Monte Carlo with common random numbers; robust CVaR capital allocation;
+a methodological audit of every headline claim.
+
+\textbf{Key results} (model outputs conditional on stated assumptions, not forecasts)
+
+\begin{tabular}{@{}p{0.62\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Spectral radius of the interbank exposure matrix (ensemble range) & \NRho\ (\NRhoEnsLo--\NRhoEnsHi) \\
+ES 99\% of one-year systemic loss, Gaussian / Student-$t$ shocks & CAD \NGaussianESninenine\ / \NStudenttESninenine\ bn \\
+Bank default probabilities (Gaussian) & \NGaussianPDmin--\NGaussianPDmax\% \\
+Severe recession expected loss: full model / interbank only & CAD \NAbcombinedmultilayerEL\ / \NAbdirectinterbankonlyEL\ bn \\
+ES 99\% across 30 reconstructed networks (severe recession) & CAD \NReconSevereLo--\NReconSevereHi\ bn \\
+Robust CVaR vs equal allocation: out-of-sample ES gain (95\% CI) & CAD \NOptGainVsEqual\ bn (\NOptGainLo--\NOptGainHi) \\
+Expected loss: robust CVaR / equal / mean-optimal allocation & CAD \NOptrobustcvarmixtureEL\ / \NOptequalEL\ / \NOptaltminmeansystemicEL\ bn \\
+Share of ES 99\% variance from parameter uncertainty & \NAudUncESzeroninenineparamdraw\% \\
+\bottomrule
+\end{tabular}
+
+\textbf{What the evidence supports}
+\begin{itemize}
+\item \textbf{The direct interbank channel is weak.} The spectral radius is far below 1. Losses are amplified by
+  common-asset fire sales and default costs: in the severe recession, expected loss is roughly three times the
+  interbank-only figure.
+\item \textbf{Heavy tails matter.} Student-$t$ shocks raise ES 99\% by about two thirds relative to Gaussian shocks.
+\item \textbf{Capital placement is a trade-off.} Concentrating capital lowers tail loss modestly
+  (grid ES 99\%: \NAudArgminninenineES\ vs \NAudArgminninenineESeq\ for equal allocation) but raises expected loss;
+  allocations spread across banks beat equal allocation on both measures.
+\item \textbf{Parameter uncertainty dominates.} Uncertainty about the unknown network barely moves tail loss;
+  uncertainty about shock parameters drives almost all of it.
+\end{itemize}
+
+\textbf{What it does not support}
+\begin{itemize}
+\item \textbf{Which bank to capitalise.} The tail-optimal bank changes with the confidence level
+  (\NAudArgminninenine\ at 99\%, \NAudArgminnineninefive\ at 99.5\%), the shock sample and the solver.
+  This claim was withdrawn after the audit.
+\item \textbf{Historical accuracy.} The model over-predicts equity losses in the GFC (\NHistGFCEqLoss\% vs a realised
+  log-return of \NHistGFCEqReal\%) and COVID (\NHistCOVIDEqLoss\% vs \NHistCOVIDEqReal\%), and has no
+  interest-rate risk channel.
+\end{itemize}
+
+\textbf{Main limitations.} Reconstructed (not observed) exposures; calibrated rather than estimated price impact;
+one-period horizon; no liquidity-driven default; no banking-book rate risk. Probabilities are simulated
+under stated assumptions and are not predictions of real-world crises.
+
+{\small \textbf{Further reading} (in the repository): research paper, \texttt{reports/paper/main.pdf};
+consulting report,\\ \texttt{reports/consulting/report.pdf}; slides, \texttt{reports/slides/}; audit,
+\texttt{VERSION\_1\_FINAL\_AUDIT.md}.}
+\end{document}
